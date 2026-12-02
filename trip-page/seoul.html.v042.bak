@@ -1,0 +1,783 @@
+<title>首爾跨年行程</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+/* Layout: 單欄手帳——紙本底、鉛筆框卡片（每角不同圓弧）、硬陰影、膠帶與便利貼；上方日期列、下方分頁列。風格：Sketch Hand-Drawn (Mobile) */
+:root{
+  --paper:#fdfbf7; --card:#ffffff; --pencil:#2d2d2d; --muted:#5b5750; --rule:#d9d3c7;
+  --blue:#2d5da1; --blue-soft:#e6eef9; --red:#c62828; --marker:#ff4d4d; --red-soft:#ffe9e6;
+  --green:#2e7d4f; --green-soft:#e3f3e8; --postit:#fff9c4; --tape:rgba(255,236,150,.75);
+  --shadow:4px 4px 0 var(--pencil);
+  --wob:15px 25px 20px 10px / 10px 20px 25px 15px; --wob2:25px 10px 15px 20px / 20px 15px 10px 25px;
+  --f-display:"Kalam","LXGW WenKai TC","Noto Sans TC",cursive;
+  --f-body:"Patrick Hand","LXGW WenKai TC","Noto Sans TC","PingFang TC",sans-serif;
+  --f-num:"Kalam","Patrick Hand",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#23262b; --card:#2c3036; --pencil:#ebe6da; --muted:#b4ae9f; --rule:#4a4e55;
+  --blue:#8fb4f0; --blue-soft:#2b3546; --red:#ff8a80; --marker:#ff6b6b; --red-soft:#43302f;
+  --green:#7fd3a1; --green-soft:#263a2f; --postit:#4a4528; --tape:rgba(214,196,120,.4);
+  --shadow:4px 4px 0 #0f1114; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#23262b; --card:#2c3036; --pencil:#ebe6da; --muted:#b4ae9f; --rule:#4a4e55;
+  --blue:#8fb4f0; --blue-soft:#2b3546; --red:#ff8a80; --marker:#ff6b6b; --red-soft:#43302f;
+  --green:#7fd3a1; --green-soft:#263a2f; --postit:#4a4528; --tape:rgba(214,196,120,.4);
+  --shadow:4px 4px 0 #0f1114; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background-color:var(--paper);background-image:radial-gradient(var(--rule) 1px,transparent 1.2px);background-size:22px 22px;color:var(--pencil);font-family:var(--f-body);font-size:17px;line-height:1.6;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:26px 40px;display:flex;flex-direction:column;gap:30px}
+a{color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-style:wavy}
+a:focus-visible,input:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(34px,9vw,48px)}
+h2{font-size:26px}
+h3{font-size:19px}
+p{margin:0}
+.mono{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-display);font-size:14px;letter-spacing:.12em;color:var(--muted)}
+.sub{font-size:15px;color:var(--muted)}
+.glass{background:var(--card);border:2.5px solid var(--pencil);border-radius:var(--wob);box-shadow:var(--shadow)}
+section.block{display:flex;flex-direction:column;gap:14px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 100px)}
+.block>h2,main>h2{position:relative;display:inline-block;align-self:flex-start;padding-inline:4px}
+.block>h2::after,main>h2::after{content:"";position:absolute;left:0;right:-6px;bottom:2px;height:9px;background:var(--marker);opacity:.32;border-radius:4px 10px 3px 8px;transform:rotate(-1deg);z-index:-1}
+
+/* header */
+header.top{display:flex;flex-direction:column;gap:10px}
+h1{position:relative;align-self:flex-start}
+h1::after{content:"";position:absolute;left:-4px;right:-8px;bottom:4px;height:14px;background:var(--postit);border-radius:6px 14px 4px 10px;z-index:-1;transform:rotate(-1.5deg)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:16px}
+.meta b{color:var(--pencil);font-weight:400}
+.cd{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.cdb{display:inline-flex;flex-direction:column;align-items:center;min-width:62px;padding:6px 10px}
+.cdb:nth-child(2){transform:rotate(1.5deg)}.cdb:first-child{transform:rotate(-1.5deg)}
+.cdb b{font-family:var(--f-num);font-size:26px;color:var(--red);line-height:1.1}
+.cdb small{font-size:13px;color:var(--muted)}
+.status{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;font-size:15px;border-radius:var(--wob2);padding:1px 12px;border:2px solid currentColor;white-space:nowrap;background:var(--card)}
+.pill.p-ok{color:var(--green)}
+.pill.p-todo{color:var(--red);border-style:dashed}
+.pill.p-wait{color:var(--blue)}
+
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.themebtn{flex:0 0 auto;min-height:48px;min-width:48px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;font:inherit;font-size:16px;color:var(--pencil);background:var(--card);border:2.5px solid var(--pencil);border-radius:var(--wob2);box-shadow:3px 3px 0 var(--pencil);cursor:pointer;transform:rotate(2deg)}
+.themebtn:active{transform:translate(3px,3px) rotate(2deg);box-shadow:none}
+.themebtn:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
+.themebtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.themebtn .i-sun{display:none}
+.themebtn.is-dark .i-sun{display:inline}.themebtn.is-dark .i-moon{display:none}
+
+/* date rail */
+nav.days{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;padding:8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:var(--paper);border:2.5px solid var(--pencil);border-radius:var(--wob2);box-shadow:var(--shadow)}
+nav.days::-webkit-scrollbar{display:none}
+nav.days a{flex:1 0 auto;min-height:48px;display:flex;flex-direction:column;justify-content:center;padding:4px 12px;text-decoration:none;color:var(--pencil);background:var(--card);border:2px solid var(--pencil);border-radius:var(--wob)}
+nav.days a small{font-size:12px;color:var(--muted);white-space:nowrap}
+nav.days a .mono{font-size:19px;line-height:1.1}
+nav.days a.concert{border-color:var(--red);border-style:dashed}
+nav.days a.active{background:var(--postit);transform:rotate(-2deg)}
+nav.days a:active{transform:translate(2px,2px)}
+
+/* todo = 便利貼 */
+.todo{position:relative;background:var(--postit);border:2.5px solid var(--pencil);border-radius:var(--wob);box-shadow:var(--shadow);padding:22px 18px 18px;display:flex;flex-direction:column;gap:12px;transform:rotate(-.6deg)}
+.todo::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:26px;margin-left:-55px;background:var(--tape);border:1px solid rgba(0,0,0,.08);transform:rotate(-3deg)}
+.todo h2{color:var(--red)}
+.todo h3{color:var(--pencil);margin-top:4px;text-decoration:underline wavy var(--marker);text-underline-offset:5px}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks li{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.checks input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:3px 0 0;border:2.5px solid var(--pencil);border-radius:6px 9px 5px 8px;background:var(--card);cursor:pointer;position:relative;display:grid;place-items:center}
+.checks input:checked::after{content:"";width:12px;height:7px;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-48deg) translate(1px,-2px)}
+.checks label{cursor:pointer;min-height:30px}
+.checks input:checked + label{color:var(--muted);text-decoration:line-through 2px var(--marker)}
+.due{font-family:var(--f-num);font-size:13px;color:var(--red);border:1.5px dashed var(--red);border-radius:8px;padding:0 6px;margin-left:6px;white-space:nowrap}
+
+/* packing list */
+.pack{padding:18px;display:flex;flex-direction:column;gap:10px}
+.pack h3{margin-top:4px;text-decoration:underline wavy var(--blue);text-underline-offset:5px}
+.pack .checks input:checked::after{border-color:var(--blue)}
+.packgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+@media (max-width:640px){.packgrid{grid-template-columns:1fr}}
+.packgrid>div{min-width:0;display:flex;flex-direction:column;gap:6px}
+
+/* flights = 登機證 */
+.fl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.flc{padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0;position:relative}
+.flc:nth-child(1){transform:rotate(-1deg)}.flc:nth-child(2){transform:rotate(1deg)}
+.flc.pick::before{content:"";position:absolute;top:-12px;right:24px;width:70px;height:22px;background:var(--tape);transform:rotate(6deg);border:1px solid rgba(0,0,0,.08)}
+.flh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:17px}
+.tag{border:2px solid var(--blue);color:var(--blue);border-radius:var(--wob2);padding:0 10px;font-size:14px}
+.tag.alt{border-color:var(--green);color:var(--green)}
+.price{margin-left:auto;font-family:var(--f-num);font-size:24px;color:var(--red);transform:rotate(-2deg)}
+.leg{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.leg .r{text-align:right}
+.lt{font-family:var(--f-num);font-size:30px;line-height:1.1}
+.la{font-size:14px;color:var(--muted)}
+.lm{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--muted)}
+.lm svg{width:22px;height:22px;color:var(--blue)}
+.fln{font-size:15px;color:var(--muted);border-top:2px dashed var(--rule);padding-top:8px}
+.fln b{color:var(--pencil);font-weight:400}
+
+/* tables */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:560px}
+th,td{padding:8px 10px;border-bottom:2px dashed var(--rule);text-align:left;vertical-align:top}
+th{font-family:var(--f-display);font-size:15px;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--f-num);text-align:right;white-space:nowrap}
+tr.hl td{background:var(--postit)}
+
+/* concert */
+.show{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:640px){.show{grid-template-columns:1fr}}
+.track{padding:14px 16px;min-width:0}
+.show .track:nth-child(1){transform:rotate(-.8deg)}.show .track:nth-child(2){transform:rotate(.8deg)}
+.track h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.track h3 small{font-family:var(--f-body);font-size:14px;color:var(--muted);font-weight:400}
+.callout{padding:14px 16px;font-size:16px}
+.callout b{color:var(--blue);font-weight:400;text-decoration:underline 2px var(--blue);text-underline-offset:3px}
+.callout.warn{background:var(--red-soft);border:2.5px dashed var(--red);border-radius:var(--wob2)}
+.callout.warn b{color:var(--red);text-decoration-color:var(--red)}
+
+/* timetable */
+.tt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tt li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:6px 0;border-bottom:2px dashed var(--rule)}
+.tt li:last-child{border-bottom:0}
+.tt .t{font-family:var(--f-num);font-size:17px;color:var(--blue)}
+.tt .note{display:block;font-size:14px;color:var(--muted)}
+.tt li.key .w{text-decoration:underline 2px var(--marker);text-underline-offset:4px}
+.tt li.mv .w,.tt li.mv .t{color:var(--muted);font-size:15px}
+.tt li.tbd .w{color:var(--red)}
+.tt li.red .t,.tt li.red .w{color:var(--red)}
+
+/* day cards */
+section.day{overflow:hidden;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 100px)}
+main section.day:nth-of-type(odd){transform:rotate(-.5deg)}main section.day:nth-of-type(even){transform:rotate(.5deg)}
+.dayhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px 10px;border-bottom:2.5px dashed var(--pencil)}
+.dayhead .date{font-family:var(--f-num);font-size:15px;color:var(--muted)}
+.dayhead .when{display:flex;flex-direction:column;gap:2px;min-width:0}
+.seal{flex:0 0 auto;width:68px;height:68px;border-radius:52% 48% 50% 46% / 48% 52% 46% 54%;border:2.5px solid currentColor;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;line-height:1.15;text-align:center;transform:rotate(-10deg)}
+.seal b{font-family:var(--f-num);font-size:16px;font-weight:400}
+.seal.red{color:var(--red)}
+.seal.jade{color:var(--green)}
+.seal.dim{color:var(--muted);border-style:dashed}
+.daybody{padding:12px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.wx{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:15px;background:var(--blue-soft);border:2px solid var(--blue);border-radius:var(--wob2);padding:6px 12px}
+.wx b{color:var(--blue);font-weight:400}
+.stay{font-size:16px;color:var(--muted)}
+.stay b{color:var(--pencil);font-weight:400}
+
+/* weather */
+.wxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.wxc{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.wxc:nth-child(odd){transform:rotate(-1.2deg)}.wxc:nth-child(even){transform:rotate(1.2deg)}
+.wxc .big{font-family:var(--f-num);font-size:32px;line-height:1.1;color:var(--blue)}
+.wxc small{font-size:14px;color:var(--muted)}
+
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;gap:4px;padding:6px max(8px,env(safe-area-inset-left,0px)) max(26px,calc(env(safe-area-inset-bottom,0px) + 14px)) max(8px,env(safe-area-inset-right,0px));background:var(--paper);border-top:2.5px solid var(--pencil)}
+.tabbar a{flex:1 1 0;max-width:110px;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 2px;border:2px solid transparent;border-radius:var(--wob);text-decoration:none;color:var(--muted);font-size:14px;white-space:nowrap}
+.tabbar a svg{width:24px;height:24px}
+.tabbar a.active{color:var(--pencil);background:var(--postit);border-color:var(--pencil);box-shadow:2px 2px 0 var(--pencil);transform:rotate(-2deg)}
+footer{font-size:15px;color:var(--muted);display:flex;flex-direction:column;gap:6px;border-top:2.5px dashed var(--rule);padding-top:14px}
+footer ul{margin:0;padding-left:20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transform:none!important}}
+
+/* cost & pay */
+.costcard{padding:16px;display:flex;flex-direction:column;gap:12px;position:relative;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300}
+.ctot{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.ctot b{font-size:34px;color:var(--pencil);line-height:1.1}
+.cbar{display:flex;gap:2px;height:16px}
+.cseg{border-radius:2px;min-width:4px;cursor:default}
+.cseg:first-child{border-radius:4px 2px 2px 4px}.cseg:last-child{border-radius:2px 4px 4px 2px}
+.cseg:hover,.cseg:focus-visible{outline:2px solid var(--pencil);outline-offset:1px}
+.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s4{background:var(--s4)}.s5{background:var(--s5)}.s6{background:var(--s6)}
+.ctip{min-height:1.4em;font-size:15px;color:var(--muted)}
+.clist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.clist li{display:grid;grid-template-columns:14px 1fr auto auto;gap:10px;align-items:center;border-bottom:1.5px dashed var(--rule);padding:3px 0}
+.clist .sw{width:12px;height:12px;border-radius:3px;display:block}
+.clist .cp{color:var(--muted);font-size:15px}
+.clist .cv{min-width:7ch;text-align:right}
+.cdet summary{cursor:pointer;font-family:var(--f-display);font-size:18px}
+.tblwrap{overflow-x:auto;max-width:100%}
+.ctable{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+.ctable th,.ctable td{border:1.5px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+.ctable th{font-family:var(--f-display);font-weight:700}
+.ctable .n{text-align:right;white-space:nowrap}
+.ctable tr.sum td{font-weight:700}
+.plist{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .costcard{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c}}
+:root[data-theme="dark"] .costcard{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c}
+.wx .wear{flex-basis:100%;color:var(--pencil)}
+.wx .wear b{color:var(--blue);margin-right:6px}
+.wxc>b{font-size:17px;line-height:1.35}
+
+/* leaflet 1.9.4 (inlined) */
+.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(images/layers.png);width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:url(images/layers-2x.png);background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(images/marker-icon.png)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* map */
+.mapbox{padding:6px}
+#leaf{height:min(62vh,500px);min-height:320px;border-radius:12px 18px 14px 10px;background:var(--blue-soft);z-index:0}
+.mapbar{display:flex;flex-wrap:wrap;gap:6px}
+.mchip{--c:var(--blue);font:inherit;font-size:15px;color:var(--pencil);background:var(--card);border:2px solid var(--c);border-radius:var(--wob2);padding:2px 12px;cursor:pointer;min-height:36px}
+.mchip.on{background:var(--c);color:#fff;border-color:var(--pencil);box-shadow:2px 2px 0 var(--pencil)}
+.mchip:focus-visible,.maplist button:focus-visible{outline:3px dashed var(--blue);outline-offset:2px}
+.mk span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:700 12px/1 var(--f-num);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--pencil)}
+.mapnote{font-size:14px;color:var(--muted)}
+.maplist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.maplist button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:15px;color:var(--pencil);background:var(--card);border:2px solid var(--rule);border-radius:var(--wob2);padding:6px 10px;cursor:pointer;min-height:40px}
+.maplist .no{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font:700 12px/1 var(--f-num)}
+.maplist .dt{flex:none;color:var(--muted);font-size:14px;font-family:var(--f-num);min-width:6.5em}
+.maplist .nm{min-width:0}
+.mcats{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}.mk.cand span{border-radius:7px;font-size:13px}.mk .badge{position:absolute;top:-7px;right:-9px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#e53935;color:#fff;font:700 10.5px/14px system-ui,sans-serif;text-align:center;border:1.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.35)}.maplist .sh{margin:8px 0 2px;font-size:14px;color:var(--muted);font-weight:700}.maplist .no.sq{border-radius:6px;font-size:13px}.maplist small{color:var(--muted);font-size:13px}
+
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--card);color:var(--pencil);border:2px solid var(--pencil);box-shadow:3px 3px 0 var(--pencil)}
+.leaflet-popup-content{font-family:var(--f-body);font-size:15px;line-height:1.45;margin:10px 12px}
+.leaflet-popup-content b{font-size:16px}
+.leaflet-container{font-family:var(--f-body)}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.leaflet-control-zoom a{background:var(--card);color:var(--pencil)}
+.leaflet-control-attribution{background:rgba(255,255,255,.75);font-size:10px}
+:root[data-theme="dark"] .leaflet-tile-pane{filter:invert(.9) hue-rotate(180deg) brightness(.95) contrast(.9)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .leaflet-tile-pane{filter:invert(.9) hue-rotate(180deg) brightness(.95) contrast(.9)}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 13.5 21 7l-2.5 3.5L21 17 3 10.5M9 12l-2 7h2.5l4-6"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top" id="top">
+    <div class="toprow"><div class="eyebrow">SEOUL · INCHEON · 남이섬</div><button type="button" class="themebtn" id="themebtn" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><span id="themelbl">深色</span></button></div>
+    <h1>首爾跨年行程</h1>
+    <div class="meta">
+      <span>日期 <b class="mono">2027/1/2（六）– 1/6（三）</b></span>
+      <span>人數 <b>1 人</b></span>
+      <span>重點 <b>한로로 5th 단독콘서트〔물음표〕</b>・NAVER Arena at INSPIRE</span>
+    </div>
+    <div class="status" aria-label="目前進度">
+      <span class="pill p-ok">機票：已訂（長榮 BR156／BR155）</span>
+      <span class="pill p-ok">住宿：已訂 ONU STAY 益善</span>
+      <span class="pill p-wait">演唱會：場次待定（1/2 或 1/3）</span>
+    </div>
+    <div class="cd" id="cd" aria-live="polite"></div>
+  </header>
+
+  <nav class="days" aria-label="選擇日期">
+    <a href="#d1" class="concert"><small>DAY 1・週六</small><span class="mono">1/2</span></a>
+    <a href="#d2" class="concert"><small>DAY 2・週日</small><span class="mono">1/3</span></a>
+    <a href="#d3"><small>DAY 3・週一</small><span class="mono">1/4</span></a>
+    <a href="#d4"><small>DAY 4・週二</small><span class="mono">1/5</span></a>
+    <a href="#d5"><small>DAY 5・週三</small><span class="mono">1/6</span></a>
+  </nav>
+
+  <section class="block" id="todo">
+    <div class="todo">
+      <h2>出發前待辦</h2>
+      <p class="sub" style="color:var(--ink)">勾選只存在你這台裝置。</p>
+      <h3>演唱會</h3>
+      <ul class="checks">
+        <li><input type="checkbox" id="c-nolid"><label for="c-nolid">NOL World 帳號完成 <b>Verified Member</b> 護照驗證，英文姓名和護照一致</label></li>
+        <li><input type="checkbox" id="c-ticket"><label for="c-ticket">在<b>國際版</b>購票（<a href="https://world.nol.com/en/ticket/products/26015537" target="_blank" rel="noopener">NOL World</a>／<a href="https://tkglobal.melon.com/performance/index.htm?langCd=EN&amp;prodId=214165" target="_blank" rel="noopener">Melon Global</a>），決定 1/2 或 1/3 場<span class="due">截止：前一天 11:00</span></label></li>
+        <li><input type="checkbox" id="c-proof"><label for="c-proof">確認購票明細能在 App／網頁開出來（現場取票<b>不收截圖</b>）</label></li>
+      </ul>
+      <h3>機票與住宿</h3>
+      <ul class="checks">
+        <li><input type="checkbox" id="c-flight2" checked><label for="c-flight2">機票已訂：長榮 BR156（1/2 松山→金浦）／BR155（1/6 金浦→松山），來回 NT$11,950</label></li>
+        <li><input type="checkbox" id="c-seat"><label for="c-seat">長榮線上選位、確認托運行李額度（經濟艙一般為 23kg）</label></li>
+        <li><input type="checkbox" id="c-hotel2" checked><label for="c-hotel2">住宿已訂：ONU STAY 益善 1/2–1/6（可免費取消到 12/19）</label></li>
+        <li><input type="checkbox" id="c-hotelwatch"><label for="c-hotelwatch">12/19 前可再比價：已訂每晚約 2,463；12/1 起其他飯店都比已訂貴，ONU STAY 同期已完售<span class="due">取消期限 12/19</span></label></li>
+        <li><input type="checkbox" id="c-flash"><label for="c-flash">Agoda 11/27 單日閃購再查一次，有更便宜就改訂<span class="due">11/27</span></label></li>
+      </ul>
+      <h3>付款</h3>
+      <ul class="checks">
+        <li><input type="checkbox" id="c-card27"><label for="c-card27">查 2027 年 1 月的信用卡海外條款，需要的先登錄（富邦 J 加碼每季限量）<span class="due">12 月底</span></label></li>
+        <li><input type="checkbox" id="c-wow"><label for="c-wow">WOWPASS 卡帶著、App 綁好；確認 1 月有沒有回饋活動</label></li>
+      </ul>
+      <h3>證件與上網</h3>
+      <ul class="checks">
+        <li><input type="checkbox" id="c-keta" checked><label for="c-keta">K-ETA：官網 2026/11/23 公告免申請措施延長到 <b>2027/12/31</b>，1/2 入境不用申請（公告寫「目前適用的國家」，沒逐一列名；出發前一週可在 <a href="https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332883" target="_blank" rel="noopener">K-ETA 官網</a>掃護照確認是否顯示「K-ETA 면제 대상」）</label></li>
+        <li><input type="checkbox" id="c-arrival"><label for="c-arrival">填寫電子入境卡（e-Arrival Card）</label></li>
+        <li><input type="checkbox" id="c-itx"><label for="c-itx">訂 1/4 ITX-青春 回程座位：加平 16:22 → 清涼里（Korail／Let's Korail App）</label></li>
+        <li><input type="checkbox" id="c-tmoney"><label for="c-tmoney">準備 T-money 交通卡並加值（散場時售票機會排很長）</label></li>
+        <li><input type="checkbox" id="c-sim"><label for="c-sim">eSIM 或網卡（取票要打開購票明細，手機不能斷網）</label></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="pack">
+    <h2>行李清單</h2>
+    <p class="sub">依 1 月初首爾（平均高溫 1.6°C、低溫 −5.8°C）和演唱會整理。勾選只存在你這台裝置。</p>
+    <div class="glass pack">
+      <div class="packgrid">
+        <div>
+          <h3>證件與票券</h3>
+          <ul class="checks">
+            <li><input type="checkbox" id="p-passport"><label for="p-passport"><b>護照正本</b>（演唱會取票必備，影本、照片都不收）</label></li>
+            <li><input type="checkbox" id="p-ticket"><label for="p-ticket">演唱會購票明細：確認 App／網頁開得出來（不收截圖）</label></li>
+            <li><input type="checkbox" id="p-flight"><label for="p-flight">機票訂位確認、住宿訂房確認</label></li>
+            <li><input type="checkbox" id="p-card"><label for="p-card">信用卡（海外回饋卡，取消時會退海外手續費的那張）＋少量韓元現金</label></li>
+            <li><input type="checkbox" id="p-tmoney"><label for="p-tmoney">T-money 交通卡（沒有的話到便利商店買）</label></li>
+          </ul>
+          <h3>電子用品</h3>
+          <ul class="checks">
+            <li><input type="checkbox" id="p-phone"><label for="p-phone">手機、充電線</label></li>
+            <li><input type="checkbox" id="p-power"><label for="p-power"><b>行動電源</b>（低溫很耗電；要放隨身行李，不能托運）</label></li>
+            <li><input type="checkbox" id="p-plug"><label for="p-plug">轉接頭：韓國 220V、雙圓腳（C／F 型）</label></li>
+            <li><input type="checkbox" id="p-esim"><label for="p-esim">eSIM 或網卡（取票、查路線都要上網）</label></li>
+          </ul>
+          <h3>保養與藥品</h3>
+          <ul class="checks">
+            <li><input type="checkbox" id="p-lotion"><label for="p-lotion">乳液、護唇膏、護手霜（又乾又冷）</label></li>
+            <li><input type="checkbox" id="p-med"><label for="p-med">常備藥（感冒、腸胃、止痛）、口罩</label></li>
+          </ul>
+        </div>
+        <div>
+          <h3>衣物</h3>
+          <ul class="checks">
+            <li><input type="checkbox" id="p-heat"><label for="p-heat">發熱衣、發熱褲（上下都要）</label></li>
+            <li><input type="checkbox" id="p-mid"><label for="p-mid">毛衣或刷毛中層（室內暖氣強，要好穿脫）</label></li>
+            <li><input type="checkbox" id="p-down"><label for="p-down"><b>長版羽絨外套</b>（過膝最好）</label></li>
+            <li><input type="checkbox" id="p-acc"><label for="p-acc">可滑手機的手套（毛帽＋脖圍改到首爾買頭套，見下方「其他」）</label></li>
+            <li><input type="checkbox" id="p-socks"><label for="p-socks">厚襪</label></li>
+            <li><input type="checkbox" id="p-shoes"><label for="p-shoes"><b>防水、止滑的短靴或運動鞋</b>（不需要雪靴）</label></li>
+            <li><input type="checkbox" id="p-pj"><label for="p-pj">睡衣、換洗衣物</label></li>
+          </ul>
+          <h3>演唱會當天</h3>
+          <ul class="checks">
+            <li><input type="checkbox" id="p-inner"><label for="p-inner">薄的內層（場內很熱，外套要能脫掉塞進包包）</label></li>
+            <li><input type="checkbox" id="p-bag"><label for="p-bag">小包包（寄物處未確認，不要帶大包）</label></li>
+            <li><input type="checkbox" id="p-warm"><label for="p-warm">暖暖包（站位在海邊戶外排隊約 2.5 小時；韓國便利商店叫「핫팩」）</label></li>
+            <li><input type="checkbox" id="p-water"><label for="p-water">有蓋瓶裝水（場內只准帶這個；不帶自拍棒、腳架、大砲鏡頭）</label></li>
+          </ul>
+          <h3>其他</h3>
+          <ul class="checks">
+            <li><input type="checkbox" id="p-bala"><label for="p-bala"><b>到首爾 Daiso 買：</b>人穿的針織頭套「니트 바라클라바」，毛帽連脖圍、包住耳朵到下巴；價格未確認，Daiso 冬季配件多在 ₩1,000–5,000<span class="note"><b>別拿到寵物款</b>：包裝寫「반려동물용 뜨개 바라클라바」、頭圍約 40 cm 的是狗貓用。1/2 到就買；南怡島渡輪、演唱會海邊排隊、晚上燈節都用得到。熱門款可能缺貨，買不到就買毛帽＋脖圍</span></label></li>
+            <li><input type="checkbox" id="p-cramp"><label for="p-cramp">簡易冰爪（南怡島如果有積雪；當地 Daiso、便利商店可買，叫「아이젠」）</label></li>
+            <li><input type="checkbox" id="p-eco"><label for="p-eco">折疊購物袋</label></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="flight">
+    <h2>航班（已訂・來回 NT$11,950）</h2>
+    <p class="sub">長榮航空，台北松山 ⇄ 首爾金浦直飛。兩座都是市區機場，比桃園⇄仁川近很多。</p>
+    <div class="fl-grid">
+      <div class="flc glass pick">
+        <div class="flh"><span class="tag">去程</span><span class="mono">1/2（六）</span><b>長榮 BR156</b><span class="tag" style="margin-left:auto">Airbus A321</span></div>
+        <div class="leg"><div><div class="lt">09:20</div><div class="la">TSA 台北松山</div></div><div class="lm"><svg aria-hidden="true"><use href="#i-plane"/></svg><span class="mono">2h30m</span></div><div class="r"><div class="lt">12:50</div><div class="la">GMP 首爾金浦</div></div></div>
+        <div class="fln">經濟艙座位間距約 79 公分；沒有椅背螢幕，用自己的手機或平板連機上影音。落地後入境約 40 分鐘。金浦機場站有 AREX、地鐵 5／9 號線，到首爾站約 25 分鐘、₩1,650。</div>
+      </div>
+      <div class="flc glass">
+        <div class="flh"><span class="tag alt">回程</span><span class="mono">1/6（三）</span><b>長榮 BR155</b><span class="tag alt" style="margin-left:auto">Airbus A321</span></div>
+        <div class="leg"><div><div class="lt">20:15</div><div class="la">GMP 首爾金浦</div></div><div class="lm"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-plane"/></svg><span class="mono">2h45m</span></div><div class="r"><div class="lt">22:00</div><div class="la">TSA 台北松山</div></div></div>
+        <div class="fln">同樣是 A321，座位間距約 79 公分。起飛前 2 小時到機場：<b>約 17:40 從市區出發</b>。1/6 白天還能玩大半天。</div>
+      </div>
+    </div>
+    <p class="sub">時刻與機型為 Google Flights 查詢結果（時刻 2026/11/20、機型 2026/11/24）；航空公司可能調整機型。<b>實付來回 NT$11,950</b>（含 23kg 托運）。實際時刻與航廈以長榮訂位確認信為準。</p>
+  </section>
+
+  <section class="block" id="concert">
+    <h2>演唱會</h2>
+    <div class="callout glass"><b>한로로 (HANRORO) 5th 단독콘서트 〔물음표〕</b>：1/2（六）18:00、1/3（日）17:00，約 120 分鐘。NAVER Arena at INSPIRE（仁川永宗島）。站位與 2 樓 ₩143,000、3 樓 ₩132,000，每場每人限 4 張，普遍級。</div>
+    <div class="show">
+      <div class="track glass">
+        <h3>1/2（六）場 <small>18:00 開演</small></h3>
+        <ol class="tt">
+          <li class="mv"><span class="t">13:30</span><span class="w">金浦入境後直接搭 AREX → 空港貨物廳舍站（約 35 分），2 號出口轉接駁車<span class="note">行李先寄放（金浦機場或飯店），或確認場館能不能寄物</span></span></li>
+          <li class="key"><span class="t">14:30</span><span class="w">到 INSPIRE，現場取票（售票處 14:00 開）<span class="note">護照正本＋購票明細</span></span></li>
+          <li><span class="t">15:30</span><span class="w">站位依號碼排隊</span></li>
+          <li><span class="t">16:30</span><span class="w">開始入場（對號座也是）</span></li>
+          <li class="red key"><span class="t">18:00</span><span class="w">開演</span></li>
+          <li><span class="t">~20:00</span><span class="w">散場，有安可約 20:15–20:30</span></li>
+          <li class="mv"><span class="t">18:30</span><span class="w">取票截止</span></li>
+        </ol>
+      </div>
+      <div class="track glass">
+        <h3>1/3（日）場 <small>17:00 開演</small></h3>
+        <ol class="tt">
+          <li class="mv"><span class="t">12:00</span><span class="w">首爾站搭 AREX 一般列車 → 空港貨物廳舍站</span></li>
+          <li class="key"><span class="t">13:00</span><span class="w">售票處開放，現場取票<span class="note">護照正本＋購票明細</span></span></li>
+          <li><span class="t">14:30</span><span class="w">站位依號碼排隊</span></li>
+          <li><span class="t">15:30</span><span class="w">開始入場（對號座也是）</span></li>
+          <li class="red key"><span class="t">17:00</span><span class="w">開演</span></li>
+          <li><span class="t">~19:00</span><span class="w">散場，有安可約 19:15–19:30</span></li>
+          <li class="mv"><span class="t">17:30</span><span class="w">取票截止</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout warn"><b>取票與入場規定</b>（NOL、Melon 公告）：海外居民必須在國際版購票，國際版的票<b>只能現場領</b>。取票要帶<b>購票人本人</b>的有效護照正本和購票明細（截圖、影本都不收），不能代領。一人一張實體票才能入場，遺失或損壞不補發。站位叫號過了才到，號碼作廢、排到最後。只能帶有蓋瓶裝水；禁止專業攝影器材、自拍棒、腳架。</div>
+    <h3>怎麼去、怎麼回</h3>
+    <div class="tbl glass"><table>
+      <thead><tr><th>方式</th><th>路線</th><th>費用</th><th>備註</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td><b>AREX＋免費接駁</b></td><td>首爾站搭 AREX 一般列車到<b>空港貨物廳舍站</b>（約 55 分），2 號出口搭 INSPIRE 接駁車</td><td class="n">₩4,450 左右</td><td>最便宜。接駁車往 T1 週末每 30 分一班、往 T2 每 60 分一班，一般營運到 22:00–22:30</td></tr>
+        <tr><td>K-Bus 演唱會專車</td><td>首爾北部（蘆原・君子・往十里）、南部（蠶室・千戶・舍堂・新林・新道林）出發</td><td class="n">來回 ₩29,000 起</td><td>28 座豪華巴士；上車點離鐘路、新村都不近</td></tr>
+        <tr><td>Kakao 巴士</td><td>蠶室、江南、蘆原、麻谷、舍堂等</td><td class="n">未查</td><td>上車點比 K-Bus 少</td></tr>
+      </tbody></table></div>
+    <p class="sub">回程：散場後跟工作人員到 Arena 旁 1 號（黃線）或 2 號（紅線）上車處搭回機場的接駁車，再轉 AREX，往首爾末班約 23:30。排隊抓 30–60 分鐘，回到首爾站約 22:00–22:30（1/2 場）。接駁與動線資料來自 @hanroro.mag 11/17 貼文，當天安排以主辦公告為準。</p>
+  </section>
+
+
+  <section class="block" id="map">
+    <h2>地圖</h2>
+    <div class="mapbar" role="group" aria-label="選擇日期"><button type="button" class="mchip on" data-d="all" aria-pressed="true">全部</button></div>
+    <div class="mapbox glass"><div id="leaf" aria-label="行程互動地圖"></div></div>
+    <p class="mapnote">日期按鈕顯示每天行程（含轉乘站和回住宿），右邊「🎉 活動／🛍 購物／🍴 餐廳」三個開關可分別顯示或隱藏候選地點。目前縮放下會疊在一起的圖釘合併成一個，右上角紅色數字是合併了幾個，點一下放大；放到最大仍重疊的會散開排列。點編號或下方清單看時間、說明和 Naver 地圖連結；可用滑鼠滾輪或雙指縮放。虛線只是依時間順序連起來，不是實際路線。1/2、1/3 的演唱會行程只會去其中一天。底圖是 OpenStreetMap 圖磚，只預先下載了行程會去的區域，拖到別處會是空白。座標取自 Naver 地圖（2026/11/28）。</p>
+    <ol class="maplist" id="maplist"></ol>
+  </section>
+  <section class="block" id="events">
+    <h2>活動</h2>
+    <p class="sub">行程期間（1/2–1/6）有在辦的冬季活動，多數免費。日期以主辦公告為準。</p>
+    <div class="show">
+      <div class="track glass">
+        <h3>首爾燈節 서울빛초롱축제 <small>清溪川</small></h3>
+        <ol class="tt">
+          <li><span class="t">期間</span><span class="w">至 2027/1/31<span class="note">2026/12/11（五）開幕；日期與時間是首爾觀光財團的事業介紹，節慶官網目前只寫「預定 12 月」，細節開幕前公布。1/2–1/6 都在期間內</span></span></li>
+          <li class="key"><span class="t">時間</span><span class="w">每天 18:00–23:00</span></li>
+          <li><span class="t">地點</span><span class="w">清溪廣場 → 三一橋<span class="note">光化門站 5 號出口步行約 100 m；東端三一橋離鐘路3街一帶飯店（Venue G、納法爾）步行約 5–10 分</span></span></li>
+          <li><span class="t">門票</span><span class="w">免費</span></li>
+          <li class="tbd"><span class="t">建議</span><span class="w">1/4 或 1/5 晚上，從清溪廣場往東走回飯店<span class="note">演唱會散場回首爾（約 21:00–22:30）也還趕得上</span></span></li>
+        <li><span class="t">連結</span><span class="w"><a href="https://festival.seoul.go.kr/festival/main/festivalMain.do" target="_blank" rel="noopener">首爾市節慶網站</a>（目前只寫「預定 12 月」）、<a href="https://www.yugacrew.com/crewletter/seoul-lantern-festival-2026" target="_blank" rel="noopener">日期整理（引用首爾觀光財團）</a></span></li></ol>
+      </div>
+      <div class="track glass">
+        <h3>石村湖燈光節 석촌호수 루미나리에 <small>蠶室</small></h3>
+        <ol class="tt">
+          <li><span class="t">期間</span><span class="w">2026/10/30 – 2027/2/28</span></li>
+          <li class="key"><span class="t">時間</span><span class="w">每天 17:30–22:30</span></li>
+          <li><span class="t">地點</span><span class="w">石村湖畔（樂天世界塔旁）<span class="note">燈光隧道、愛心 LED，湖面倒映樂天世界塔；附近松理團路有咖啡廳</span></span></li>
+          <li><span class="t">門票</span><span class="w">免費（開放式湖畔公園）</span></li>
+          <li class="tbd"><span class="t">建議</span><span class="w">離鐘路較遠（地鐵約 40 分），可排在想去樂天塔或蠶室的那晚</span></li>
+        <li><span class="t">連結</span><span class="w"><a href="https://mediahub.seoul.go.kr/archives/2016661" target="_blank" rel="noopener">首爾市 Media Hub</a></span></li></ol>
+      </div>
+      <div class="track glass">
+        <h3>首爾之光 光化門 서울라이트 광화문（＋光化門市集） <small>光化門廣場</small></h3>
+        <ol class="tt"><li><span class="t">期間</span><span class="w">展期 2026/12/11 – <b>2027/1/10</b>，每天 18:00–23:00；主題「윤슬：시간의 수면」（波光：時間的水面）<span class="note">廣場上的燈光裝置「빛의 여정」（光之旅程，4 區）和民眾參與程式到 1/10 都在</span></span></li><li class="key"><span class="t">外牆秀</span><span class="w">光化門媒體外牆只到 <b>1/3（日）</b>：18:00–22:30 每整點、半點一場，每場約 27 分鐘<span class="note">6 部作品輪播（序曲「빛의 교대」等）；廣場北端月臺前有觀眾席。市集週一至週四 17:30–22:00、週五至週日到 22:30（貼文資料）</span></span></li><li><span class="t">地點</span><span class="w">5 號線光化門站 7 號出口（經海駝廣場通道）、或 3 號線景福宮站 6 號出口<span class="note">和清溪川燈節起點（清溪廣場）相連，可一起逛；免費</span></span></li><li class="tbd"><span class="t">建議</span><span class="w">想看外牆秀：選 1/2 場就排 1/3 晚上（整點或半點前到）；選 1/3 場就看不到，但 1/4–1/5 晚上廣場燈光、市集跟燈節都還在</span></li><li><span class="t">連結</span><span class="w"><a href="https://www.seoullightgwanghwamun.com/ko/about/overview" target="_blank" rel="noopener">官網：活動概要</a>、<a href="https://www.seoullightgwanghwamun.com/ko/facade/program" target="_blank" rel="noopener">外牆秀場次</a>、<a href="https://www.seoullightgwanghwamun.com/ko/about/directions" target="_blank" rel="noopener">交通</a></span></li></ol>
+      </div>
+      <div class="track glass">
+        <h3>首爾廣場溜冰場 서울광장 스케이트장 <small>市廳</small></h3>
+        <ol class="tt"><li><span class="t">期間</span><span class="w">2026–27 季官方還沒公布（貼文寫 12/18 – 2/9）<span class="note">去年是 12/19 – 2/8，每年 12 月中開</span></span></li><li class="key"><span class="t">時間</span><span class="w">去年：週日至週五 10:00–21:30，週六與國定假日到 23:00<span class="note">貼文寫週五、六到 00:30，官方未證實</span></span></li><li><span class="t">門票</span><span class="w"><b>₩1,000</b>／1 小時（含冰鞋、安全帽；去年價格，已維持 22 年）<span class="note">1・2 號線市廳站</span></span></li><li><span class="t">連結</span><span class="w"><a href="https://news.seoul.go.kr/culture/archives/531226" target="_blank" rel="noopener">首爾市公告（2025–26 季）</a></span></li></ol>
+      </div>
+      <div class="track glass">
+        <h3>樂天城聖誕市集 롯데타운 크리스마스 마켓 <small>蠶室</small></h3>
+        <ol class="tt"><li><span class="t">期間</span><span class="w">2026/11/19 – <b>2027/1/3</b>（新聞稿）<span class="note">地點是蠶室 World Park 戶外草坪（樂天世界塔旁）</span></span></li><li class="key"><span class="t">時間</span><span class="w">11:30–22:00（部落格整理，官方未見）</span></li><li><span class="t">預約</span><span class="w"><b>入場不用預約</b>；要預約的是 2 樓旋轉木馬：在市集店家合計消費滿 ₩20,000，拿收據到機台預約<span class="note">貼文說「沒預約進不去」應是指旋轉木馬或休息室</span></span></li><li class="tbd"><span class="t">建議</span><span class="w">只到 1/3，和石村湖燈光節同一區；選 1/2 場的話 1/3 白天或晚上可去</span></li><li><span class="t">連結</span><span class="w"><a href="https://www.koreancenter.or.kr/news/articleView.html?idxno=1436227" target="_blank" rel="noopener">開幕新聞（11/19）</a></span></li></ol>
+      </div>
+    </div>
+    <p class="sub">來源：Threads @seoul.friends.tw（2026/11/24）、@kleam_myeongdong（2026/10/27）、@mkumahk_ig（2026/11/25）；<a href="https://www.seoullightgwanghwamun.com/ko/about/overview" target="_blank" rel="noopener">首爾之光 光化門官網</a>（2026/11/27 讀取）；首爾市 Media Hub（石村湖、溜冰場去年資料）；樂天城市集新聞稿（2026/11/19）。2026/11/27 逐項核對。</p>
+  </section>
+
+  <main style="display:flex;flex-direction:column;gap:22px" id="plan">
+    <h2>每日行程（草稿）</h2>
+
+    <section class="day glass" id="d1">
+      <div class="dayhead"><div class="when"><span class="date">DAY 1・2027/1/2（六）</span><h2>抵達首爾＋演唱會（若選 1/2 場）</h2></div><div class="seal red"><b>18:00</b>演唱會</div></div>
+      <div class="daybody">
+        <div class="wx"><span>首爾 1 月平年</span><b class="mono">高 1.6°C／低 −5.8°C</b><span>INSPIRE 在海邊，排隊時最冷</span><span class="wear"><b>穿搭</b>機上穿薄、羽絨帶上機（台北約 15°C）。選 1/2 場：發熱衣褲＋薄長袖＋過膝羽絨、毛帽手套，暖暖包貼腰和腳底；進場後外套塞包包</span></div>
+        <ol class="tt">
+          <li class="key"><span class="t">09:20</span><span class="w">台北松山起飛（長榮 BR156）</span></li>
+          <li><span class="t">12:50</span><span class="w">抵達金浦，入境約 40 分鐘</span></li>
+          <li class="mv"><span class="t">13:30</span><span class="w">選 1/2 場：AREX 直接到空港貨物廳舍站，轉接駁車去 INSPIRE<span class="note">選 1/3 場：AREX 或地鐵進市區（約 25 分），先 check-in</span></span></li>
+          <li class="red key"><span class="t">18:00</span><span class="w">한로로 演唱會（若選 1/2 場）</span></li>
+          <li class="mv"><span class="t">~21:00</span><span class="w">接駁車＋AREX 回首爾，約 22:00–22:30 到飯店</span></li>
+        </ol>
+        <p class="stay">住宿 <b>ONU STAY 益善</b>（敦化門路 61，鐘路3街站約 400 m）；沒電梯，行李要提上樓（店主會幫忙）</p>
+      </div>
+    </section>
+
+    <section class="day glass" id="d2">
+      <div class="dayhead"><div class="when"><span class="date">DAY 2・2027/1/3（日）</span><h2>演唱會（若選 1/3 場）</h2></div><div class="seal red"><b>17:00</b>演唱會</div></div>
+      <div class="daybody">
+        <div class="wx"><span>首爾 1 月平年</span><b class="mono">高 1.6°C／低 −5.8°C</b><span>演唱會日：戶外排隊冷、場內熱</span><span class="wear"><b>穿搭</b>選 1/3 場同 1/2 的演唱會穿法（內層要薄、能脫）。不看演唱會：發熱衣＋毛衣＋羽絨，室內暖氣強，進店就拉開外套</span></div>
+        <ol class="tt">
+          <li class="tbd"><span class="t">上午</span><span class="w">市區自由活動（待定）</span></li>
+          <li class="mv"><span class="t">12:00</span><span class="w">首爾站搭 AREX → 空港貨物廳舍站，轉接駁車</span></li>
+          <li class="red key"><span class="t">17:00</span><span class="w">한로로 演唱會（若選 1/3 場）</span></li>
+          <li class="mv"><span class="t">~20:00</span><span class="w">回首爾</span></li>
+        </ol>
+        <p class="stay">若選 1/2 場，這天改成市區行程。</p>
+      </div>
+    </section>
+
+    <section class="day glass" id="d3">
+      <div class="dayhead"><div class="when"><span class="date">DAY 3・2027/1/4（一）</span><h2>南怡島一日遊</h2></div><div class="seal jade"><b>平日</b>人少</div></div>
+      <div class="daybody">
+        <div class="wx"><span>南怡島 1 月</span><b class="mono">比首爾冷</b><span>江邊風大；下雪機率低，若有積雪帶冰爪</span><span class="wear"><b>穿搭</b>全天戶外：發熱衣褲上下＋刷毛中層＋過膝羽絨，脖圍蓋到下巴、毛帽蓋耳朵；防水止滑鞋＋厚襪。渡輪上江風最冷</span></div>
+        <ol class="tt">
+          <li class="mv"><span class="t">08:00</span><span class="w">ONU STAY 出發，步行約 6 分到鐘路3街站</span></li>
+          <li class="mv"><span class="t">08:06</span><span class="w">1 號線 → 回基站（08:21）<span class="note">早上通勤時段，車上會擠</span></span></li>
+          <li class="mv"><span class="t">08:26</span><span class="w">京春線 → 加平站（09:19），刷 T-money 即可，不用訂位</span></li>
+          <li class="mv"><span class="t">09:44</span><span class="w">公車 10-4 → 南怡島（09:51）<span class="note">等車約 25 分；趕時間可在加平站搭計程車，約 5 分鐘</span></span></li>
+          <li class="key"><span class="t">10:00</span><span class="w">買票、搭船進島<span class="note">成人 ₩19,000，含來回渡輪；開放 08:00–21:00；也可選滑索（Zipwire）₩55,000 進島</span></span></li>
+          <li><span class="t">10:15</span><span class="w">島上散步：水杉林道、松樹林道、銀杏林道、《冬季戀歌》場景<span class="note">冬天樹葉落光，景色以林道和江景為主</span></span></li>
+          <li><span class="t">12:30</span><span class="w">午餐：回碼頭吃春川辣炒雞排 <a href="https://map.naver.com/p/entry/place/11822730" target="_blank" rel="noopener">남이섬꼬꼬춘천닭갈비</a>（北漢江邊路 1045，碼頭步行約 5 分）<span class="note">Naver 訪客評論 11,689・Kakao ★4.7（793）・Google ★4.1；週一 09:30–20:00，食材賣完會提早收。備選：<a href="https://map.naver.com/p/entry/place/19147769" target="_blank" rel="noopener">힐링닭갈비 가평본점</a>（Google ★4.4・Naver 4,292，週一 10:00–19:30）、<a href="https://map.naver.com/p/entry/place/38018471" target="_blank" rel="noopener">아띠춘천닭갈비</a>（Kakao ★4.4，每天 09:00–21:00）。一人份多為 2 人起點，可問能否點 1 人份</span></span></li>
+          <li><span class="t">13:30</span><span class="w">繼續逛島、喝咖啡取暖</span></li>
+          <li class="mv"><span class="t">15:30</span><span class="w">搭船回碼頭</span></li>
+          <li class="mv"><span class="t">15:51</span><span class="w">公車 10-4 → 加平站（15:56）</span></li>
+          <li class="key"><span class="t">16:22</span><span class="w">ITX-青春 → 清涼里（17:02），轉 1 號線回鐘路3街（17:21）<span class="note">ITX 是對號座，先在 Korail 訂；沒訂到可改搭京春線地鐵，多約 30 分</span></span></li>
+          <li><span class="t">17:30</span><span class="w">回到 ONU STAY 休息</span></li>
+          <li><span class="t">18:00</span><span class="w">（可選）清溪川首爾燈節，走路就到</span></li>
+        </ol>
+        <p class="sub">晚一點回來：公車 16:51 → 加平站，ITX 17:15 → 清涼里 17:54，18:18 回到住宿。交通時刻為 Naver 地圖大眾運輸查詢（1/4 08:00、15:00、16:30 出發）；票價與開放時間為 Naver 地點資訊（2026/11/24）。</p>
+      </div>
+    </section>
+
+    <section class="day glass" id="d4">
+      <div class="dayhead"><div class="when"><span class="date">DAY 4・2027/1/5（二）</span><h2>首爾市區</h2></div><div class="seal dim"><b>自由</b>待定</div></div>
+      <div class="daybody">
+        <div class="wx"><span>首爾 1 月平年</span><b class="mono">高 1.6°C／低 −5.8°C</b><span>白天室內多，晚上燈節站著看最冷</span><span class="wear"><b>穿搭</b>發熱衣＋毛衣或刷毛＋羽絨；晚上看燈節加暖暖包和手套</span></div>
+        <ol class="tt"><li class="tbd"><span class="t">白天</span><span class="w">待安排（南怡島備用日）</span></li><li><span class="t">18:00</span><span class="w">清溪川首爾燈節（免費，開到 23:00，見「活動」）</span></li></ol>
+      </div>
+    </section>
+
+    <section class="day glass" id="d5">
+      <div class="dayhead"><div class="when"><span class="date">DAY 5・2027/1/6（三）</span><h2>回程</h2></div><div class="seal dim"><b>TSA</b>回程</div></div>
+      <div class="daybody">
+        <div class="wx"><span>首爾 1 月平年</span><b class="mono">高 1.6°C／低 −5.8°C</b><span>回程日，台北晚上約 15°C</span><span class="wear"><b>穿搭</b>白天照市區穿法；厚外套和毛衣穿上身不托運（省行李空間），上機後脫掉</span></div>
+        <ol class="tt">
+          <li class="tbd"><span class="t">白天</span><span class="w">市區自由活動（check-out 後行李可寄飯店）</span></li>
+          <li class="mv"><span class="t">17:40</span><span class="w">取行李，AREX 或地鐵到金浦（約 25 分）</span></li>
+          <li class="key"><span class="t">20:15</span><span class="w">金浦起飛（長榮 BR155），22:00 抵達松山</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <section class="block" id="hotel">
+    <h2>住宿</h2>
+    <div class="callout glass"><b>已訂：ONU STAY 益善（ONU STAY Ikseon）</b>　1/2–1/6 共 4 晚，<b>總價 NT$9,850</b>（每晚約 2,463），房型以訂單為準。Agoda 9.4（1,764 則）、Google ★5.0。地址：首爾鐘路區敦化門路 61；鐘路3街站約 400 m、安國站約 560 m。<b>免費取消到 12/19</b>。</div>
+    <h3>其他選擇（12/1 起都比已訂貴，ONU STAY 同期已完售）</h3>
+    <p class="sub">Agoda，1/2 入住 4 晚、1 位大人，2026/12/1 自動比價重抓（Hotel Atrium 為 11/24 價格）。含稅價＝不含稅價 × 各飯店結帳頁稅率（ONU STAY 稅率未取得，以 10% 估）。預算每晚 NT$3,000。</p>
+    <div class="tbl glass"><table>
+      <thead><tr><th>飯店</th><th>位置</th><th>Agoda</th><th>Google</th><th>每晚含稅</th><th>4 晚</th><th>重點</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td><b>ONU STAY 益善（已訂）</b></td><td>益善洞</td><td class="n">9.4（1,764）</td><td class="n">★5.0</td><td class="n"><b>約 2,463</b></td><td class="n"><b>9,850</b></td><td>已訂價格；12/1 Agoda 同期<b>已完售</b>，不要取消</td></tr>
+        <tr><td><b>梨大首爾大旅館</b></td><td>梨大站 210 m</td><td class="n">9.1（2,000）</td><td class="n">★4.3</td><td class="n">2,797</td><td class="n">11,188</td><td>便宜單人房已沒了，剩雙人房，比已訂貴約 1,338；離鐘路遠</td></tr>
+        <tr><td>Hotel Yaja Jongno</td><td>鐘路3街站</td><td class="n">8.3（725）</td><td class="n">—</td><td class="n">3,022</td><td class="n">12,088</td><td>貴約 560／晚、評分較低</td></tr>
+        <tr><td>SimpleStay Hotel</td><td>鐘路3街站</td><td class="n">8.5（280）</td><td class="n">★4.7</td><td class="n">3,108</td><td class="n">12,432</td><td>Google 說含早餐</td></tr>
+        <tr><td>Venue G 飯店</td><td>清溪川</td><td class="n">8.3（18,444）</td><td class="n">★3.9</td><td class="n">3,573</td><td class="n">14,292</td><td>有電梯；設施舊</td></tr>
+        <tr><td>納法爾 Hotel Nafore</td><td>清溪川</td><td class="n">8.3（3,371）</td><td class="n">★4.2</td><td class="n">3,719</td><td class="n">14,876</td><td>房間大、地暖</td></tr>
+        <tr><td>Top Hotel &amp; Residence</td><td>仁寺洞</td><td class="n">8.7（2,368）</td><td class="n">★4.3</td><td class="n">3,722</td><td class="n">14,888</td><td>雙床房</td></tr>
+        <tr><td>Grid Inn 格子旅館</td><td>鐘路3街站 110 m</td><td class="n">8.8（4,346）</td><td class="n">★4.5</td><td class="n">3,589</td><td class="n">14,356</td><td>離地鐵最近</td></tr>
+        <tr><td>首爾鐘路中庭飯店 Hotel Atrium</td><td>鐘路5街站 350 m</td><td class="n">8.3（9,498）</td><td class="n">★4.1</td><td class="n">3,896</td><td class="n">15,585</td><td>早餐評價好；廣藏市場旁</td></tr>
+        <tr><td>Dormy Inn EXPRESS 仁寺洞</td><td>仁寺洞</td><td class="n">8.9（5,478）</td><td class="n">★4.3</td><td class="n">4,288</td><td class="n">17,152</td><td>單人房</td></tr>
+        <tr><td>The Prima Hotel Jongno</td><td>仁寺洞</td><td class="n">9.0（5,273）</td><td class="n">★4.6</td><td class="n">4,772</td><td class="n">19,088</td><td>評價好但貴</td></tr>
+      </tbody></table></div>
+    <h3>交通比較（Naver 地圖大眾運輸，查詢時間標在欄位）</h3>
+    <div class="tbl glass"><table>
+      <thead><tr><th>住宿位置</th><th>南怡島碼頭<br><span class="sub">1/4（一）08:00 出發</span></th><th>INSPIRE<br><span class="sub">1/3（日）12:00 出發</span></th><th>金浦機場國際線<br><span class="sub">1/6（三）17:30 出發</span></th></tr></thead>
+      <tbody>
+        <tr class="hl"><td><b>ONU STAY 益善</b><br><span class="sub">鐘路3街站／安國站</span></td><td>約 1h50：1 號線到清涼里，09:10 ITX-青春 → 加平 09:49，再搭公車或計程車到碼頭<br><span class="sub">或 1 號線→回基→京春線→加平，公車 10-4，約 1h55</span></td><td>約 1h50：5 號線→孔德轉 AREX→雲西站，轉公車永宗 7</td><td><b>約 54 分</b>：5 號線直達金浦機場站</td></tr>
+        <tr><td>鐘路3街一帶<br><span class="sub">Yaja、SimpleStay、Venue G、納法爾、Grid Inn</span></td><td><b>約 1h55</b>：1 號線→回基→京春線→加平，公車 10-4</td><td>約 2h：公車 173 到首爾站轉 AREX，或 5 號線到金浦轉 AREX</td><td>約 1h：5 號線直達</td></tr>
+        <tr><td>鐘路5街<br><span class="sub">Hotel Atrium</span></td><td><b>約 1h54</b>：鐘路5街 1 號線→回基→京春線，公車 10-4</td><td>約 2h：公車 271 到弘大入口轉 AREX</td><td>約 1h：5 號線直達</td></tr>
+        <tr><td>梨大<br><span class="sub">梨大首爾大旅館</span></td><td>約 2h05：公車 271 到清涼里轉 ITX；地鐵要約 2h30</td><td><b>約 1h40</b>：2 號線一站到弘大入口轉 AREX</td><td><b>約 38 分</b>：公車＋AREX</td></tr>
+      </tbody></table></div>
+    <p class="sub">南怡島：ITX-青春是對號座，要另外買座位；加平站到碼頭可搭公車 10-4（約 7 分）或計程車。往 INSPIRE 的 Naver 路線走運西站＋公車永宗 7；也可以照 @hanroro.mag 的建議在空港貨物廳舍站下車搭免費接駁（未列入 Naver 結果）。</p>
+    <p class="sub">全部都有可免費取消的方案。比較檔在 repo 的 <span class="mono">hotel-search/agoda_stay_2027-01-02_4.html</span>。</p>
+  </section>
+
+
+  <section class="block" id="cost">
+    <h2>花費分析</h2>
+    <p class="sub">一人、1/2–1/6。韓元以 2026/11/24 市場中間價 1 韓元 ≈ NT$0.0244 換算；刷卡另加約 1.5% 海外手續費，換現金會再貴一點。購物沒算進去。</p>
+    <div class="costcard glass">
+      <div class="ctot"><span class="sub">預估總花費</span><b class="mono">NT$32,154</b><span class="sub mono">其中韓元約 ₩410,000</span></div>
+      <div class="cbar" role="img" aria-label="花費比例：機票 37%、住宿 31%、餐飲 15%、門票 12%、交通 4%、上網 1%"><span class="cseg s1" style="flex:11950" data-tip="機票：NT$11,950（37%）" tabindex="0"></span><span class="cseg s2" style="flex:9850" data-tip="住宿：NT$9,850（31%）" tabindex="0"></span><span class="cseg s3" style="flex:4880" data-tip="餐飲：NT$4,880（15%）" tabindex="0"></span><span class="cseg s4" style="flex:3953" data-tip="門票：NT$3,953（12%）" tabindex="0"></span><span class="cseg s5" style="flex:1171" data-tip="交通：NT$1,171（4%）" tabindex="0"></span><span class="cseg s6" style="flex:350" data-tip="上網：NT$350（1%）" tabindex="0"></span></div>
+      <div class="ctip" id="ctip" role="status"></div>
+      <ul class="clist"><li><i class="sw s1" aria-hidden="true"></i><span class="cn">機票</span><span class="cp mono">37%</span><span class="cv mono">NT$11,950</span></li><li><i class="sw s2" aria-hidden="true"></i><span class="cn">住宿</span><span class="cp mono">31%</span><span class="cv mono">NT$9,850</span></li><li><i class="sw s3" aria-hidden="true"></i><span class="cn">餐飲</span><span class="cp mono">15%</span><span class="cv mono">NT$4,880</span></li><li><i class="sw s4" aria-hidden="true"></i><span class="cn">門票</span><span class="cp mono">12%</span><span class="cv mono">NT$3,953</span></li><li><i class="sw s5" aria-hidden="true"></i><span class="cn">交通</span><span class="cp mono">4%</span><span class="cv mono">NT$1,171</span></li><li><i class="sw s6" aria-hidden="true"></i><span class="cn">上網</span><span class="cp mono">1%</span><span class="cv mono">NT$350</span></li></ul>
+    </div>
+    <details class="cdet"><summary>明細</summary>
+      <div class="tblwrap"><table class="ctable"><thead><tr><th>項目</th><th>依據</th><th class="n">韓元</th><th class="n">新台幣</th></tr></thead><tbody><tr><td>機票</td><td>長榮 BR156／BR155 來回，實付</td><td class="n mono">—</td><td class="n mono">11,950</td></tr><tr><td>住宿</td><td>ONU STAY 益善 4 晚，實付</td><td class="n mono">—</td><td class="n mono">9,850</td></tr><tr><td>餐飲</td><td>每天約 ₩40,000 × 5 天（估）</td><td class="n mono">₩200,000</td><td class="n mono">4,880</td></tr><tr><td>門票</td><td>演唱會 ₩143,000（站位／2 樓；3 樓 ₩132,000）＋南怡島 ₩19,000</td><td class="n mono">₩162,000</td><td class="n mono">3,953</td></tr><tr><td>交通</td><td>地鐵、AREX 往返 INSPIRE、南怡島京春線＋公車＋ITX（估）</td><td class="n mono">₩48,000</td><td class="n mono">1,171</td></tr><tr><td>上網</td><td>eSIM 5 天（估）</td><td class="n mono">—</td><td class="n mono">350</td></tr><tr class="sum"><td>合計</td><td></td><td class="n mono">₩410,000</td><td class="n mono">32,154</td></tr></tbody></table></div>
+    </details>
+  </section>
+
+  <section class="block" id="pay">
+    <h2>付款與回饋</h2>
+    <div class="callout glass"><b>先看這裡：</b>以下回饋是各卡 <b>2026 年下半年</b>的條款。2027 年 1 月的版本銀行還沒公布（11/24 查），12 月底再確認一次，並記得先登錄。韓國刷卡選「韓元」付款，不要選台幣（DCC 會多收）。</div>
+    <h3>刷哪張（速查）</h3>
+    <div class="tblwrap"><table class="ctable">
+      <thead><tr><th>情況</th><th>刷什麼</th><th>2026 下半年條款</th></tr></thead>
+      <tbody>
+        <tr><td>店面單筆 ≥ NT$1,000（約 ₩41,000），例如 Olive Young、餐廳大筆</td><td><b>富邦 J（JCB）</b></td><td>3%＋登錄加碼 3%；加碼每季上限 NT$1,000、限量 60,000 名</td></tr>
+        <tr><td>店面小額、計程車、門票</td><td>富邦 J 基本 3%；JCB 刷不過改星展 eco（Mastercard）</td><td>富邦 3%；eco 以 1 月新條款為準</td></tr>
+        <tr><td>便利商店、咖啡小額（掃 QR）</td><td>全支付／LINE Pay 遊韓活動</td><td>全支付 2026 日韓最高 15%（名額有限）；1 月是否延續待查</td></tr>
+        <tr><td>WOWPASS 合作店</td><td>WOWPASS</td><td>看當月 App 活動</td></tr>
+        <tr><td>JCB、Mastercard 都刷不過</td><td>國泰 CUBE（Visa）</td><td>—</td></tr>
+        <tr><td>要現金</td><td>台灣換美元 → 明洞換錢所或 WOWPASS 機台換韓元</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <details class="cdet"><summary>各卡細則與來源</summary>
+      <ul class="plist">
+        <li><b>富邦 J 卡（JCB）</b>：2026/12/31 前，符合帳單設定，日韓泰一般消費最高 3% 無上限；當地實體店單筆滿 NT$1,000 並登錄，再加碼 3%（每季每戶上限 NT$1,000、每季限量 60,000 名）。<a href="https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000307" target="_blank" rel="noopener">富邦活動頁</a></li>
+        <li><b>國泰 CUBE（Visa）</b>：海外權益以日本為主（切換方案）；韓國加碼要另外登錄，條件以官網為準。<a href="https://www.cathay-cube.com.tw/cathaybk/personal/event/overview" target="_blank" rel="noopener">CUBE 活動專區</a></li>
+        <li><b>全支付</b>：2026 日韓旅遊最高 15% 回饋。<a href="https://marketing.pxpayplus.com/pxplus_marketing_page/KoreaEvent" target="_blank" rel="noopener">活動頁</a></li>
+        <li><b>星展 eco（Mastercard）、玉山熊本熊（JCB）</b>：2027 年 1 月條款未查到，12 月底再查。</li>
+      </ul>
+    </details>
+  </section>
+  <section class="block" id="weather">
+    <h2>天氣</h2>
+    <div class="wxgrid">
+      <div class="wxc glass"><small>首爾 1 月平均高溫</small><span class="big">1.6°C</span></div>
+      <div class="wxc glass"><small>首爾 1 月平均低溫</small><span class="big">−5.8°C</span></div>
+      <div class="wxc glass"><small>南怡島 1/2–1/3 有降雪</small><span class="big">23%</span><small>26 年中 6 年；近 10 年 0 次</small></div>
+    </div>
+    <h3>建議穿搭（依平年氣溫）</h3>
+    <div class="wxgrid">
+      <div class="wxc glass"><small>市區白天（約 −2～2°C）</small><b>發熱衣＋毛衣＋長版羽絨</b><small>室內暖氣強：內層別太厚，進店拉開外套</small></div>
+      <div class="wxc glass"><small>晚上燈節、光化門（約 −5°C）</small><b>再加毛帽、手套、脖圍</b><small>站著看最冷，口袋放暖暖包</small></div>
+      <div class="wxc glass"><small>南怡島（江邊，體感更低）</small><b>發熱衣褲上下＋刷毛＋過膝羽絨</b><small>防水止滑鞋＋厚襪；耳朵和脖子要包好</small></div>
+      <div class="wxc glass"><small>演唱會（戶外排隊＋場內熱）</small><b>薄內層＋羽絨，外套可塞包</b><small>暖暖包貼腰、腳底；不要穿厚毛衣進場</small></div>
+    </div>
+    <p class="sub">預報出來後（12/23 起）會依每天的高低溫、風和降雪改寫成每日穿搭。</p>
+    <div class="callout glass"><b>天氣預報：還查不到。</b>韓國氣象廳（KMA）的中期預報只到 10 天後，1/2–1/6 最早 <b>12/23</b> 才會出現。12/23 起會每天查一次，有預報就換成每天的天氣卡片。</div>
+    <p class="sub">上方數字是首爾 1991–2020 年平年值。INSPIRE 在海邊，散場時風大，站位排隊 2 小時要穿保暖。</p>
+  </section>
+
+  <footer>
+    <div class="eyebrow">資料來源</div>
+    <ul>
+      <li>機票：Google Flights，1 成人經濟艙直飛；排行與即時查價紀錄在 repo 的 <span class="mono">flight-search/</span></li>
+      <li>演唱會：<a href="https://nol.yanolja.com/ticket/products/26015537" target="_blank" rel="noopener">NOL Ticket</a>、<a href="https://ticket.melon.com/performance/index.htm?prodId=214165" target="_blank" rel="noopener">Melon Ticket</a> 公告（2026/11/12 讀取）</li>
+      <li>INSPIRE 交通：@hanroro.mag Instagram 2026/11/17 貼文（接駁時刻為一般營運時刻）</li>
+      <li>住宿：Agoda，2026/11/20 查詢；Google 星等 2026/11/20</li>
+      <li>天氣：首爾 1 月平年值；南怡島降雪為 NOAA GHCN 春川測站（KSM00047101）統計</li>
+    </ul>
+  </footer>
+</div>
+
+<nav class="tabbar" aria-label="分頁">
+  <a href="#plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8 14h5"/></svg><span>行程</span></a>
+  <a href="#todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg><span>待辦</span></a>
+  <a href="#concert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>演唱會</span></a>
+  <a href="#map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>地圖</span></a>
+  <a href="#flight"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plane"/></svg><span>航班</span></a>
+  <a href="#hotel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V7M3 13h18v6M7 13v-3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/></svg><span>住宿</span></a>
+</nav>
+
+<script>
+(function(){
+  // 深色模式開關：記在這台裝置；沒選過就跟隨系統
+  var root = document.documentElement, TKEY = 'seoul-theme';
+  var btn = document.getElementById('themebtn'), lbl = document.getElementById('themelbl');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark(){ var t = root.getAttribute('data-theme'); return t ? t === 'dark' : !!(mq && mq.matches); }
+  function sync(){ var d = isDark(); btn.classList.toggle('is-dark', d); btn.setAttribute('aria-pressed', d ? 'true' : 'false'); lbl.textContent = d ? '淺色' : '深色'; btn.setAttribute('aria-label', d ? '切換成淺色模式' : '切換成深色模式'); }
+  try { var saved = localStorage.getItem(TKEY); if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved); } catch(e) {}
+  btn.addEventListener('click', function(){ var next = isDark() ? 'light' : 'dark'; root.setAttribute('data-theme', next); try { localStorage.setItem(TKEY, next); } catch(e) {} sync(); });
+  if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+  sync();
+
+  // 倒數到 2027/1/2 09:20（台灣時間，UTC+8）
+  var dep = Date.UTC(2027,0,2,1,20);
+  var cd = document.getElementById('cd');
+  function tick(){
+    var ms = dep - Date.now();
+    if (ms <= 0){ cd.textContent = '出發日到了，一路順風'; return; }
+    var d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5);
+    cd.innerHTML = '<span class="cdb glass"><b>'+d+'</b><small>天</small></span><span class="cdb glass"><b>'+h+'</b><small>小時</small></span><span class="sub">距離出發（長榮 BR156 1/2 09:20）</span>';
+  }
+  tick(); setInterval(tick, 60000);
+
+  // 待辦勾選：只存在這台裝置
+  var KEY = 'seoul-todo-v1', state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+  document.querySelectorAll('.checks input').forEach(function(el){
+    if (el.id in state) el.checked = !!state[el.id];
+    el.addEventListener('change', function(){
+      state[el.id] = el.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+    });
+  });
+
+
+  // 花費比例條：滑過或點選顯示金額
+  var tip = document.getElementById('ctip');
+  document.querySelectorAll('.cseg').forEach(function(el){
+    function show(){ tip.textContent = el.getAttribute('data-tip'); }
+    el.addEventListener('mouseenter', show); el.addEventListener('focus', show); el.addEventListener('click', show);
+  });
+
+  // 日期列與分頁列跟著捲動高亮
+  var dayLinks = Array.prototype.slice.call(document.querySelectorAll('nav.days a'));
+  var tabLinks = Array.prototype.slice.call(document.querySelectorAll('.tabbar a'));
+  function mark(links, id){ links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#'+id); }); }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var id = e.target.id;
+        if (/^d\d$/.test(id)) { mark(dayLinks, id); mark(tabLinks, 'plan'); }
+        else { mark(dayLinks, ''); mark(tabLinks, id); }
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    ['todo','map','flight','concert','hotel','d1','d2','d3','d4','d5'].forEach(function(id){ var el=document.getElementById(id); if (el) io.observe(el); });
+  }
+})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+const PTS=[{"d": "d1", "t": "12:50", "n": "金浦機場國際線（抵達）", "lat": 37.5660275, "lon": 126.800904, "id": 18952275, "note": ""}, {"d": "d1", "t": "13:30", "n": "空港貨物廳舍站（AREX）", "lat": 37.4590672, "lon": 126.4775041, "id": 13479777, "note": "選 1/2 場才去；2 號出口搭接駁車"}, {"d": "d1", "t": "18:00", "n": "INSPIRE Arena 演唱會", "lat": 37.4666083, "lon": 126.3905461, "id": 1997613956, "note": "選 1/2 場"}, {"d": "d1", "t": "22:00", "n": "ONU STAY 益善", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": "選 1/3 場的話下午就先 check-in"}, {"d": "d2", "t": "12:00", "n": "首爾站（AREX）", "lat": 37.5535831, "lon": 126.9694967, "id": 19537099, "note": "選 1/3 場"}, {"d": "d2", "t": "13:00", "n": "空港貨物廳舍站（AREX）", "lat": 37.4590672, "lon": 126.4775041, "id": 13479777, "note": "轉 INSPIRE 接駁車"}, {"d": "d2", "t": "17:00", "n": "INSPIRE Arena 演唱會", "lat": 37.4666083, "lon": 126.3905461, "id": 1997613956, "note": "選 1/3 場"}, {"d": "d2", "t": "20:00", "n": "ONU STAY 益善", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": ""}, {"d": "d3", "t": "08:00", "n": "ONU STAY 益善（出發）", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": ""}, {"d": "d3", "t": "08:06", "n": "鐘路3街站（1 號線）", "lat": 37.5725842, "lon": 126.9903089, "id": 20536592, "note": ""}, {"d": "d3", "t": "08:21", "n": "回基站（轉京春線）", "lat": 37.5896861, "lon": 127.0578001, "id": 13479379, "note": ""}, {"d": "d3", "t": "09:19", "n": "加平站", "lat": 37.8145183, "lon": 127.5107311, "id": 13590931, "note": "公車 10-4 09:44"}, {"d": "d3", "t": "09:51", "n": "南怡島碼頭", "lat": 37.803657, "lon": 127.5259961, "id": 19147670, "note": "門票 ₩19,000 含渡輪"}, {"d": "d3", "t": "10:15", "n": "南怡島", "lat": 37.7900782, "lon": 127.5262228, "id": 11491866, "note": "水杉林道、松樹林道"}, {"d": "d3", "t": "12:30", "n": "남이섬꼬꼬춘천닭갈비", "lat": 37.8059024, "lon": 127.5249167, "id": 11822730, "note": "午餐；週一 09:30–20:00"}, {"d": "d3", "t": "16:22", "n": "加平站（ITX-青春）", "lat": 37.8145183, "lon": 127.5107311, "id": 13590931, "note": "15:51 碼頭搭公車回來"}, {"d": "d3", "t": "17:02", "n": "清涼里站（轉 1 號線）", "lat": 37.5800103, "lon": 127.044693, "id": 11636758, "note": ""}, {"d": "d3", "t": "17:30", "n": "ONU STAY 益善", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": ""}, {"d": "d3", "t": "18:00", "n": "清溪川首爾燈節（三一橋）", "lat": 37.5681609, "lon": 126.9875799, "id": 18689313, "note": "可選"}, {"d": "d4", "t": "白天", "n": "市區自由（待安排）", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": ""}, {"d": "d4", "t": "18:00", "n": "光化門廣場（首爾之光）", "lat": 37.5740533, "lon": 126.9768908, "id": 13349962, "note": "到 1/10；外牆秀只到 1/3"}, {"d": "d4", "t": "18:45", "n": "清溪廣場（燈節起點）", "lat": 37.569166, "lon": 126.9777119, "id": 13543936, "note": "燈節 18:00–23:00"}, {"d": "d4", "t": "19:30", "n": "三一橋（燈節東段）", "lat": 37.5681609, "lon": 126.9875799, "id": 18689313, "note": "走回住宿約 10 分"}, {"d": "d5", "t": "白天", "n": "ONU STAY（check-out，寄行李）", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": ""}, {"d": "d5", "t": "17:40", "n": "鐘路3街站（5 號線）", "lat": 37.5725842, "lon": 126.9903089, "id": 20536592, "note": "5 號線直達金浦"}, {"d": "d5", "t": "20:15", "n": "金浦機場國際線（BR155）", "lat": 37.5660275, "lon": 126.800904, "id": 18952275, "note": "18:25 前到"}];
+const CANDS=[{"c": "ev", "n": "石村湖燈光節", "lat": 37.5095249, "lon": 127.102135, "id": 13491520, "it": "到 2/28，每天 17:30–22:30", "note": ""}, {"c": "ev", "n": "樂天城聖誕市集", "lat": 37.5125701, "lon": 127.1025624, "id": 35306752, "it": "到 1/3，World Park 戶外草坪；入場免預約", "note": "旋轉木馬要 ₩20,000 消費收據"}, {"c": "ev", "n": "首爾廣場溜冰場", "lat": 37.5657379, "lon": 126.9779487, "id": 11796247, "it": "12 月中起；₩1,000／小時（去年資訊）", "note": "今年日期未公布"}, {"c": "ev", "n": "寶可夢樹之村（長通橋）", "lat": 37.5683787, "lon": 126.9856544, "id": 18689049, "it": "12/11–1/31，每天 18:00–23:00 點燈（Threads 貼文；新聞未寫時間）；15 m 寶可夢聖誕樹＋300 多隻寶可夢，首爾燈節主題展區", "note": "在 1/5 燈節路線上：清溪廣場走 13 分、到三一橋 4 分；從 ONU 走 17 分（Naver 步行）"}, {"c": "ev", "n": "纛島漢江公園雪橇場", "lat": 37.5299711, "lon": 127.0668739, "id": 31357863, "it": "₩6,000（各年齡同價）；去年 12/31–2/18，每天 10:00–17:00；大滑道 80 m 大人可玩。今年開放日未公布", "note": "Naver 1,228 則・Google ★4.5・Kakao ★3.6（17 則）；7 號線紫陽站，從 ONU 約 34 分（Naver，1/5 10:00）"}, {"c": "ev", "n": "首爾休閒公園雪橇場（兒童會館）", "lat": 37.5460858, "lon": 127.0796341, "id": 13225473, "it": "₩15,000（Naver 預約 ₩13,500）；鑿冰釣西太公魚 ₩6,000。今年開放日未公布", "note": "Naver 2,970 則・Google ★3.9・Kakao ★4.3（10 則）；兒童大公園站，從 ONU 約 39 分（Naver，1/5 10:00）"}, {"c": "ev", "n": "景福宮 香遠亭（雪景）", "lat": 37.5788408, "lon": 126.9770162, "id": 11571707, "it": "下雪才去：積雪古亭倒映池面。1–2 月 09:00–17:00，週二休（1/5 不開）", "note": "Naver 12,563 則；香遠亭在宮內北側；雪景候選來自 eateat.mag"}, {"c": "ev", "n": "仁王山 林中休憩所（雪景）", "lat": 37.5865537, "lon": 126.9622612, "id": 1234841693, "it": "下雪才去：雪中玻璃屋圖書館。10:00–17:00，週一休（1/4 不開）", "note": "未達 300 則（Naver 74 則）；要走山路，下雪要穿冰爪"}, {"c": "ev", "n": "奧林匹克公園 獨樹（雪景）", "lat": 37.5227549, "lon": 127.1202861, "id": 35966637, "it": "下雪才去：雪白山坡上的一棵樹；公園戶外", "note": "未達 300 則（Naver 18 則）；可跟石村湖燈光節、樂天城排同一天"}, {"c": "ev", "n": "N首爾塔（雪景）", "lat": 37.5512168, "lon": 126.9882475, "id": 11662870, "it": "下雪才去：雪中南山塔。每天 10:00–22:30（週六日到 23:00），觀景台 ₩29,000", "note": "Naver 13,590 則；雪景在南山步道看，不一定要上觀景台"}, {"c": "shop", "n": "Daiso 종로본점", "lat": 37.5699495, "lon": 126.9874534, "id": 1110980516, "it": "頭套 니트 바라클라바、冰爪 아이젠；每天 10:00–22:00", "note": "Naver 17,046 則；離 ONU 走路近"}, {"c": "shop", "n": "Daiso 명동역점", "lat": 37.5608148, "lon": 126.9867329, "id": 1072866873, "it": "大型多樓層店，品項較齊；每天 10:00–22:00", "note": "Naver 7,881 則；明洞站"}, {"c": "food", "n": "합정광안리 숙성횟집 본점", "lat": 37.5498862, "lon": 126.9175491, "id": 1223384037, "it": "冬季大方魚生魚片；週一到週四 17:00–01:00（最後點餐 00:00），週五 17:00–02:00", "note": "Naver 4,888 則・Google ★4.2；1–2 人本店、3 人以上去隔壁 2 號店（Naver 4,366 則）；從 ONU 約 32 分（Naver，1/5 16:30）"}, {"c": "food", "n": "이복희해장 종로직영점", "lat": 37.5689415, "lon": 126.9873599, "id": 2050664995, "it": "醒酒湯（田柾國去過）；每天 11:00–23:30；곱창선지해장국 ₩12,000，粥要加胡椒粉", "note": "Naver 4,574 則・Google ★4.0・Kakao 無評分；三一橋旁，從 ONU 走路 14 分（837 m）；Naver 可預約 2–4 人"}, {"c": "food", "n": "無垢屋 무구옥 本店", "lat": 37.5764071, "lon": 126.9799066, "id": 1891400404, "it": "北韓式蔘雞套餐 ₩18,000、辣燉雞；每天 11:00–21:00，15:00–17:30 休息，最後點餐 14:00／20:00", "note": "Naver 448 則・Google ★4.4・Kakao ★3.3（77 則）；不收預約，現場用 CatchTable 候位，開門就去；從 ONU 走路 22 分（1.4 km）"}, {"c":  "food", "n":  "실비옥（聖水）", "lat":  37.5434961, "lon":  127.0580599, "id":  2026535112, "it":  "海帶牛肉湯鍋＋麵疙瘩，最後煮粥；煎餃。每天 11:00–23:00，平日 15:00–17:00 休息，最後點餐 平日午 14:20／晚 22:00", "note":  "Naver 6,357 則・Google ★4.7・Kakao 無評分；聖水站，從 ONU 約 28 分（Naver，1/5 11:00）"}, {"c":  "food", "n":  "고봉당 혜화대학로본점", "lat":  37.5832052, "lon":  127.0007774, "id":  1044037751, "it":  "起司排骨（2 人份起）、黃豆粉烤年糕、蛤蜊湯。平日 11:30–23:00（15:00–17:00 休息），週末 12:00–23:00，最後點餐 22:10", "note":  "Naver 6,361 則・Google ★4.9（可能偏高）・Kakao ★3.9（75 則）；惠化站 4 號出口，從 ONU 約 19 分（Naver，1/5 11:00）"}, {"c":  "food", "n":  "면서울 麵首爾", "lat":  37.5241152, "lon":  127.0390649, "id":  1881172296, "it":  "金度潤主廚麵店：生紫蘇油麵、冷拌麵。週一到週六 11:00–22:00，15:00–17:00 休息，最後點餐 14:30／21:30；週日公休", "note":  "Naver 676 則・Google ★4.3・Kakao ★4.0（191 則）；狎鷗亭羅德奧站，從 ONU 約 35 分（Naver，1/5 11:00）；平板點餐，一人友善"}, {"c": "food", "n": "궁전갈비 宮殿排骨（麻浦）", "lat": 37.5400854, "lon": 126.9478734, "id": 2075441329, "it": "韓牛烤肉，店員桌邊代烤；套餐附大醬湯飯、草莓馬格利。每天 11:00–24:00，最後點餐 23:00，全年無休", "note": "Naver 1,008 則・Google ★4.9（可能偏高）・Kakao ★4.0（4 則）；套餐 ₩149,000–209,000 為 2–3 人份，一人可單點豬排骨 ₩21,000／牛肋條 ₩79,000；麻浦站 3 號出口，從 ONU 5 號線直達約 19 分（Naver，1/5 17:30）；Naver 可預約包廂"}, {"c": "food", "n": "Mr박의돈워리", "lat": 37.5697094, "lon": 127.0323763, "id": 35451955, "it": "豬肉燒烤；週二到週六 17:00–02:00，週日 16:00–24:00，週一休", "note": "未達 300 則（Kakao ★4.0・21 則）"}, {"c": "food", "n": "힐링닭갈비 가평본점", "lat": 37.8091162, "lon": 127.5235703, "id": 19147769, "it": "1/4 午餐備選；週一 10:00–19:30", "note": "Naver 4,292 則・Google ★4.4"}, {"c": "food", "n": "아띠춘천닭갈비", "lat": 37.8089115, "lon": 127.5242888, "id": 38018471, "it": "1/4 午餐備選；每天 09:00–21:00", "note": "Kakao ★4.4"}];
+const DAYS={"d1":["1/2","#d1495b"],"d2":["1/3","#2e6fbf"],"d3":["1/4","#1f8a70"],"d4":["1/5","#b07d00"],"d5":["1/6","#7b4fb3"]};
+const CATS={ev:['活動','#5f6b7a','🎉'],shop:['購物','#a8741a','🛍'],food:['餐廳','#c2185b','🍴']};
+const sec=document.getElementById('map');if(!window.L||!sec)return;
+const bar=sec.querySelector('.mapbar');
+Object.entries(DAYS).forEach(([k,[lab,c]])=>{const b=document.createElement('button');b.type='button';b.className='mchip';b.dataset.d=k;b.style.setProperty('--c',c);b.textContent=lab;b.setAttribute('aria-pressed','false');bar.appendChild(b)});
+const cbar=document.createElement('div');cbar.className='mcats';cbar.setAttribute('role','group');cbar.setAttribute('aria-label','顯示候選地點');bar.appendChild(cbar);
+Object.entries(CATS).forEach(([k,[lab,c,e]])=>{const b=document.createElement('button');b.type='button';b.className='mchip mcat';b.dataset.c=k;b.style.setProperty('--c',c);b.textContent=e+' '+lab;b.setAttribute('aria-pressed','false');cbar.appendChild(b)});
+let on={ev:false,shop:false,food:false};try{const v=JSON.parse(localStorage.getItem('seoul-mapcats')||'{}');Object.keys(on).forEach(k=>{if(v[k]===true)on[k]=true})}catch(e){}
+const map=L.map('leaf',{zoomSnap:0.5,minZoom:8,maxZoom:17,maxBounds:[[37.2,126.1],[38.0,127.8]]});
+map.attributionControl.setPrefix(false);
+L.tileLayer('tiles/{z}/{x}/{y}.png',{minZoom:8,maxZoom:17,maxNativeZoom:14,errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',attribution:'地圖 © OpenStreetMap contributors'}).addTo(map);
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nv=id=>'https://map.naver.com/p/entry/place/'+id;
+const MAXZ=17,PX=26;
+const lines={},items=[];
+Object.keys(DAYS).forEach(k=>{const ps=PTS.filter(p=>p.d===k),c=DAYS[k][1],g=L.layerGroup();
+  if(ps.length>1)L.polyline(ps.map(p=>[p.lat,p.lon]),{color:c,weight:2.5,opacity:.75,dashArray:'6 6',interactive:false}).addTo(g);
+  lines[k]=g;ps.forEach((p,i)=>items.push({t:'i',k,i,p,c}));});
+const citems=CANDS.map((p,j)=>({t:'c',j,k:p.c,p,c:CATS[p.c][1]}));
+const popOf=x=>x.t==='c'
+  ?`<b>${CATS[x.k][2]} ${esc(x.p.n)}</b><br>${esc(x.p.it)}${x.p.note?`<br><small>${esc(x.p.note)}</small>`:''}<br><a href="${nv(x.p.id)}" target="_blank" rel="noopener">Naver 地圖</a>`
+  :`<b>${esc(DAYS[x.k][0])}・${esc(x.p.t)}</b><br>${esc(x.p.n)}${x.p.note?`<br><small>${esc(x.p.note)}</small>`:''}<br><a href="${nv(x.p.id)}" target="_blank" rel="noopener">Naver 地圖</a>`;
+const face=x=>x.t==='c'?`<span style="background:${x.c}">${CATS[x.k][2]}</span>`:`<span style="background:${x.c}">${x.i+1}</span>`;
+const mkLayer=L.layerGroup().addTo(map);const where=new Map();
+let cur='all';
+function visible(){return items.filter(x=>cur==='all'||x.k===cur).concat(citems.filter(x=>on[x.k]))}
+function draw(){mkLayer.clearLayers();where.clear();const z=map.getZoom();const cl=[];
+  visible().forEach(x=>{const pt=map.project([x.p.lat,x.p.lon],z);const c=cl.find(c=>c.pt.distanceTo(pt)<PX);if(c)c.m.push(x);else cl.push({pt,m:[x]})});
+  cl.forEach(c=>{const n=c.m.length;
+    if(n===1||z>=MAXZ){c.m.forEach((x,idx)=>{let o=[0,0];if(n>1){const a=2*Math.PI*idx/n-Math.PI/2,R=Math.max(18,n*7);o=[Math.round(Math.cos(a)*R),Math.round(Math.sin(a)*R)]}
+        const ic=L.divIcon({className:'mk'+(x.t==='c'?' cand':''),html:face(x),iconSize:[26,26],iconAnchor:[13-o[0],13-o[1]],popupAnchor:[o[0],o[1]-12]});
+        const m=L.marker([x.p.lat,x.p.lon],{icon:ic,title:x.p.n,keyboard:true}).bindPopup(popOf(x),{maxWidth:280});m.addTo(mkLayer);where.set(x,m)})}
+    else{const f=c.m[0];const bb=L.latLngBounds(c.m.map(x=>[x.p.lat,x.p.lon]));
+      const ic=L.divIcon({className:'mk'+(f.t==='c'?' cand':''),html:face(f)+`<b class="badge">${n}</b>`,iconSize:[26,26],iconAnchor:[13,13]});
+      const m=L.marker([f.p.lat,f.p.lon],{icon:ic,title:n+' 個地點重疊，點一下放大',keyboard:true,zIndexOffset:200}).on('click',()=>{if(bb.getNorthEast().equals(bb.getSouthWest()))map.flyTo(bb.getCenter(),MAXZ,{duration:.6});else map.flyToBounds(bb,{maxZoom:MAXZ,padding:[70,70],duration:.6})});
+      m._cl=true;m.addTo(mkLayer);c.m.forEach(x=>where.set(x,m))}});}
+map.on('zoomend',draw);
+function focus(x){const open=()=>{const m=where.get(x);if(!m)return;if(m._cl&&map.getZoom()<MAXZ){map.once('moveend',open);map.flyTo([x.p.lat,x.p.lon],MAXZ,{duration:.5})}else if(!m._cl)m.openPopup()};
+  const z=Math.max(map.getZoom(),14);document.getElementById('leaf').scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(map.getZoom()===z&&map.getCenter().distanceTo([x.p.lat,x.p.lon])<5)open();else{map.once('moveend',open);map.flyTo([x.p.lat,x.p.lon],z,{duration:.6})}}
+const list=document.getElementById('maplist');
+function render(sel,keep){cur=sel;Object.entries(lines).forEach(([k,g])=>{if(sel==='all'||sel===k)g.addTo(map);else map.removeLayer(g)});
+  const vis=items.filter(x=>sel==='all'||x.k===sel);
+  let h=vis.map(x=>`<li><button type="button" data-j="${items.indexOf(x)}"><span class="no" style="background:${x.c}">${x.i+1}</span><span class="dt">${esc(DAYS[x.k][0])} ${esc(x.p.t)}</span><span class="nm">${esc(x.p.n)}</span></button></li>`).join('');
+  Object.entries(CATS).forEach(([k,[lab,c,e]])=>{if(!on[k])return;h+=`<li class="sh">${e} ${lab}候選</li>`+citems.filter(x=>x.k===k).map(x=>`<li><button type="button" data-c="${x.j}"><span class="no sq" style="background:${c}">${e}</span><span class="nm">${esc(x.p.n)}<br><small>${esc(x.p.it)}</small></span></button></li>`).join('')});
+  list.innerHTML=h;
+  bar.querySelectorAll('.mchip[data-d]').forEach(c=>{const a=c.dataset.d===sel;c.classList.toggle('on',a);c.setAttribute('aria-pressed',a)});
+  cbar.querySelectorAll('.mcat').forEach(c=>{const a=on[c.dataset.c];c.classList.toggle('on',a);c.setAttribute('aria-pressed',a)});
+  try{localStorage.setItem('seoul-mapday',sel)}catch(e){}
+  const b=L.latLngBounds(vis.map(x=>[x.p.lat,x.p.lon]).concat(sel==='all'?citems.filter(x=>on[x.k]).map(x=>[x.p.lat,x.p.lon]):[]));
+  draw();if(!keep&&b.isValid())map.fitBounds(b,{padding:[28,28],maxZoom:14});}
+bar.addEventListener('click',e=>{const b=e.target.closest('.mchip');if(!b)return;
+  if(b.dataset.c){on[b.dataset.c]=!on[b.dataset.c];try{localStorage.setItem('seoul-mapcats',JSON.stringify(on))}catch(e){};render(cur,true)}else render(b.dataset.d)});
+list.addEventListener('click',e=>{const bc=e.target.closest('button[data-c]');if(bc){focus(citems[+bc.dataset.c]);return}
+  const b=e.target.closest('button[data-j]');if(b)focus(items[+b.dataset.j])});
+let first='all';try{const v=localStorage.getItem('seoul-mapday');if(v&&(v==='all'||DAYS[v]))first=v}catch(e){}
+render(first);
+})();
+</script>
