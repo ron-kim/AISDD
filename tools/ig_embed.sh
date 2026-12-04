@@ -26,6 +26,11 @@ status="$(curl -sS "${CA[@]}" -A "$UA" -o "$tmp/embed.html" -w '%{http_code}' \
   "https://www.instagram.com/p/${code}/embed/captioned/")"
 echo "EMBED $code HTTP $status"
 [ "$status" = "200" ] || exit 2
+[ -n "$out" ] && { mkdir -p "$out"; cp "$tmp/embed.html" "$out/embed.html"; }
+if grep -q '"pageID":"httpErrorPage"' "$tmp/embed.html"; then
+  echo "EMBED_ERROR_PAGE: Instagram served its error page instead of the post (embed disabled or not served here)"
+  exit 3
+fi
 
 python3 -I - "$tmp/embed.html" "$tmp/urls.txt" <<'PY'
 import re, html, sys, json
