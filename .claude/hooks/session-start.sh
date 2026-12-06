@@ -42,3 +42,19 @@ fi
 if command -v scrapling >/dev/null 2>&1; then
   python3 -m patchright install chromium >/dev/null 2>&1 || true
 fi
+
+# x-post-reader skill (https://github.com/escape9th/x-post-reader), pinned commit.
+# Reads public X/Twitter posts via FxEmbed mirrors; no login or API key.
+# Failures are non-fatal so a network hiccup never blocks the session.
+XPR_COMMIT="ff67d14ada6bc906640520a9d5de93a2c8cc18d8"
+XPR_DIR="$HOME/.claude/skills/x-post-reader"
+if [ ! -f "$XPR_DIR/SKILL.md" ]; then
+  XPR_TMP=$(mktemp -d)
+  if git clone -q https://github.com/escape9th/x-post-reader "$XPR_TMP/src" >/dev/null 2>&1 \
+     && git -C "$XPR_TMP/src" checkout -q "$XPR_COMMIT" >/dev/null 2>&1; then
+    mkdir -p "$HOME/.claude/skills"
+    rm -rf "$XPR_TMP/src/.git"
+    cp -r "$XPR_TMP/src" "$XPR_DIR"
+  fi
+  rm -rf "$XPR_TMP"
+fi
