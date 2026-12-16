@@ -240,6 +240,29 @@ footer ul{margin:0;padding-left:20px}
 .leaflet-control-attribution{background:rgba(255,255,255,.75);font-size:10px}
 :root[data-theme="dark"] .leaflet-tile-pane{filter:invert(.9) hue-rotate(180deg) brightness(.95) contrast(.9)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .leaflet-tile-pane{filter:invert(.9) hue-rotate(180deg) brightness(.95) contrast(.9)}}
+
+/* 可選行程卡片（左右滑動） */
+.opts{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px;margin:8px -4px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.opts::-webkit-scrollbar{display:none}
+.opt{flex:0 0 86%;scroll-snap-align:center;background:var(--card);border:2px solid var(--pencil);border-radius:var(--wob);box-shadow:var(--shadow);padding:12px 14px;min-width:0}
+.opt .ohd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.opt .tag{font-weight:700;color:var(--blue);font-size:13px;border:1.5px solid currentColor;border-radius:999px;padding:0 8px}
+.opt h3{margin:4px 0 6px;font-size:18px}
+.opt .av{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.opt .av span{font-size:13px;border-radius:999px;padding:1px 9px;border:1.5px solid currentColor}
+.opt .av .y{color:var(--green);background:var(--green-soft)}
+.opt .av .n{color:var(--red);background:var(--red-soft);text-decoration:line-through}
+.opt .av .q{color:var(--muted);border-style:dashed}
+.opt .av .now{font-weight:700}
+.opt ul{list-style:none;margin:0;padding:0}
+.opt ul li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px;font-size:14px;padding:2px 0;border-bottom:1px dashed var(--rule)}
+.opt ul li b{font-family:ui-monospace,Menlo,monospace;font-weight:600}
+.opt .omt{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+.opt .omt p{margin:2px 0}.opt .omt b{color:var(--pencil);margin-right:6px}
+.optdots{display:flex;justify-content:center;gap:6px;margin:2px 0 4px}
+.optdots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--pencil);display:block}
+.optdots i.on{background:var(--pencil)}
+.opthint{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 0}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -621,9 +644,11 @@ details.more .note{margin-top:2px}
     </section>
 
     <section class="day glass" id="d3">
-      <div class="dayhead"><div class="when"><span class="date">DAY 3・2027/1/4（一）</span><h2>南怡島一日遊</h2></div><div class="seal jade"><b>平日</b>人少</div></div>
+      <div class="dayhead"><div class="when"><span class="date">DAY 3・2027/1/4（一）</span><h2>待選：南怡島／江原道雪景</h2></div><div class="seal dim"><b>待選</b>二選一</div></div>
       <div class="daybody">
         <div class="wx"><span>南怡島 1 月</span><b class="mono">比首爾冷</b><span>江邊風大；下雪機率低，若有積雪帶冰爪</span><span class="wear"><b>穿搭</b>全天戶外：發熱衣褲上下＋刷毛中層＋過膝羽絨，脖圍蓋到下巴、毛帽蓋耳朵；防水止滑鞋＋厚襪。渡輪上江風最冷</span></div>
+        <div class="opts" id="opts-d3" data-noswipe aria-label="可選行程"><article class="opt"><div class="ohd"><span class="tag">方案 A</span></div><h3>南怡島自由行</h3><div class="av"><span class="y now">1/4 可</span><span class="y">1/5 可</span></div><ul><li><b>08:00</b><span>ONU 出發，1 號線轉京春線到加平</span></li><li><b>10:00</b><span>搭船進島，水杉林道、冬季慶典</span></li><li><b>12:30</b><span>碼頭吃春川辣炒雞排</span></li><li><b>16:22</b><span>ITX-青春回清涼里</span></li><li><b>17:30</b><span>回 ONU，晚上可看清溪川燈節</span></li></ul><div class="omt"><p><b>費用</b> 門票 ₩19,000（含渡輪）＋車資</p><p><b>優點</b> 不用早起、時間自由、平日人少</p><p><b>注意</b> ITX 對號座要先訂；詳細時間見本頁南怡島時間軸</p></div></article><article class="opt"><div class="ohd"><span class="tag">方案 B</span></div><h3>發王山纜車＋三養牧場（Trazy 團）</h3><div class="av"><span class="y now">1/4 可</span><span class="n">1/5 沒團</span></div><ul><li><b>07:00</b><span>東大門歷史文化公園站 10 號出口集合（弘大 06:20、明洞 06:50）</span></li><li><b>10:00</b><span>龍平度假村 發王山纜車＋天空步道</span></li><li><b>13:30</b><span>三養牧場 雪地風車、牧場散步</span></li><li><b>16:30</b><span>回首爾</span></li><li><b>19:00</b><span>東大門下車（明洞 19:10、弘大 19:40）</span></li></ul><div class="omt"><p><b>出團</b> 一、三、五、日（12/2–2/26）</p><p><b>費用</b> 頁面沒讀到金額，含車資、門票、英／中文導遊，不含午餐</p><p><b>取消</b> 2 天前全退，前 1 天起不退；未滿 4 人不出團</p><p><b>注意</b> 山上比首爾冷很多、風大；纜車遇強風大雪停駛會改其他景點</p><p><a href="https://www.trazy.com/experience/detail/balwangsan-cable-car-samyang-ranch-1-day-tour-from-seoul" target="_blank" rel="noopener">Trazy 頁面</a></p></div></article><article class="opt"><div class="ohd"><span class="tag">方案 C</span></div><h3>天空牧場或三養牧場＋發王山纜車（KKday 團）</h3><div class="av"><span class="q now">1/4 待確認</span><span class="q">1/5 待確認</span></div><ul><li><b>早上</b><span>首爾集合出發（地點依方案）</span></li><li><b>上午</b><span>大關嶺天空牧場（含拖拉機）或三養牧場，二選一</span></li><li><b>下午</b><span>發王山纜車＋天空步道</span></li><li><b>晚上</b><span>約 11 小時後回首爾</span></li></ul><div class="omt"><p><b>費用</b> 拼團 NT$3,200 起、私人團 NT$4,140 起（搜尋結果，未在頁面確認）</p><p><b>出團日</b> 要在 App 日曆點 1/4、1/5 確認</p><p><a href="https://www.kkday.com/zh-tw/product/161292-seoul-gangwon-daegwallyeong-sky-ranch-tour-korea" target="_blank" rel="noopener">KKday 頁面</a></p><p><a href="https://www.klook.com/activity/108333-one-day-tour-gangwondo/" target="_blank" rel="noopener">Klook 冬季版</a></p></div></article><article class="opt"><div class="ohd"><span class="tag">方案 D</span></div><h3>首爾市區自由＋燈節</h3><div class="av"><span class="y now">1/4 可</span><span class="y">1/5 可</span></div><ul><li><b>白天</b><span>市區逛街、咖啡（見地圖候選）</span></li><li><b>18:00</b><span>清溪川首爾燈節，走路就到（免費，到 23:00）</span></li></ul><div class="omt"><p><b>優點</b> 演唱會連兩天後休息一天；不用早起</p></div></article></div><div class="optdots" data-for="opts-d3"></div><p class="opthint">← 左右滑動看方案 →　建議配對：1/4 B＋1/5 A，或 1/4 A＋1/5 C（要先確認 1/5 有團）</p>
+        <details class="more nami" open><summary>方案 A 南怡島 詳細時間</summary>
         <ol class="tt">
           <li class="mv"><span class="t">08:00</span><span class="w">ONU STAY 出發，步行約 6 分到鐘路3街站</span></li>
           <li class="mv"><span class="t">08:06</span><span class="w">1 號線 → 回基站（08:21）<span class="dur">🕒 15 分</span><span class="note">早上通勤時段，車上會擠</span></span></li>
@@ -639,15 +664,16 @@ details.more .note{margin-top:2px}
           <li><span class="t">17:30</span><span class="w">回到 ONU STAY 休息</span></li>
           <li><span class="t">18:00</span><span class="w">（可選）清溪川首爾燈節，走路就到</span></li>
         </ol>
-        <p class="sub">晚一點回來：公車 16:51 → 加平站，ITX 17:15 → 清涼里 17:54，18:18 回到住宿。交通時刻為 Naver 地圖大眾運輸查詢（1/4 08:00、15:00、16:30 出發）；票價與開放時間為 Naver 地點資訊（2026/11/24）。</p>
+        <p class="sub">晚一點回來：公車 16:51 → 加平站，ITX 17:15 → 清涼里 17:54，18:18 回到住宿。交通時刻為 Naver 地圖大眾運輸查詢（1/4 08:00、15:00、16:30 出發）；票價與開放時間為 Naver 地點資訊（2026/11/24）。</p></details>
       </div>
     </section>
 
     <section class="day glass" id="d4">
-      <div class="dayhead"><div class="when"><span class="date">DAY 4・2027/1/5（二）</span><h2>首爾市區</h2></div><div class="seal dim"><b>自由</b>待定</div></div>
+      <div class="dayhead"><div class="when"><span class="date">DAY 4・2027/1/5（二）</span><h2>待選：南怡島／江原道雪景／市區</h2></div><div class="seal dim"><b>待選</b>看 1/4</div></div>
       <div class="daybody">
         <div class="wx"><span>首爾 1 月平年</span><b class="mono">高 1.6°C／低 −5.8°C</b><span>白天室內多，晚上燈節站著看最冷</span><span class="wear"><b>穿搭</b>發熱衣＋毛衣或刷毛＋羽絨；晚上看燈節加暖暖包和手套</span></div>
-        <ol class="tt"><li class="tbd"><span class="t">白天</span><span class="w">待安排（南怡島備用日）</span></li><li><span class="t">18:00</span><span class="w">清溪川首爾燈節（免費，開到 23:00，見「活動」）</span></li></ol>
+        <div class="opts" id="opts-d4" data-noswipe aria-label="可選行程"><article class="opt"><div class="ohd"><span class="tag">方案 A</span></div><h3>南怡島自由行</h3><div class="av"><span class="y">1/4 可</span><span class="y now">1/5 可</span></div><ul><li><b>08:00</b><span>ONU 出發，1 號線轉京春線到加平</span></li><li><b>10:00</b><span>搭船進島，水杉林道、冬季慶典</span></li><li><b>12:30</b><span>碼頭吃春川辣炒雞排</span></li><li><b>16:22</b><span>ITX-青春回清涼里</span></li><li><b>17:30</b><span>回 ONU，晚上可看清溪川燈節</span></li></ul><div class="omt"><p><b>費用</b> 門票 ₩19,000（含渡輪）＋車資</p><p><b>優點</b> 不用早起、時間自由、平日人少</p><p><b>注意</b> ITX 對號座要先訂；詳細時間見本頁南怡島時間軸</p></div></article><article class="opt"><div class="ohd"><span class="tag">方案 B</span></div><h3>發王山纜車＋三養牧場（Trazy 團）</h3><div class="av"><span class="y">1/4 可</span><span class="n now">1/5 沒團</span></div><ul><li><b>07:00</b><span>東大門歷史文化公園站 10 號出口集合（弘大 06:20、明洞 06:50）</span></li><li><b>10:00</b><span>龍平度假村 發王山纜車＋天空步道</span></li><li><b>13:30</b><span>三養牧場 雪地風車、牧場散步</span></li><li><b>16:30</b><span>回首爾</span></li><li><b>19:00</b><span>東大門下車（明洞 19:10、弘大 19:40）</span></li></ul><div class="omt"><p><b>出團</b> 一、三、五、日（12/2–2/26）</p><p><b>費用</b> 頁面沒讀到金額，含車資、門票、英／中文導遊，不含午餐</p><p><b>取消</b> 2 天前全退，前 1 天起不退；未滿 4 人不出團</p><p><b>注意</b> 山上比首爾冷很多、風大；纜車遇強風大雪停駛會改其他景點</p><p><a href="https://www.trazy.com/experience/detail/balwangsan-cable-car-samyang-ranch-1-day-tour-from-seoul" target="_blank" rel="noopener">Trazy 頁面</a></p></div></article><article class="opt"><div class="ohd"><span class="tag">方案 C</span></div><h3>天空牧場或三養牧場＋發王山纜車（KKday 團）</h3><div class="av"><span class="q">1/4 待確認</span><span class="q now">1/5 待確認</span></div><ul><li><b>早上</b><span>首爾集合出發（地點依方案）</span></li><li><b>上午</b><span>大關嶺天空牧場（含拖拉機）或三養牧場，二選一</span></li><li><b>下午</b><span>發王山纜車＋天空步道</span></li><li><b>晚上</b><span>約 11 小時後回首爾</span></li></ul><div class="omt"><p><b>費用</b> 拼團 NT$3,200 起、私人團 NT$4,140 起（搜尋結果，未在頁面確認）</p><p><b>出團日</b> 要在 App 日曆點 1/4、1/5 確認</p><p><a href="https://www.kkday.com/zh-tw/product/161292-seoul-gangwon-daegwallyeong-sky-ranch-tour-korea" target="_blank" rel="noopener">KKday 頁面</a></p><p><a href="https://www.klook.com/activity/108333-one-day-tour-gangwondo/" target="_blank" rel="noopener">Klook 冬季版</a></p></div></article><article class="opt"><div class="ohd"><span class="tag">方案 D</span></div><h3>首爾市區自由＋燈節</h3><div class="av"><span class="y">1/4 可</span><span class="y now">1/5 可</span></div><ul><li><b>白天</b><span>市區逛街、咖啡（見地圖候選）</span></li><li><b>18:00</b><span>清溪川首爾燈節，走路就到（免費，到 23:00）</span></li></ul><div class="omt"><p><b>優點</b> 演唱會連兩天後休息一天；不用早起</p></div></article></div><div class="optdots" data-for="opts-d4"></div><p class="opthint">← 左右滑動看方案 →　建議配對：1/4 B＋1/5 A，或 1/4 A＋1/5 C（要先確認 1/5 有團）</p>
+        <ol class="tt"><li class="tbd"><span class="t">白天</span><span class="w">待選（看 1/4 選哪個，這天選另一個或休息）</span></li><li><span class="t">18:00</span><span class="w">清溪川首爾燈節（免費，開到 23:00，見「活動」）</span></li></ol>
       </div>
     </section>
 
@@ -1154,3 +1180,13 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
 })();
 </script>
 
+<script>
+/* 可選行程卡片：圓點跟著滑動 */
+document.querySelectorAll('.opts').forEach(function(box){
+  var dots=document.querySelector('.optdots[data-for="'+box.id+'"]'); if(!dots) return;
+  var n=box.children.length; for(var i=0;i<n;i++){dots.appendChild(document.createElement('i'));}
+  function upd(){var w=box.children[0].offsetWidth+12, k=Math.round(box.scrollLeft/(w||1));
+    for(var i=0;i<n;i++) dots.children[i].classList.toggle('on',i===Math.min(k,n-1));}
+  box.addEventListener('scroll',upd,{passive:true}); upd();
+});
+</script>
