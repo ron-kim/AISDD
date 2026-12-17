@@ -24,7 +24,7 @@ const clean=url.split(/[?#]/)[0];
     try{const r=await p.goto(clean,{waitUntil:'domcontentloaded',timeout:60000});if(r&&r.status()===429)continue;ok=true;break}catch(err){}}
   if(!ok){console.log('STOP=rate_limited');await b.close();return;}
   await p.waitForTimeout(6000);
-  const wall=async()=>/accounts\/login/.test(p.url())||await p.locator('input[name="username"]').count()>0;
+  const wall=async()=>/accounts\/login/.test(p.url())||await p.locator('input[name="username"]:visible').count()>0;
   // Current slide = the large image whose left edge is furthest left but still on screen.
   const current=()=>p.evaluate(()=>{const v=[...document.querySelectorAll('article img, main img')]
     .filter(im=>im.naturalWidth>=600).map(im=>({src:im.currentSrc||im.src,w:im.naturalWidth,h:im.naturalHeight,alt:im.alt||'',r:im.getBoundingClientRect()}))
@@ -42,7 +42,15 @@ const clean=url.split(/[?#]/)[0];
     console.log(`slide ${i}\t${c.w}x${c.h}\t${f}\t${c.alt.slice(0,120)}`);
     const nx=p.locator('button[aria-label="Next"], button[aria-label="次へ"], button[aria-label="下一步"], button[aria-label="繼續"], button[aria-label="다음"]').first();
     if(!(await nx.count())){stop='end';break;}
-    try{await nx.click({timeout:5000});}catch(err){stop=(await wall())?'login_wall@'+i:'click_fail@'+i;break;}
+    let clicked=false;
+    for(let t=0;t<2&&!clicked;t++){
+      try{await nx.click({timeout:5000});clicked=true;}
+      catch(err){ // an overlay (cookie banner / "sign up" popup) may cover the arrow: close it, then retry once
+        await p.keyboard.press('Escape').catch(()=>{});
+        for(const nm of ['Close','閉じる','關閉','닫기','Decline optional cookies','Allow all cookies']){const x=p.getByRole('button',{name:nm});if(await x.count())await x.first().click({timeout:2000}).catch(()=>{});}
+        await p.waitForTimeout(1500);}
+    }
+    if(!clicked){await p.screenshot({path:path.join(outDir,'stuck.png')});stop=(await wall())?'login_wall@'+i:'click_fail@'+i+' (see stuck.png)';break;}
   }
   const cap=await p.evaluate(()=>{const h=document.querySelector('article h1, main h1');return h?h.innerText:''});
   console.log('CAPTION\t'+cap.replace(/\n+/g,' / '));
