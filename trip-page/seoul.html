@@ -726,15 +726,15 @@ details.more .note{margin-top:2px}
 
   <section class="block" id="cost">
     <h2>花費分析</h2>
-    <p class="sub">一人、1/2–1/6。韓元以 2026/11/24 市場中間價 1 韓元 ≈ NT$0.0244 換算；刷卡另加約 1.5% 海外手續費，換現金會再貴一點。購物沒算進去。</p>
+    <p class="sub">只算實際花費：已付款的機票、住宿、演唱會門票，加上下方「記帳」的每一筆（標記退款的不算）。韓元以 1 韓元 ≈ NT$0.0244 換算。</p>
     <div class="costcard glass">
-      <div class="ctot"><span class="sub">預估總花費</span><b class="mono">NT$36,277</b><span class="sub mono">其中韓元約 ₩579,000</span></div>
-      <div class="cbar" role="img" aria-label="花費比例：機票 33%、住宿 27%、餐飲 13%、門票 22%、交通 4%、上網 1%"><span class="cseg s1" style="flex:11950" data-tip="機票：NT$11,950（33%）" tabindex="0"></span><span class="cseg s2" style="flex:9850" data-tip="住宿：NT$9,850（27%）" tabindex="0"></span><span class="cseg s3" style="flex:4880" data-tip="餐飲：NT$4,880（13%）" tabindex="0"></span><span class="cseg s4" style="flex:7832" data-tip="門票：NT$7,832（22%）" tabindex="0"></span><span class="cseg s5" style="flex:1415" data-tip="交通：NT$1,415（4%）" tabindex="0"></span><span class="cseg s6" style="flex:350" data-tip="上網：NT$350（1%）" tabindex="0"></span></div>
+      <div class="ctot"><span class="sub">實際花費</span><b class="mono" id="costTot">NT$29,169</b><span class="sub mono" id="costKrw">其中韓元 ₩302,000</span></div>
+      <div class="cbar" id="costBar" role="img" aria-label="實際花費比例"><span class="cseg s1" style="flex:11950" data-tip="機票：NT$11,950（41%）" tabindex="0"></span><span class="cseg s2" style="flex:9850" data-tip="住宿：NT$9,850（34%）" tabindex="0"></span><span class="cseg s4" style="flex:7369" data-tip="門票：NT$7,369（25%）" tabindex="0"></span></div>
       <div class="ctip" id="ctip" role="status"></div>
-      <ul class="clist"><li><i class="sw s1" aria-hidden="true"></i><span class="cn">機票</span><span class="cp mono">33%</span><span class="cv mono">NT$11,950</span></li><li><i class="sw s2" aria-hidden="true"></i><span class="cn">住宿</span><span class="cp mono">27%</span><span class="cv mono">NT$9,850</span></li><li><i class="sw s3" aria-hidden="true"></i><span class="cn">餐飲</span><span class="cp mono">13%</span><span class="cv mono">NT$4,880</span></li><li><i class="sw s4" aria-hidden="true"></i><span class="cn">門票</span><span class="cp mono">22%</span><span class="cv mono">NT$7,832</span></li><li><i class="sw s5" aria-hidden="true"></i><span class="cn">交通</span><span class="cp mono">4%</span><span class="cv mono">NT$1,415</span></li><li><i class="sw s6" aria-hidden="true"></i><span class="cn">上網</span><span class="cp mono">1%</span><span class="cv mono">NT$350</span></li></ul>
+      <ul class="clist" id="costList"><li><i class="sw s1" aria-hidden="true"></i><span class="cn">機票</span><span class="cp mono">41%</span><span class="cv mono">NT$11,950</span></li><li><i class="sw s2" aria-hidden="true"></i><span class="cn">住宿</span><span class="cp mono">34%</span><span class="cv mono">NT$9,850</span></li><li><i class="sw s4" aria-hidden="true"></i><span class="cn">門票</span><span class="cp mono">25%</span><span class="cv mono">NT$7,369</span></li></ul>
     </div>
     <details class="cdet"><summary>明細</summary>
-      <div class="tblwrap"><table class="ctable"><thead><tr><th>項目</th><th>依據</th><th class="n">韓元</th><th class="n">新台幣</th></tr></thead><tbody><tr><td>機票</td><td>長榮 BR156／BR155 來回，實付</td><td class="n mono">—</td><td class="n mono">11,950</td></tr><tr><td>住宿</td><td>ONU STAY 益善 4 晚，實付</td><td class="n mono">—</td><td class="n mono">9,850</td></tr><tr><td>餐飲</td><td>每天約 ₩40,000 × 5 天（估）</td><td class="n mono">₩200,000</td><td class="n mono">4,880</td></tr><tr><td>門票</td><td>演唱會 2 場 × ₩151,000（2 樓對號座，含服務費，實付）＋南怡島 ₩19,000</td><td class="n mono">₩321,000</td><td class="n mono">7,832</td></tr><tr><td>交通</td><td>地鐵、AREX 往返 INSPIRE 兩次、南怡島京春線＋公車＋ITX（估）</td><td class="n mono">₩58,000</td><td class="n mono">1,415</td></tr><tr><td>上網</td><td>eSIM 5 天（估）</td><td class="n mono">—</td><td class="n mono">350</td></tr><tr class="sum"><td>合計</td><td></td><td class="n mono">₩579,000</td><td class="n mono">36,277</td></tr></tbody></table></div>
+      <div class="tblwrap"><table class="ctable"><thead><tr><th>項目</th><th>依據</th><th class="n">韓元</th><th class="n">新台幣</th></tr></thead><tbody id="costRows"><tr><td>機票</td><td>長榮 BR156／BR155 來回，實付</td><td class="n mono">—</td><td class="n mono">11,950</td></tr><tr><td>住宿</td><td>ONU STAY 益善 4 晚，實付</td><td class="n mono">—</td><td class="n mono">9,850</td></tr><tr><td>門票</td><td>演唱會 2 場 × ₩151,000（含服務費，實付）</td><td class="n mono">₩302,000</td><td class="n mono">7,369</td></tr><tr class="sum"><td>合計</td><td></td><td class="n mono">₩302,000</td><td class="n mono">29,169</td></tr></tbody></table></div>
     </details>
   </section>
 
@@ -879,10 +879,9 @@ details.more .note{margin-top:2px}
 
   // 花費比例條：滑過或點選顯示金額
   var tip = document.getElementById('ctip');
-  document.querySelectorAll('.cseg').forEach(function(el){
-    function show(){ tip.textContent = el.getAttribute('data-tip'); }
-    el.addEventListener('mouseenter', show); el.addEventListener('focus', show); el.addEventListener('click', show);
-  });
+  var cb=document.getElementById('costBar');
+  function show(e){ var t=e.target.closest&&e.target.closest('.cseg'); if(t) tip.textContent=t.getAttribute('data-tip'); }
+  ['mouseover','focusin','click'].forEach(function(ev){cb.addEventListener(ev,show)});
 
 })();
 </script>
@@ -1153,8 +1152,28 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
     var t=el('div','ant'), s=el('span',usedV>=cap?'full':''); s.style.width=Math.min(100,usedV/cap*100)+'%'; t.appendChild(s); r.appendChild(t);
     r.appendChild(el('span','anv',nt(usedV)+' / '+nt(cap))); return r;
   }
+  /* 花費分析：已付款固定項目＋記帳實際花費 */
+  function renderCost(live){
+    var FX=RULES.fx, G=[['fly','機票','s1'],['stay','住宿','s2'],['ticket','門票','s4'],['food','餐飲','s3'],['move','交通','s5'],['shop','購物','s6']];
+    var MAP={food:'food',small:'food',move:'move',ticket:'ticket',shop:'shop',online:'shop'};
+    var rows=[['fly','機票','長榮 BR156／BR155 來回，實付',0,11950],['stay','住宿','ONU STAY 益善 4 晚，實付',0,9850],['ticket','門票','演唱會 2 場 × ₩151,000（含服務費，實付）',302000,Math.round(302000*FX)]];
+    var agg={}; live.forEach(function(x){var g=MAP[x.cat]||'shop',a=agg[g]||(agg[g]={k:0,t:0,n:0});a.k+=x.krw||0;a.t+=x.twd||Math.round((x.krw||0)*FX);a.n++});
+    G.forEach(function(g){var a=agg[g[0]];if(a)rows.push([g[0],g[1],'記帳 '+a.n+' 筆',a.k,Math.round(a.t)])});
+    var by={},tt=0,tk=0; rows.forEach(function(r){by[r[0]]=(by[r[0]]||0)+r[4];tt+=r[4];tk+=r[3]});
+    var f=function(n){return Math.round(n).toLocaleString('en-US')};
+    $('costTot').textContent='NT$'+f(tt); $('costKrw').textContent='其中韓元 ₩'+f(tk);
+    var bar=$('costBar'),ul=$('costList'),tb=$('costRows'),lab=[]; bar.textContent='';ul.textContent='';tb.textContent='';
+    G.forEach(function(g){var v=by[g[0]];if(!v)return;var pc=Math.round(v/tt*100);lab.push(g[1]+' '+pc+'%');
+      var sg=el('span','cseg '+g[2]);sg.style.flex=String(Math.round(v));sg.setAttribute('data-tip',g[1]+'：NT$'+f(v)+'（'+pc+'%）');sg.tabIndex=0;bar.appendChild(sg);
+      var li=el('li');var i=el('i','sw '+g[2]);i.setAttribute('aria-hidden','true');li.appendChild(i);li.appendChild(el('span','cn',g[1]));li.appendChild(el('span','cp mono',pc+'%'));li.appendChild(el('span','cv mono','NT$'+f(v)));ul.appendChild(li)});
+    bar.setAttribute('aria-label','實際花費比例：'+lab.join('、'));
+    var tr=function(c,cells){var r=el('tr',c||'');cells.forEach(function(v,j){r.appendChild(el('td',j>1?'n mono':'',v))});tb.appendChild(r)};
+    rows.forEach(function(r){tr('',[r[1],r[2],r[3]?'₩'+f(r[3]):'—',f(r[4])])});
+    tr('sum',['合計','',tk?'₩'+f(tk):'—',f(tt)]);
+  }
   function renderLedger(){
     var live=entries.filter(function(x){return !x.rfd}), u=used();
+    renderCost(live);
     var tk=0,tt=0,rb=0; live.forEach(function(x){tk+=x.krw;tt+=x.twd||0;rb+=(x.rb||0)-(x.fee||0)});
     var st=$('anStat'); st.textContent='';
     [['₩'+tk.toLocaleString('en-US'),'總花費'],[nt(tt),'約合台幣'],[nt(rb),'回饋扣手續費']].forEach(function(a){var d=el('div');d.appendChild(el('b','',a[0]));d.appendChild(el('small','',a[1]));st.appendChild(d)});
