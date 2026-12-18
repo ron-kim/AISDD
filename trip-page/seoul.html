@@ -330,7 +330,7 @@ details.more .note{margin-top:2px}
 .anstat div{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border:1.5px dashed var(--rule);border-radius:10px;text-align:center}
 .anstat b{font-family:var(--f-num);font-size:17px}
 .anstat small{font-size:12px;color:var(--muted)}
-.anr{display:grid;grid-template-columns:6.4em 1fr auto;gap:8px;align-items:center;font-size:14px}
+.anr{display:grid;grid-template-columns:7.6em 1fr auto;gap:8px;align-items:center;font-size:14px}
 .ant{height:10px;background:var(--rule);border-radius:4px;overflow:hidden}
 .ant span{display:block;height:100%;background:var(--blue)}
 .ant span.full{background:var(--red)}
@@ -339,7 +339,7 @@ details.more .note{margin-top:2px}
 .pcl li{border:1.5px solid var(--rule);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;gap:4px;font-size:14px}
 .pcl .row{display:flex;justify-content:space-between;gap:8px}
 .pcl .row span:last-child{white-space:nowrap;font-family:var(--f-num)}
-.pcl .acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}.pcl>li{cursor:pointer}.pcl>li.open{outline:2px solid var(--blue);outline-offset:-1px}.pcl>li:not(.open) .acts{display:none}.pcl>li.editing{outline:2px dashed var(--blue)}.pcl .det{font-size:13px;color:var(--muted)}.kchip{display:inline-block;font-size:12px;padding:0 7px;border-radius:999px;border:1.5px solid var(--rule);color:var(--muted);white-space:nowrap;margin:0 4px}.pcitems{font-size:13px;color:var(--pencil)}.pcit{font-size:13px}.pcit summary{cursor:pointer;list-style:none;display:inline-block}.pcit summary::-webkit-details-marker{display:none}.pcit summary::after{content:" ▸"}.pcit[open] summary::after{content:" ▾"}.pcit ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}.pcl .pcit li{display:flex;flex-direction:row;justify-content:space-between;gap:10px;border:0;border-radius:0;padding:0;font-size:13px;cursor:auto}.pcl .pcit li span:last-child{white-space:nowrap;font-family:var(--f-num)}.pclhint{font-size:13px;color:var(--muted);margin:4px 0}.antop{list-style:none;margin:6px 0 0;padding:0;font-size:14px}.antop li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px dashed var(--rule)}.antop li span:last-child{white-space:nowrap;font-family:var(--f-num)}.pcediting{margin:4px 0 0;padding:6px 10px;border:1.5px dashed var(--blue);border-radius:10px;font-size:13px}
+.pcl .acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}.pcl>li{cursor:pointer}.pcl>li.open{outline:2px solid var(--blue);outline-offset:-1px}.pcl>li:not(.open) .acts{display:none}.pcl>li.editing{outline:2px dashed var(--blue)}.pcl .det{font-size:13px;color:var(--muted)}.kchip{display:inline-block;font-size:12px;padding:0 7px;border-radius:999px;border:1.5px solid var(--rule);color:var(--muted);white-space:nowrap;margin:0 4px}.pcitems{font-size:13px;color:var(--pencil)}.pcit{font-size:13px}.pcit summary{cursor:pointer;list-style:none;display:inline-block}.pcit summary::-webkit-details-marker{display:none}.pcit summary::after{content:" ▸"}.pcit[open] summary::after{content:" ▾"}.pcit ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}.pcl .pcit li{display:flex;flex-direction:row;justify-content:space-between;gap:10px;border:0;border-radius:0;padding:0;font-size:13px;cursor:auto}.pcl .pcit li span:last-child{white-space:nowrap;font-family:var(--f-num)}.pcdl{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;margin:2px 0 0;font-size:13px}.pcdl dt{color:var(--muted)}.pcdl dd{margin:0;text-align:right;font-family:var(--f-num)}.pcdl dd small{display:block;font-size:12px;color:var(--muted)}.pcdl dd.net{font-weight:700;color:var(--green)}.anv small{font-size:12px;color:var(--muted)}.pcl .row b{margin-right:2px}.pcl .row>span:first-child{min-width:0}.pclhint{font-size:13px;color:var(--muted);margin:4px 0}.antop{list-style:none;margin:6px 0 0;padding:0;font-size:14px}.antop li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px dashed var(--rule)}.antop li span:last-child{white-space:nowrap;font-family:var(--f-num)}.pcediting{margin:4px 0 0;padding:6px 10px;border:1.5px dashed var(--blue);border-radius:10px;font-size:13px}
 .pcdel,.pcrfd,.pcedit{font-size:13px;padding:1px 10px;min-height:30px;box-shadow:none}
 .pcrfd.on{border-color:var(--green);color:var(--green)}
 .pcdel.arm{background:var(--red);color:var(--paper);border-color:var(--red)}
@@ -1173,7 +1173,7 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
     var ad=$('anDays'); ad.textContent='';
     DAYS.forEach(function(d){if(!byD[d])return;var r=bar(d,byD[d],mxD||1);r.lastChild.textContent=nt(byD[d]);ad.appendChild(r)});
     var ac=$('anCards'); ac.textContent='';
-    Object.keys(byC).sort(function(a,b){return byC[b].t-byC[a].t}).forEach(function(c){var r=bar(CARDN[c]||c,byC[c].t,mxC||1);r.lastChild.textContent=nt(byC[c].t)+(c==='cash'||c==='tmoney'?'':'（回饋 '+nt(byC[c].r)+'）');ac.appendChild(r)});
+    Object.keys(byC).sort(function(a,b){return byC[b].t-byC[a].t}).forEach(function(c){var r=bar(CARDN[c]||c,byC[c].t,mxC||1);r.lastChild.textContent=nt(byC[c].t);if(c!=='cash'&&c!=='tmoney'){r.lastChild.appendChild(document.createElement('br'));r.lastChild.appendChild(el('small','','回饋 '+nt(byC[c].r)))}ac.appendChild(r)});
     var at=$('anTop'); at.textContent='';
     live.slice().sort(function(a,b){return (b.krw||0)-(a.krw||0)}).slice(0,5).forEach(function(x,i){var li=el('li');li.appendChild(el('span','',(i+1)+'. '+x.d+' '+(x.what||CATN[x.cat]||'')));li.appendChild(el('span','','₩'+(x.krw||0).toLocaleString('en-US')));at.appendChild(li)});
     [ad,ac].forEach(function(b){if(!b.childNodes.length)b.appendChild(el('p','pcnote','還沒有記錄。'))});
@@ -1188,14 +1188,16 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
       left.appendChild(el('b','',x.d)); left.appendChild(el('span','kchip',(KICON[x.cat]||'')+' '+(CATN[x.cat]||'')));
       left.appendChild(document.createTextNode((x.what||'')+(x.tf?'・退稅':'')+(x.rfd?'（已退款）':'')));
       r1.appendChild(left); r1.appendChild(el('span','','₩'+(x.krw||0).toLocaleString('en-US'))); li.appendChild(r1);
-      var parts=[(CARDN[x.card]||x.card),'≈ '+nt(x.twd||0)];
+      var dl=el('dl','pcdl'), row=function(k,v,sub,cls){dl.appendChild(el('dt','',k));var dd=el('dd',cls||'',v);if(sub)dd.appendChild(el('small','',sub));dl.appendChild(dd)};
+      row('付款',(CARDN[x.card]||x.card),'');
+      row('約合','≈ '+nt(x.twd||0),'');
       if(x.card!=='cash'&&x.card!=='tmoney'){
         var add=[]; if(x.fb) add.push('富邦加碼 '+nt(x.fb)); if(x.eb) add.push('eco 實體加碼 '+nt(x.eb)); if(x.ed) add.push('eco 餐飲加碼 '+nt(x.ed));
-        parts.push('回饋 '+nt(x.rb||0)+(add.length?'（含'+add.join('、')+'）':''));
-        if(x.fee) parts.push('手續費 −'+nt(x.fee));
-        parts.push('淨 '+nt((x.rb||0)-(x.fee||0)));
+        row('回饋',nt(x.rb||0),add.length?'含 '+add.join('、'):'');
+        if(x.fee) row('手續費','−'+nt(x.fee),'');
+        row('淨回饋',nt((x.rb||0)-(x.fee||0)),'','net');
       }
-      li.appendChild(el('span','det',parts.join('・')));
+      li.appendChild(dl);
       var it=itemsEl(x.items); if(it) li.appendChild(it);
       var acts=el('div','acts');
       var ed=el('button','pcedit','修改'); ed.type='button';
