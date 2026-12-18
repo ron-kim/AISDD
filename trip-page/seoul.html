@@ -1,11 +1,11 @@
-<title>首爾跨年行程</title>
+<title>首爾新年行程</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap">
 <style>
 /* Layout: 單欄手帳——紙本底、鉛筆框卡片（每角不同圓弧）、硬陰影、膠帶與便利貼；上方日期列、下方分頁列。風格：Sketch Hand-Drawn (Mobile) */
 :root{
-  --paper:#fdfbf7; --card:#ffffff; --pencil:#2d2d2d; --muted:#5b5750; --rule:#d9d3c7;
+  --paper:#fdfbf7; --card:#ffffff; --pencil:#2d2d2d; --muted:#47433c; --rule:#d9d3c7;
   --blue:#2d5da1; --blue-soft:#e6eef9; --red:#c62828; --marker:#ff4d4d; --red-soft:#ffe9e6;
   --green:#2e7d4f; --green-soft:#e3f3e8; --postit:#fff9c4; --tape:rgba(255,236,150,.75);
   --shadow:4px 4px 0 var(--pencil);
@@ -15,12 +15,12 @@
   --f-num:"Kalam","Patrick Hand",ui-monospace,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#23262b; --card:#2c3036; --pencil:#ebe6da; --muted:#b4ae9f; --rule:#4a4e55;
+  --paper:#23262b; --card:#2c3036; --pencil:#ebe6da; --muted:#cfc8b8; --rule:#4a4e55;
   --blue:#8fb4f0; --blue-soft:#2b3546; --red:#ff8a80; --marker:#ff6b6b; --red-soft:#43302f;
   --green:#7fd3a1; --green-soft:#263a2f; --postit:#4a4528; --tape:rgba(214,196,120,.4);
   --shadow:4px 4px 0 #0f1114; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#23262b; --card:#2c3036; --pencil:#ebe6da; --muted:#b4ae9f; --rule:#4a4e55;
+  --paper:#23262b; --card:#2c3036; --pencil:#ebe6da; --muted:#cfc8b8; --rule:#4a4e55;
   --blue:#8fb4f0; --blue-soft:#2b3546; --red:#ff8a80; --marker:#ff6b6b; --red-soft:#43302f;
   --green:#7fd3a1; --green-soft:#263a2f; --postit:#4a4528; --tape:rgba(214,196,120,.4);
   --shadow:4px 4px 0 #0f1114; color-scheme:dark}
@@ -72,8 +72,9 @@ h1::after{content:"";position:absolute;left:-4px;right:-8px;bottom:4px;height:14
 /* date rail */
 nav.days{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;padding:8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:var(--paper);border:2.5px solid var(--pencil);border-radius:var(--wob2);box-shadow:var(--shadow)}
 nav.days::-webkit-scrollbar{display:none}
-nav.days a{flex:1 0 auto;min-height:48px;display:flex;flex-direction:column;justify-content:center;padding:4px 12px;text-decoration:none;color:var(--pencil);background:var(--card);border:2px solid var(--pencil);border-radius:var(--wob)}
+nav.days a{flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px 6px;text-decoration:none;color:var(--pencil);background:var(--card);border:2px solid var(--pencil);border-radius:var(--wob)}
 nav.days a small{font-size:12px;color:var(--muted);white-space:nowrap}
+@media (max-width:480px){nav.days{gap:5px;padding:6px}nav.days a{padding:3px 2px}nav.days a small .wd{display:none}nav.days a small{font-size:11.5px}}
 nav.days a .mono{font-size:19px;line-height:1.1}
 nav.days a.concert{border-color:var(--red);border-style:dashed}
 nav.days a.active{background:var(--postit);transform:rotate(-2deg)}
@@ -89,7 +90,12 @@ nav.days a:active{transform:translate(2px,2px)}
 .checks input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:3px 0 0;border:2.5px solid var(--pencil);border-radius:6px 9px 5px 8px;background:var(--card);cursor:pointer;position:relative;display:grid;place-items:center}
 .checks input:checked::after{content:"";width:12px;height:7px;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-48deg) translate(1px,-2px)}
 .checks label{cursor:pointer;min-height:30px}
-.checks input:checked + label{color:var(--muted);text-decoration:line-through 2px var(--marker)}
+.checks input:checked + label{color:var(--muted);text-decoration:line-through 1.5px var(--red)}
+.tcat{display:inline-block;font-size:13px;border:1.5px solid var(--pencil);border-radius:8px;padding:0 6px;margin-right:6px;line-height:1.4}
+.due.hot{background:var(--red);color:var(--paper);border-style:solid;font-weight:700}
+.tdone{border-top:2px dashed var(--pencil);padding-top:8px}
+.tdone summary{cursor:pointer;font-family:var(--f-display);min-height:32px}
+.tdone .checks{margin-top:8px}
 .due{font-family:var(--f-num);font-size:13px;color:var(--red);border:1.5px dashed var(--red);border-radius:8px;padding:0 6px;margin-left:6px;white-space:nowrap}
 
 /* packing list */
@@ -127,6 +133,18 @@ tr:last-child td{border-bottom:0}
 td.n{font-family:var(--f-num);text-align:right;white-space:nowrap}
 tr.hl td{background:var(--postit)}
 
+/* 手機：大表格改成一列一張卡，不用左右滑 */
+@media (max-width:640px){
+  .tbl{overflow-x:visible}
+  .tbl table,table.ctable{min-width:0}
+  .tbl table thead,table.ctable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tbl table tr,table.ctable tr{display:block;padding:6px 0;border-bottom:2px dashed var(--rule)}
+  .tbl table tr:last-child,table.ctable tr:last-child{border-bottom:0}
+  .tbl table td,table.ctable td{display:block;position:relative;border:0;padding:3px 10px 3px calc(5.4em + 18px);text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:1.6em}
+  .tbl table td::before,table.ctable td::before{content:attr(data-label);position:absolute;left:10px;top:5px;width:5.4em;font-family:var(--f-display);font-size:13px;line-height:1.35;color:var(--muted);font-weight:700}
+  .tbl table td.n,table.ctable td.n{text-align:left}
+  .tbl table td:first-child{font-size:17px}
+}
 /* concert */
 .show{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media (max-width:640px){.show{grid-template-columns:1fr}}
@@ -149,6 +167,13 @@ tr.hl td{background:var(--postit)}
 .tt li.mv .w,.tt li.mv .t{color:var(--muted);font-size:15px}
 .tt li.tbd .w{color:var(--red)}
 .tt li.red .t,.tt li.red .w{color:var(--red)}
+.tt .est{color:var(--red)}
+.krw{font-size:13px;color:var(--muted)}
+details.hcands{margin-top:14px}
+#maplist .rk{font-size:12px;color:var(--red);border:1.5px solid var(--red);border-radius:8px;padding:0 5px;font-weight:700}
+#maplist li.cmore button{justify-content:center;font-size:14px;color:var(--blue);border-style:dashed}
+details.hcands>summary{font-size:15px;padding:2px 12px;min-height:32px}
+details.hcands[open]>summary{margin-bottom:8px}
 
 /* day cards */
 section.day{overflow:hidden;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 100px)}
@@ -347,7 +372,7 @@ details.more .note{margin-top:2px}
 <div class="wrap">
   <header class="top" id="top">
     <div class="toprow"><div class="eyebrow">SEOUL · INCHEON · 남이섬</div><button type="button" class="themebtn" id="themebtn" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><span id="themelbl">深色</span></button></div>
-    <h1>首爾跨年行程</h1>
+    <h1>首爾新年行程</h1>
     <div class="meta">
       <span>日期 <b class="mono">2027/1/2（六）– 1/6（三）</b></span>
       <span>人數 <b>1 人</b></span>
@@ -362,44 +387,38 @@ details.more .note{margin-top:2px}
   </header>
 
   <nav class="days" aria-label="選擇日期">
-    <a href="#d1" class="concert"><small>DAY 1・週六</small><span class="mono">1/2</span></a>
-    <a href="#d2" class="concert"><small>DAY 2・週日</small><span class="mono">1/3</span></a>
-    <a href="#d3"><small>DAY 3・週一</small><span class="mono">1/4</span></a>
-    <a href="#d4"><small>DAY 4・週二</small><span class="mono">1/5</span></a>
-    <a href="#d5"><small>DAY 5・週三</small><span class="mono">1/6</span></a>
+    <a href="#d1" class="concert"><small>DAY 1<span class="wd">・週六</span></small><span class="mono">1/2</span></a>
+    <a href="#d2" class="concert"><small>DAY 2<span class="wd">・週日</span></small><span class="mono">1/3</span></a>
+    <a href="#d3"><small>DAY 3<span class="wd">・週一</span></small><span class="mono">1/4</span></a>
+    <a href="#d4"><small>DAY 4<span class="wd">・週二</span></small><span class="mono">1/5</span></a>
+    <a href="#d5"><small>DAY 5<span class="wd">・週三</span></small><span class="mono">1/6</span></a>
   </nav>
 
   <section class="block" id="todo">
     <div class="todo">
       <h2>出發前待辦</h2>
       <p class="sub" style="color:var(--ink)">勾選只存在你這台裝置。</p>
-      <h3>演唱會</h3>
-      <ul class="checks">
-        <li><input type="checkbox" id="c-nolid"><label for="c-nolid">NOL World 帳號完成 <b>Verified Member</b> 護照驗證，英文姓名和護照一致</label></li>
-        <li><input type="checkbox" id="c-ticket" checked><label for="c-ticket">在<b>國際版</b>購票（<a href="https://world.nol.com/en/ticket/products/26015537" target="_blank" rel="noopener">NOL World</a>／<a href="https://tkglobal.melon.com/performance/index.htm?langCd=EN&amp;prodId=214165" target="_blank" rel="noopener">Melon Global</a>）：<b>已買 1/2、1/3 兩場</b>，都是 2 樓對號座（W1 GATE 204 區）<span class="due">免費取消到 1/1、1/2 10:59，之後收 0–30%</span></label></li>
-        <li><input type="checkbox" id="c-proof"><label for="c-proof">確認購票明細能在 App／網頁開出來（現場取票<b>不收截圖</b>）</label></li>
+      <h3>依期限排序</h3>
+      <p class="sub" style="color:var(--ink)">只列未完成，完成的收在最下面。</p>
+      <ul class="checks" id="todoOpen">
+        <li><input type="checkbox" id="c-hotelwatch"><label for="c-hotelwatch"><span class="tcat">住宿</span><b>最後比價＋免費取消期限</b>：已訂 ONU STAY 每晚約 2,463；12/1 起其他飯店都比已訂貴；12/3 ONU STAY 同期只剩三人房約 3,267／晚。12/19 前決定是否保留<span class="due hot">12/19 截止</span></label></li>
+        <li><input type="checkbox" id="c-card27"><label for="c-card27"><span class="tcat">付款</span><b>12 月底再確認登錄</b>：查 2027 年 1 月的信用卡海外條款，需要的先登錄（富邦 J 加碼每季限量）<span class="due">12 月底</span></label></li>
+        <li><input type="checkbox" id="c-ticket" checked><label for="c-ticket"><span class="tcat">演唱會</span>在<b>國際版</b>購票（<a href="https://world.nol.com/en/ticket/products/26015537" target="_blank" rel="noopener">NOL World</a>／<a href="https://tkglobal.melon.com/performance/index.htm?langCd=EN&amp;prodId=214165" target="_blank" rel="noopener">Melon Global</a>）：<b>已買 1/2、1/3 兩場</b>，都是 2 樓對號座（W1 GATE 204 區）<span class="due">免費取消到 1/1、1/2 10:59，之後收 0–30%</span></label></li>
+        <li><input type="checkbox" id="c-itx"><label for="c-itx"><span class="tcat">交通</span>訂 1/4 ITX-青春 回程座位：加平 16:22 → 清涼里（Korail／Let's Korail App）<span class="due">1/4 前</span></label></li>
+        <li><input type="checkbox" id="c-arrival" checked><label for="c-arrival"><span class="tcat">證件</span>入境卡：<b>已有 SES，走自動通關免填</b>。電子入境卡網站維修到 2027/1/6，萬一 SES 閘門不能用，就到入境審查前拿紙本入境卡填（帶筆，ONU STAY 韓文地址和電話先存在手機）<span class="due">出發前確認 SES 還在有效期內</span></label></li>
+        <li><input type="checkbox" id="c-nolid"><label for="c-nolid"><span class="tcat">演唱會</span>NOL World 帳號完成 <b>Verified Member</b> 護照驗證，英文姓名和護照一致<span class="due">出發前</span></label></li>
+        <li><input type="checkbox" id="c-proof"><label for="c-proof"><span class="tcat">演唱會</span>確認購票明細能在 App／網頁開出來（現場取票<b>不收截圖</b>）<span class="due">出發前</span></label></li>
+        <li><input type="checkbox" id="c-seat"><label for="c-seat"><span class="tcat">機票</span>長榮線上選位、確認托運行李額度（經濟艙一般為 23kg）<span class="due">出發前</span></label></li>
+        <li><input type="checkbox" id="c-tmoney"><label for="c-tmoney"><span class="tcat">交通</span>準備 T-money 交通卡並加值（散場時售票機會排很長）<span class="due">出發前</span></label></li>
+        <li><input type="checkbox" id="c-sim"><label for="c-sim"><span class="tcat">上網</span>eSIM 或網卡（取票要打開購票明細，手機不能斷網）<span class="due">出發前</span></label></li>
+        <li><input type="checkbox" id="c-wow"><label for="c-wow"><span class="tcat">付款</span>WOWPASS 卡帶著、App 綁好；確認 1 月有沒有回饋活動<span class="due">出發前</span></label></li>
+        <li><input type="checkbox" id="c-flight2" checked><label for="c-flight2"><span class="tcat">機票</span>機票已訂：長榮 BR156（1/2 松山→金浦）／BR155（1/6 金浦→松山），來回 NT$11,950</label></li>
+        <li><input type="checkbox" id="c-hotel2" checked><label for="c-hotel2"><span class="tcat">住宿</span>住宿已訂：ONU STAY 益善 1/2–1/6（可免費取消到 12/19）</label></li>
+        <li><input type="checkbox" id="c-keta" checked><label for="c-keta"><span class="tcat">證件</span>K-ETA：官網 2026/11/23 公告免申請措施延長到 <b>2027/12/31</b>，1/2 入境不用申請（公告寫「目前適用的國家」，沒逐一列名；出發前一週可在 <a href="https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332883" target="_blank" rel="noopener">K-ETA 官網</a>掃護照確認是否顯示「K-ETA 면제 대상」）</label></li>
       </ul>
-      <h3>機票與住宿</h3>
-      <ul class="checks">
-        <li><input type="checkbox" id="c-flight2" checked><label for="c-flight2">機票已訂：長榮 BR156（1/2 松山→金浦）／BR155（1/6 金浦→松山），來回 NT$11,950</label></li>
-        <li><input type="checkbox" id="c-seat"><label for="c-seat">長榮線上選位、確認托運行李額度（經濟艙一般為 23kg）</label></li>
-        <li><input type="checkbox" id="c-hotel2" checked><label for="c-hotel2">住宿已訂：ONU STAY 益善 1/2–1/6（可免費取消到 12/19）</label></li>
-        <li><input type="checkbox" id="c-hotelwatch"><label for="c-hotelwatch">12/19 前可再比價：已訂每晚約 2,463；12/1 起其他飯店都比已訂貴；12/3 ONU STAY 同期只剩三人房約 3,267／晚<span class="due">取消期限 12/19</span></label></li>
-        <li><input type="checkbox" id="c-flash"><label for="c-flash">Agoda 11/27 單日閃購再查一次，有更便宜就改訂<span class="due">11/27</span></label></li>
-      </ul>
-      <h3>付款</h3>
-      <ul class="checks">
-        <li><input type="checkbox" id="c-card27"><label for="c-card27">查 2027 年 1 月的信用卡海外條款，需要的先登錄（富邦 J 加碼每季限量）<span class="due">12 月底</span></label></li>
-        <li><input type="checkbox" id="c-wow"><label for="c-wow">WOWPASS 卡帶著、App 綁好；確認 1 月有沒有回饋活動</label></li>
-      </ul>
-      <h3>證件與上網</h3>
-      <ul class="checks">
-        <li><input type="checkbox" id="c-keta" checked><label for="c-keta">K-ETA：官網 2026/11/23 公告免申請措施延長到 <b>2027/12/31</b>，1/2 入境不用申請（公告寫「目前適用的國家」，沒逐一列名；出發前一週可在 <a href="https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332883" target="_blank" rel="noopener">K-ETA 官網</a>掃護照確認是否顯示「K-ETA 면제 대상」）</label></li>
-        <li><input type="checkbox" id="c-arrival" checked><label for="c-arrival">入境卡：<b>已有 SES，走自動通關免填</b>。電子入境卡網站維修到 2027/1/6，萬一 SES 閘門不能用，就到入境審查前拿紙本入境卡填（帶筆，ONU STAY 韓文地址和電話先存在手機）<span class="due">出發前確認 SES 還在有效期內</span></label></li>
-        <li><input type="checkbox" id="c-itx"><label for="c-itx">訂 1/4 ITX-青春 回程座位：加平 16:22 → 清涼里（Korail／Let's Korail App）</label></li>
-        <li><input type="checkbox" id="c-tmoney"><label for="c-tmoney">準備 T-money 交通卡並加值（散場時售票機會排很長）</label></li>
-        <li><input type="checkbox" id="c-sim"><label for="c-sim">eSIM 或網卡（取票要打開購票明細，手機不能斷網）</label></li>
-      </ul>
+      <details class="tdone" id="todoDoneBox"><summary>已完成 <span id="todoDoneN">0</span> 項（點開查看）</summary>
+        <ul class="checks" id="todoDone"></ul>
+      </details>
     </div>
   </section>
 
@@ -445,7 +464,7 @@ details.more .note{margin-top:2px}
           <ul class="checks">
             <li><input type="checkbox" id="p-inner"><label for="p-inner">薄的內層（場內很熱，外套要能脫掉塞進包包）</label></li>
             <li><input type="checkbox" id="p-bag"><label for="p-bag">小包包（寄物處未確認，不要帶大包）</label></li>
-            <li><input type="checkbox" id="p-warm"><label for="p-warm">暖暖包（站位在海邊戶外排隊約 2.5 小時；韓國便利商店叫「핫팩」）</label></li>
+            <li><input type="checkbox" id="p-warm"><label for="p-warm">暖暖包（取票／周邊在海邊戶外排隊；韓國便利商店叫「핫팩」）</label></li>
             <li><input type="checkbox" id="p-water"><label for="p-water">有蓋瓶裝水（場內只准帶這個；不帶自拍棒、腳架、大砲鏡頭）</label></li>
           </ul>
           <h3>其他</h3>
@@ -484,10 +503,10 @@ details.more .note{margin-top:2px}
       <div class="track glass">
         <h3>1/2（六）場 <small>18:00 開演・204 區 C 排 11 號</small></h3>
         <ol class="tt">
-          <li class="mv"><span class="t">14:51</span><span class="w">先回 ONU 放行李（14:28 到），14:51 出發：5 號線孔德轉 AREX → 16:08 空港貨物廳舍站，2 號出口前搭<b>官方免費接駁</b>（1/2 場 13:00–18:00，每 10 分一班）<span class="note">買的是座位，行李放飯店再去</span></span></li>
-          <li class="key"><span class="t">~16:30</span><span class="w">到 INSPIRE，現場取票（售票處 14:00 開）<span class="note">護照正本＋購票明細</span><span class="warnchip">⚠ 取票只收護照正本</span></span></li>
           <li class="mv"><span class="t">15:30</span><span class="w">站位依號碼排隊（買座位不用）</span></li>
+          <li class="mv"><span class="t">15:45</span><span class="w">先到 ONU check-in、放行李（約 15:00–15:20 到），15:45 前出發、最晚 16:00：5 號線孔德轉 AREX → 約 17:08 空港貨物廳舍站，2 號出口前搭<b>官方免費接駁</b>（1/2 場 13:00–18:00，每 10 分一班）<span class="note">買的是座位，行李放飯店再去；14:15 後才離開機場就直接去，見 Day 1 備案</span></span></li>
           <li><span class="t">16:30</span><span class="w">開始入場（對號座也是）</span></li>
+          <li class="key"><span class="t">~17:15</span><span class="w">到 INSPIRE（約 17:15–17:30），現場取票後入場（售票處 14:00 開）<span class="note">護照正本＋購票明細</span><span class="warnchip">⚠ 取票只收護照正本</span></span></li>
           <li class="red key"><span class="t">18:00</span><span class="w">開演</span></li>
           <li><span class="t">~20:00</span><span class="w">散場（官方標示 120 分鐘），含安可可能到 20:30</span></li>
           <li class="mv"><span class="t">18:30</span><span class="w">取票截止</span></li>
@@ -496,9 +515,9 @@ details.more .note{margin-top:2px}
       <div class="track glass">
         <h3>1/3（日）場 <small>17:00 開演・204 區 E 排 5 號</small></h3>
         <ol class="tt">
-          <li class="mv"><span class="t">11:03</span><span class="w">ONU 出發：鐘路3街 5 號線 → 孔德轉 AREX → 12:23 空港貨物廳舍站，2 號出口前搭<b>官方免費接駁</b>（1/3 場 12:00–17:00，每 10 分一班）</span></li>
+          <li class="mv"><span class="t">11:03</span><span class="w">（要排周邊才需要這麼早；不排就 14:25 前出發）ONU 出發：鐘路3街 5 號線 → 孔德轉 AREX → 12:23 空港貨物廳舍站，2 號出口前搭<b>官方免費接駁</b>（1/3 場 12:00–17:00，每 10 分一班）</span></li>
           <li class="key"><span class="t">13:00</span><span class="w">售票處開放，現場取票<span class="note">護照正本＋購票明細</span><span class="warnchip">⚠ 取票只收護照正本</span></span></li>
-          <li><span class="t">14:30</span><span class="w">站位依號碼排隊</span></li>
+          <li><span class="t">自由</span><span class="w">取票／周邊排隊（自由參加）；對號座以開演前 1 小時（16:00）到場為原則</span></li>
           <li><span class="t">15:30</span><span class="w">開始入場（對號座也是）</span></li>
           <li class="red key"><span class="t">17:00</span><span class="w">開演</span></li>
           <li><span class="t">~19:00</span><span class="w">散場（官方標示 120 分鐘），含安可可能到 19:30</span></li>
@@ -567,7 +586,7 @@ details.more .note{margin-top:2px}
     <h2>地圖</h2>
     <div class="mapbar" role="group" aria-label="選擇日期"><button type="button" class="mchip on" data-d="all" aria-pressed="true">全部</button></div>
     <div class="mapbox glass"><div id="leaf" aria-label="行程互動地圖"></div></div>
-    <p class="mapnote">日期按鈕顯示每天行程（含轉乘站和回住宿），右邊「🎉 活動／🛍 購物／🍴 餐廳」三個開關可分別顯示或隱藏候選地點。目前縮放下會疊在一起的圖釘合併成一個，右上角紅色數字是合併了幾個，點一下放大；放到最大仍重疊的會散開排列。點編號或下方清單看時間、說明和 Naver 地圖連結；可用滑鼠滾輪或雙指縮放。虛線只是依時間順序連起來，不是實際路線。1/2、1/3 的演唱會行程只會去其中一天。底圖是 OpenStreetMap 圖磚，只預先下載了行程會去的區域，拖到別處會是空白。座標取自 Naver 地圖（2026/11/28）。</p>
+    <p class="mapnote">日期按鈕顯示每天行程（含轉乘站和回住宿），右邊「🎉 活動／🛍 購物／🍴 餐廳／☕ 咖啡廳」四個開關可分別顯示或隱藏候選地點。目前縮放下會疊在一起的圖釘合併成一個，右上角紅色數字是合併了幾個，點一下放大；放到最大仍重疊的會散開排列。候選清單每類先列前 3 名推薦（依離 ONU 近、行程期間有開、Naver 評論數排序），其他收在「其他 N 個」裡。點編號或下方清單看時間、說明和 Naver 地圖連結；可用滑鼠滾輪或雙指縮放。虛線只是依時間順序連起來，不是實際路線。1/2、1/3 的演唱會行程只會去其中一天。底圖是 OpenStreetMap 圖磚，只預先下載了行程會去的區域，拖到別處會是空白。座標取自 Naver 地圖（2026/11/28）。</p>
     <ol class="maplist" id="maplist"></ol>
   </section>
   <section class="block" id="events">
@@ -619,11 +638,10 @@ details.more .note{margin-top:2px}
         <div class="wx"><span>首爾 1 月平年</span><b class="mono">高 1.6°C／低 −5.8°C</b><span>INSPIRE 在海邊，排隊時最冷</span><span class="wear"><b>穿搭</b>機上穿薄、羽絨帶上機（台北約 15°C）。演唱會：發熱衣褲＋薄長袖＋過膝羽絨、毛帽手套，暖暖包貼腰和腳底；進場後外套塞包包</span></div>
         <ol class="tt">
           <li class="key"><span class="t">09:20</span><span class="w">台北松山起飛（長榮 BR156）</span></li>
-          <li><span class="t">12:50</span><span class="w">抵達金浦，入境約 40 分鐘<span class="note">已有 SES，走自動通關，免填入境卡（電子入境卡網站維修到 1/6；SES 不能用才填紙本）</span></span></li>
-          <li class="mv"><span class="t">13:34</span><span class="w">金浦機場站搭 5 號線 13:42 直達鐘路3街，14:28 到 ONU 放行李<span class="dur">🕒 54 分</span><span class="note">入境慢的話，搭 AREX 13:50 到孔德轉 5 號線，也是 14:28 到</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>出發</th><th>到 ONU</th><th>路線</th></tr></thead><tbody><tr class="pick"><td class="mono">13:34</td><td class="mono">14:28</td><td>5 號線 13:42 金浦機場 → 鐘路3街，不用轉車</td></tr><tr><td class="mono">13:40</td><td class="mono">14:28</td><td>AREX 13:50 → 孔德轉 5 號線</td></tr><tr><td class="mono">13:38</td><td class="mono">14:38</td><td>9 號線 → 鷺梁津轉 1 號線</td></tr><tr><td class="mono">13:41</td><td class="mono">14:49</td><td>5 號線 → 喜鵲山轉 2 號線、新道林轉 1 號線</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/15 查詢（1/2 週六班次）；AREX 班次 12/16 已對官方週末時刻表</span></details></span></li><li class="mv"><span class="t">14:51</span><span class="w">ONU 出發，5 號線 14:55 → 孔德轉 AREX 15:14 → 16:08 空港貨物廳舍站，2 號出口轉官方免費接駁，約 16:30 到 INSPIRE<span class="dur">🕒 1h17 到車站</span><span class="note">晚一班 15:04 出發，16:23 到車站</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>ONU 出發</th><th>到貨物廳舍</th><th>路線</th></tr></thead><tbody><tr><td class="mono">14:44</td><td class="mono">16:08</td><td>5 號線 14:49 坐到金浦機場，轉 AREX 15:34（行李放好就走）</td></tr><tr class="pick"><td class="mono">14:51</td><td class="mono">16:08</td><td>5 號線 14:55 → 孔德轉 AREX 15:14</td></tr><tr><td class="mono">14:49</td><td class="mono">16:16</td><td>1 號線 → 首爾站轉 AREX 15:19</td></tr><tr><td class="mono">15:04</td><td class="mono">16:23</td><td>5 號線 15:08 → 孔德轉 AREX 15:31（晚一班）</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/15 查詢（1/2 週六班次）；AREX 班次 12/16 已對官方週末時刻表</span></details><details class="ttx"><summary>直接從金浦去（備案）</summary><div class="tblwrap"><table><thead><tr><th>發車</th><th>到達</th><th>車次／路線</th></tr></thead><tbody><tr class="pick"><td class="mono">13:59</td><td class="mono">14:33</td><td>AREX 一般列車 金浦機場 → 空港貨物廳舍（13:48 從國際線出發）</td></tr><tr><td class="mono">14:25</td><td class="mono">14:59</td><td>AREX 一般列車（同上，晚一班；14:14 出發）</td></tr><tr><td class="mono">14:38</td><td class="mono">15:15</td><td>9 號線到麻谷渡口轉 AREX（14:11 出發）</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/14 查詢</span></details></span></li>
-          <li class="key"><span class="t">~16:30</span><span class="w">到 INSPIRE 現場取票，16:30 開始入場<span class="note">護照正本＋購票明細；取票 18:30 截止</span></span></li>
+          <li><span class="t">12:50</span><span class="w">抵達金浦，約 13:40 出關<span class="note">已有 SES，走自動通關，免填入境卡（電子入境卡網站維修到 1/6；SES 不能用才填紙本）</span></span></li>
+          <li class="mv"><span class="t">~13:40</span><span class="w">出關後從金浦機場站去 ONU：AREX 13:50 → 孔德轉 5 號線，14:28 到（或 5 號線 13:49 直達，14:35 到）<span class="dur">🕒 約 50 分</span><span class="note">Naver 最快 14:28–14:35 到；行程抓 15:00–15:20 到飯店，多出來的是出關、提行李的緩衝</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>出發</th><th>到 ONU</th><th>路線</th></tr></thead><tbody><tr><td class="mono">13:34</td><td class="mono">14:28</td><td>5 號線 13:42 金浦機場 → 鐘路3街，不用轉車（出關快才趕得上）</td></tr><tr class="pick"><td class="mono">13:40</td><td class="mono">14:28</td><td>AREX 13:50 → 孔德轉 5 號線</td></tr><tr><td class="mono">13:38</td><td class="mono">14:38</td><td>9 號線 → 鷺梁津轉 1 號線</td></tr><tr><td class="mono">13:41</td><td class="mono">14:49</td><td>5 號線 → 喜鵲山轉 2 號線、新道林轉 1 號線</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/15 查詢（1/2 週六班次），12/18 再查 13:40 出發一致；AREX 班次 12/16 已對官方週末時刻表</span></details></span></li><li class="key"><span class="t">15:00–15:20</span><span class="w">到 ONU STAY 益善 check-in、放行李<span class="note">沒電梯，行李要提上樓（店主會幫忙）</span></span></li><li class="mv"><span class="t">15:45 前</span><span class="w">離開飯店（<b>最晚 16:00</b>）：5 號線 → 孔德轉 AREX → 空港貨物廳舍站，2 號出口前搭<b>官方免費接駁</b>（1/2 場 13:00–18:00，每 10 分一班）<span class="dur">🕒 約 1h20 到車站</span><span class="note">15:45 左右出發約 17:08 到車站；16:00 出發約 17:24 到</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>ONU 出發</th><th>到貨物廳舍</th><th>路線</th></tr></thead><tbody><tr><td class="mono">15:30</td><td class="mono">16:48</td><td>5 號線 → 孔德轉 AREX 15:54（提早走）</td></tr><tr><td class="mono">15:33</td><td class="mono">17:01</td><td>1 號線 → 首爾站轉 AREX 16:05</td></tr><tr class="pick"><td class="mono">15:49</td><td class="mono">17:08</td><td>5 號線 15:54 → 孔德轉 AREX 16:16</td></tr><tr><td class="mono">15:46</td><td class="mono">17:17</td><td>1 號線 → 首爾站轉 AREX 16:19</td></tr><tr><td class="mono">16:02</td><td class="mono">17:24</td><td>5 號線 → 孔德轉 AREX 16:30（最晚）</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/18 查詢（1/2 週六班次）</span></details></span></li><li class="mv"><span class="t">備案</span><span class="w"><b>14:15 後才離開機場</b>：不回 ONU，直接從金浦去 INSPIRE，行李帶到場館寄放，散場後再回益善 check-in<span class="note">場館寄物需當天現場確認；深夜入住方式請先跟飯店確認</span><details class="ttx"><summary>金浦直接去的班次</summary><div class="tblwrap"><table><thead><tr><th>出發</th><th>到貨物廳舍</th><th>路線</th></tr></thead><tbody><tr class="pick"><td class="mono">14:23</td><td class="mono">15:07</td><td>步行到金浦機場站，AREX 14:33 → 空港貨物廳舍</td></tr><tr><td class="mono">14:15</td><td class="mono">15:23</td><td>9 號線 → 麻谷渡口轉 AREX 14:45</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/18 查詢（1/2 週六班次）</span></details></span></li><li class="key"><span class="t">17:15–17:30</span><span class="w">到 INSPIRE 現場取票、入場（16:30 開始入場）<span class="note">護照正本＋購票明細；取票 18:30 截止</span></span></li>
           <li class="red key"><span class="t">18:00</span><span class="w">한로로 演唱會<span class="note">204 區 C 排 11 號</span></span></li>
-          <li class="mv"><span class="t">~21:30</span><span class="w">散場後搭免費接駁到仁川機場 T2 站，AREX <b>21:50</b> → 首爾站轉 1 號線，<b>23:05</b> 到 ONU<span class="dur">🕒 T2 起 1h15</span><span class="warnchip">⚠ 接駁可能等 30 分以上</span><span class="note">演出約 120 分鐘，含安可約 20:00–20:30 結束；2 樓出場＋排接駁＋車程，到 T2 約 21:00–21:30。早到就搭 21:43，晚了還有 22:13、22:40<b>（最後一班全程地鐵）</b>。<b>期限：免費接駁只開到散場後 1.5 小時（約 21:30–22:00）</b>；再晚：T2 B1 機場巴士 6002 22:49 直達鐘路3街，00:22 到 ONU；AREX 末班 23:32 要轉夜間公車，約 01:15 到</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>T2 發車</th><th>到 ONU</th><th>路線</th></tr></thead><tbody><tr><td class="mono">21:16</td><td class="mono">22:45</td><td>AREX → 孔德轉 5 號線（散場快才搭得到）</td></tr><tr><td class="mono">21:43</td><td class="mono">23:08</td><td>AREX → 孔德轉 5 號線</td></tr><tr class="pick"><td class="mono">21:50</td><td class="mono">23:05</td><td>AREX → 首爾站轉 1 號線</td></tr><tr><td class="mono">22:13</td><td class="mono">23:42</td><td>AREX → 孔德轉 5 號線</td></tr><tr><td class="mono">22:40</td><td class="mono">23:54</td><td>AREX → 首爾站轉 1 號線（最晚可接到 ONU 附近）</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/16 查詢（1/2 週六、1/3 週日班次）</span></details></span></li>
+          <li class="mv"><span class="t">~21:30</span><span class="w"><b class="est">散場＋回程最晚估計</b>（不是固定結束時間）：散場後搭免費接駁到仁川機場 T2 站，AREX <b>21:50</b> → 首爾站轉 1 號線，<b>23:05</b> 到 ONU<span class="dur">🕒 T2 起 1h15</span><span class="warnchip">⚠ 接駁排隊、人潮無法控制，可能等 30 分以上</span><span class="note">演出約 120 分鐘，含安可約 20:00–20:30 結束；2 樓出場＋排接駁＋車程，到 T2 約 21:00–21:30。早到就搭 21:43，晚了還有 22:13、22:40<b>（最後一班全程地鐵）</b>。<b>期限：免費接駁只開到散場後 1.5 小時（約 21:30–22:00）</b>；再晚：T2 B1 機場巴士 6002 22:49 直達鐘路3街，00:22 到 ONU；AREX 末班 23:32 要轉夜間公車，約 01:15 到</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>T2 發車</th><th>到 ONU</th><th>路線</th></tr></thead><tbody><tr><td class="mono">21:16</td><td class="mono">22:45</td><td>AREX → 孔德轉 5 號線（散場快才搭得到）</td></tr><tr><td class="mono">21:43</td><td class="mono">23:08</td><td>AREX → 孔德轉 5 號線</td></tr><tr class="pick"><td class="mono">21:50</td><td class="mono">23:05</td><td>AREX → 首爾站轉 1 號線</td></tr><tr><td class="mono">22:13</td><td class="mono">23:42</td><td>AREX → 孔德轉 5 號線</td></tr><tr><td class="mono">22:40</td><td class="mono">23:54</td><td>AREX → 首爾站轉 1 號線（最晚可接到 ONU 附近）</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/16 查詢（1/2 週六、1/3 週日班次）</span></details></span></li>
         </ol>
         <p class="stay">住宿 <b>ONU STAY 益善</b>（敦化門路 61，鐘路3街站約 400 m）；沒電梯，行李要提上樓（店主會幫忙）</p>
       </div>
@@ -635,9 +653,10 @@ details.more .note{margin-top:2px}
         <div class="wx"><span>首爾 1 月平年</span><b class="mono">高 1.6°C／低 −5.8°C</b><span>演唱會日：戶外排隊冷、場內熱</span><span class="wear"><b>穿搭</b>同 1/2 的演唱會穿法（內層要薄、能脫）</span></div>
         <ol class="tt">
           <li class="tbd"><span class="t">上午</span><span class="w">市區自由活動（待定）<span class="warnchip">⚠ 百變怪快閃今天最後一天</span><span class="note">樂天百貨總店 B1「HAPPY DITTO」，見地圖 🎉 活動</span></span></li>
-          <li class="mv"><span class="t">11:03</span><span class="w">ONU → 5 號線孔德轉 AREX → 12:23 空港貨物廳舍站，轉官方免費接駁<span class="dur">🕒 1h20</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>ONU 出發</th><th>到貨物廳舍</th><th>路線</th></tr></thead><tbody><tr><td class="mono">10:44</td><td class="mono">12:02</td><td>5 號線孔德轉 AREX 11:08</td></tr><tr class="pick"><td class="mono">11:03</td><td class="mono">12:23</td><td>5 號線孔德轉 AREX 11:31</td></tr><tr><td class="mono">11:29</td><td class="mono">12:46</td><td>5 號線孔德轉 AREX 11:54</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/14 查詢</span></details></span></li>
+          <li class="mv"><span class="t">11:03</span><span class="w">（自由參加）想早點去<b>取票／周邊排隊</b>：ONU → 5 號線孔德轉 AREX → 12:23 空港貨物廳舍站，轉官方免費接駁<span class="dur">🕒 1h20</span><span class="note">售票處 13:00 開，取票 17:30 截止</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>ONU 出發</th><th>到貨物廳舍</th><th>路線</th></tr></thead><tbody><tr><td class="mono">10:44</td><td class="mono">12:02</td><td>5 號線孔德轉 AREX 11:08</td></tr><tr class="pick"><td class="mono">11:03</td><td class="mono">12:23</td><td>5 號線孔德轉 AREX 11:31</td></tr><tr><td class="mono">11:29</td><td class="mono">12:46</td><td>5 號線孔德轉 AREX 11:54</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/14 查詢</span></details></span></li>
+          <li class="mv"><span class="t">14:25 前</span><span class="w">不去排周邊的話：對號座以<b>開演前 1 小時（16:00）到場</b>為原則，14:25 前離開 ONU → 5 號線孔德轉 AREX → 15:42 空港貨物廳舍站，轉接駁<span class="dur">🕒 1h17 到車站</span><span class="note">還沒取票的話要在 17:30 前取完</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>ONU 出發</th><th>到貨物廳舍</th><th>路線</th></tr></thead><tbody><tr><td class="mono">14:20</td><td class="mono">15:50</td><td>1 號線 → 首爾站轉 AREX 14:53</td></tr><tr class="pick"><td class="mono">14:25</td><td class="mono">15:42</td><td>5 號線 → 孔德轉 AREX 14:50</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/18 查詢（1/3 週日班次）</span></details></span></li>
           <li class="red key"><span class="t">17:00</span><span class="w">한로로 演唱會<span class="note">204 區 E 排 5 號</span></span></li>
-          <li class="mv"><span class="t">~20:30</span><span class="w">散場後搭免費接駁到仁川機場 T2 站，AREX <b>20:33</b> → 孔德轉 5 號線，<b>21:57</b> 到 ONU<span class="dur">🕒 T2 起 1h24</span><span class="warnchip">⚠ 接駁可能等 30 分以上</span><span class="note">演出約 120 分鐘，含安可約 19:00–19:30 結束；到 T2 約 20:00–20:30。趕不上就搭 20:55 或 21:07。<b>期限：免費接駁只開到散場後 1.5 小時（約 20:30–21:00）</b>；再晚：T2 B1 機場巴士 6002 22:49 直達鐘路3街，00:22 到 ONU；AREX 末班 23:32 要轉夜間公車，約 01:15 到</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>T2 發車</th><th>到 ONU</th><th>路線</th></tr></thead><tbody><tr><td class="mono">20:17</td><td class="mono">21:44</td><td>AREX → 孔德轉 5 號線（散場快才搭得到）</td></tr><tr class="pick"><td class="mono">20:33</td><td class="mono">21:57</td><td>AREX → 孔德轉 5 號線</td></tr><tr><td class="mono">20:55</td><td class="mono">22:14</td><td>AREX → 首爾站轉 1 號線</td></tr><tr><td class="mono">21:07</td><td class="mono">22:30</td><td>AREX → 孔德轉 5 號線</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/16 查詢（1/2 週六、1/3 週日班次）</span></details></span></li>
+          <li class="mv"><span class="t">~20:30</span><span class="w"><b class="est">散場＋回程最晚估計</b>（不是固定結束時間）：散場後搭免費接駁到仁川機場 T2 站，AREX <b>20:33</b> → 孔德轉 5 號線，<b>21:57</b> 到 ONU<span class="dur">🕒 T2 起 1h24</span><span class="warnchip">⚠ 接駁排隊、人潮無法控制，可能等 30 分以上</span><span class="note">演出約 120 分鐘，含安可約 19:00–19:30 結束；到 T2 約 20:00–20:30。趕不上就搭 20:55 或 21:07。<b>期限：免費接駁只開到散場後 1.5 小時（約 20:30–21:00）</b>；再晚：T2 B1 機場巴士 6002 22:49 直達鐘路3街，00:22 到 ONU；AREX 末班 23:32 要轉夜間公車，約 01:15 到</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>T2 發車</th><th>到 ONU</th><th>路線</th></tr></thead><tbody><tr><td class="mono">20:17</td><td class="mono">21:44</td><td>AREX → 孔德轉 5 號線（散場快才搭得到）</td></tr><tr class="pick"><td class="mono">20:33</td><td class="mono">21:57</td><td>AREX → 孔德轉 5 號線</td></tr><tr><td class="mono">20:55</td><td class="mono">22:14</td><td>AREX → 首爾站轉 1 號線</td></tr><tr><td class="mono">21:07</td><td class="mono">22:30</td><td>AREX → 孔德轉 5 號線</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/16 查詢（1/2 週六、1/3 週日班次）</span></details></span></li>
         </ol>
         <p class="stay">住宿 <b>ONU STAY 益善</b>。這天要再去現場領一次 1/3 場的票（13:00 開）</p>
       </div>
@@ -646,7 +665,7 @@ details.more .note{margin-top:2px}
     <section class="day glass" id="d3">
       <div class="dayhead"><div class="when"><span class="date">DAY 3・2027/1/4（一）</span><h2>待選：南怡島／江原道雪景</h2></div><div class="seal dim"><b>待選</b>二選一</div></div>
       <div class="daybody">
-        <div class="wx"><span>南怡島 1 月</span><b class="mono">比首爾冷</b><span>江邊風大；下雪機率低，若有積雪帶冰爪</span><span class="wear"><b>穿搭</b>全天戶外：發熱衣褲上下＋刷毛中層＋過膝羽絨，脖圍蓋到下巴、毛帽蓋耳朵；防水止滑鞋＋厚襪。渡輪上江風最冷</span></div>
+        <div class="wx"><span>南怡島 1 月</span><b class="mono">比首爾冷</b><span>江邊風大；1/4 有沒有雪出發前一天再查即時預報</span><span class="wear"><b>穿搭</b>全天戶外：發熱衣褲上下＋刷毛中層＋過膝羽絨，脖圍蓋到下巴、毛帽蓋耳朵；防水止滑靴＋厚襪（多帶一雙），有積雪加冰爪；防水手套、暖暖包。渡輪上江風最冷</span></div>
         <div class="opts" id="opts-d3" data-noswipe aria-label="可選行程"><article class="opt"><div class="ohd"><span class="tag">方案 A</span></div><h3>南怡島自由行</h3><div class="av"><span class="y now">1/4 可</span><span class="y">1/5 可</span></div><ul><li><b>08:00</b><span>ONU 出發，1 號線轉京春線到加平</span></li><li><b>10:00</b><span>搭船進島，水杉林道、冬季慶典：免費雪橇場（12/24–2/14）、冬季路邊攤</span></li><li><b>12:30</b><span>碼頭吃春川辣炒雞排</span></li><li><b>16:22</b><span>ITX-青春回清涼里</span></li><li><b>17:30</b><span>回 ONU，晚上可看清溪川燈節</span></li></ul><div class="omt"><p><b>費用</b> 門票 ₩19,000（含渡輪）＋車資</p><p><b>優點</b> 不用早起、時間自由、平日人少</p><p><b>注意</b> ITX 對號座要先訂；詳細時間見本頁南怡島時間軸</p></div></article><article class="opt"><div class="ohd"><span class="tag">方案 B</span></div><h3>發王山纜車＋三養牧場（Trazy 團）</h3><div class="av"><span class="y now">1/4 可</span><span class="n">1/5 沒團</span></div><ul><li><b>07:00</b><span>東大門歷史文化公園站 10 號出口集合（弘大 06:20、明洞 06:50）</span></li><li><b>10:00</b><span>龍平度假村 發王山纜車＋天空步道</span></li><li><b>13:30</b><span>三養牧場 雪地風車、牧場散步</span></li><li><b>16:30</b><span>回首爾</span></li><li><b>19:00</b><span>東大門下車（明洞 19:10、弘大 19:40）</span></li></ul><div class="omt"><p><b>出團</b> 一、三、五、日（12/2–2/26）</p><p><b>費用</b> 頁面沒讀到金額，含車資、門票、英／中文導遊，不含午餐</p><p><b>取消</b> 2 天前全退，前 1 天起不退；未滿 4 人不出團</p><p><b>雪況</b> 12/18 大關嶺積雪 35 公分，12/20 山區再下 5～15 公分（氣象廳預估）；1/4–1/5 有雪景機會高，12/23 再確認</p><p><b>牧場</b> 去的是三養牧場（雪地風車），不是羊群牧場；想看羊要選羊群牧場的團</p><p><b>注意</b> 山上比首爾冷很多、風大；纜車遇強風大雪停駛會改其他景點</p><p><a href="https://www.trazy.com/experience/detail/balwangsan-cable-car-samyang-ranch-1-day-tour-from-seoul" target="_blank" rel="noopener">Trazy 頁面</a></p></div></article><article class="opt"><div class="ohd"><span class="tag">方案 C</span></div><h3>天空牧場或三養牧場＋發王山纜車（KKday 團）</h3><div class="av"><span class="q now">1/4 待確認</span><span class="q">1/5 待確認</span></div><ul><li><b>早上</b><span>首爾集合出發（地點依方案）</span></li><li><b>上午</b><span>大關嶺天空牧場（含拖拉機）或三養牧場，二選一</span></li><li><b>下午</b><span>發王山纜車＋天空步道</span></li><li><b>晚上</b><span>約 11 小時後回首爾</span></li></ul><div class="omt"><p><b>費用</b> 拼團 NT$3,200 起、私人團 NT$4,140 起（搜尋結果，未在頁面確認）</p><p><b>出團日</b> 要在 App 日曆點 1/4、1/5 確認</p><p><b>雪況</b> 12/18 大關嶺積雪 35 公分，12/20 山區再下 5～15 公分（氣象廳預估）；1/4–1/5 有雪景機會高，12/23 再確認</p><p><b>牧場</b> 天空牧場（拖拉機上山）或三養牧場（雪地風車）二選一，都不是羊群牧場。想看羊：Klook 冬季版是發王山＋<b>大關嶺羊群牧場</b>（冬天羊在畜舍，成人 ₩9,000，16:00 停止售票）</p><p><a href="https://www.kkday.com/zh-tw/product/161292-seoul-gangwon-daegwallyeong-sky-ranch-tour-korea" target="_blank" rel="noopener">KKday 頁面</a></p><p><a href="https://www.klook.com/activity/108333-one-day-tour-gangwondo/" target="_blank" rel="noopener">Klook 冬季版</a></p></div></article><article class="opt"><div class="ohd"><span class="tag">方案 D</span></div><h3>首爾市區自由＋燈節</h3><div class="av"><span class="y now">1/4 可</span><span class="y">1/5 可</span></div><ul><li><b>白天</b><span>市區逛街、咖啡（見地圖候選）</span></li><li><b>18:00</b><span>清溪川首爾燈節，走路就到（免費，到 23:00）</span></li></ul><div class="omt"><p><b>優點</b> 演唱會連兩天後休息一天；不用早起</p></div></article></div><div class="optdots" data-for="opts-d3"></div><p class="opthint">← 左右滑動看方案 →　建議配對：1/4 B＋1/5 A，或 1/4 A＋1/5 C（要先確認 1/5 有團）</p>
         <details class="more nami" open><summary>方案 A 南怡島 詳細時間</summary>
         <ol class="tt">
@@ -673,6 +692,7 @@ details.more .note{margin-top:2px}
       <div class="daybody">
         <div class="wx"><span>首爾 1 月平年</span><b class="mono">高 1.6°C／低 −5.8°C</b><span>白天室內多，晚上燈節站著看最冷</span><span class="wear"><b>穿搭</b>發熱衣＋毛衣或刷毛＋羽絨；晚上看燈節加暖暖包和手套</span></div>
         <div class="opts" id="opts-d4" data-noswipe aria-label="可選行程"><article class="opt"><div class="ohd"><span class="tag">方案 A</span></div><h3>南怡島自由行</h3><div class="av"><span class="y">1/4 可</span><span class="y now">1/5 可</span></div><ul><li><b>08:00</b><span>ONU 出發，1 號線轉京春線到加平</span></li><li><b>10:00</b><span>搭船進島，水杉林道、冬季慶典：免費雪橇場（12/24–2/14）、冬季路邊攤</span></li><li><b>12:30</b><span>碼頭吃春川辣炒雞排</span></li><li><b>16:22</b><span>ITX-青春回清涼里</span></li><li><b>17:30</b><span>回 ONU，晚上可看清溪川燈節</span></li></ul><div class="omt"><p><b>費用</b> 門票 ₩19,000（含渡輪）＋車資</p><p><b>優點</b> 不用早起、時間自由、平日人少</p><p><b>注意</b> ITX 對號座要先訂；詳細時間見本頁南怡島時間軸</p></div></article><article class="opt"><div class="ohd"><span class="tag">方案 B</span></div><h3>發王山纜車＋三養牧場（Trazy 團）</h3><div class="av"><span class="y">1/4 可</span><span class="n now">1/5 沒團</span></div><ul><li><b>07:00</b><span>東大門歷史文化公園站 10 號出口集合（弘大 06:20、明洞 06:50）</span></li><li><b>10:00</b><span>龍平度假村 發王山纜車＋天空步道</span></li><li><b>13:30</b><span>三養牧場 雪地風車、牧場散步</span></li><li><b>16:30</b><span>回首爾</span></li><li><b>19:00</b><span>東大門下車（明洞 19:10、弘大 19:40）</span></li></ul><div class="omt"><p><b>出團</b> 一、三、五、日（12/2–2/26）</p><p><b>費用</b> 頁面沒讀到金額，含車資、門票、英／中文導遊，不含午餐</p><p><b>取消</b> 2 天前全退，前 1 天起不退；未滿 4 人不出團</p><p><b>雪況</b> 12/18 大關嶺積雪 35 公分，12/20 山區再下 5～15 公分（氣象廳預估）；1/4–1/5 有雪景機會高，12/23 再確認</p><p><b>牧場</b> 去的是三養牧場（雪地風車），不是羊群牧場；想看羊要選羊群牧場的團</p><p><b>注意</b> 山上比首爾冷很多、風大；纜車遇強風大雪停駛會改其他景點</p><p><a href="https://www.trazy.com/experience/detail/balwangsan-cable-car-samyang-ranch-1-day-tour-from-seoul" target="_blank" rel="noopener">Trazy 頁面</a></p></div></article><article class="opt"><div class="ohd"><span class="tag">方案 C</span></div><h3>天空牧場或三養牧場＋發王山纜車（KKday 團）</h3><div class="av"><span class="q">1/4 待確認</span><span class="q now">1/5 待確認</span></div><ul><li><b>早上</b><span>首爾集合出發（地點依方案）</span></li><li><b>上午</b><span>大關嶺天空牧場（含拖拉機）或三養牧場，二選一</span></li><li><b>下午</b><span>發王山纜車＋天空步道</span></li><li><b>晚上</b><span>約 11 小時後回首爾</span></li></ul><div class="omt"><p><b>費用</b> 拼團 NT$3,200 起、私人團 NT$4,140 起（搜尋結果，未在頁面確認）</p><p><b>出團日</b> 要在 App 日曆點 1/4、1/5 確認</p><p><b>雪況</b> 12/18 大關嶺積雪 35 公分，12/20 山區再下 5～15 公分（氣象廳預估）；1/4–1/5 有雪景機會高，12/23 再確認</p><p><b>牧場</b> 天空牧場（拖拉機上山）或三養牧場（雪地風車）二選一，都不是羊群牧場。想看羊：Klook 冬季版是發王山＋<b>大關嶺羊群牧場</b>（冬天羊在畜舍，成人 ₩9,000，16:00 停止售票）</p><p><a href="https://www.kkday.com/zh-tw/product/161292-seoul-gangwon-daegwallyeong-sky-ranch-tour-korea" target="_blank" rel="noopener">KKday 頁面</a></p><p><a href="https://www.klook.com/activity/108333-one-day-tour-gangwondo/" target="_blank" rel="noopener">Klook 冬季版</a></p></div></article><article class="opt"><div class="ohd"><span class="tag">方案 D</span></div><h3>首爾市區自由＋燈節</h3><div class="av"><span class="y">1/4 可</span><span class="y now">1/5 可</span></div><ul><li><b>白天</b><span>市區逛街、咖啡（見地圖候選）</span></li><li><b>18:00</b><span>清溪川首爾燈節，走路就到（免費，到 23:00）</span></li></ul><div class="omt"><p><b>優點</b> 演唱會連兩天後休息一天；不用早起</p></div></article></div><div class="optdots" data-for="opts-d4"></div><p class="opthint">← 左右滑動看方案 →　建議配對：1/4 B＋1/5 A，或 1/4 A＋1/5 C（要先確認 1/5 有團）</p>
+        <p class="callout glass decide"><b>1/5 怎麼決定：</b>依當天天氣和體力，<b>1/4 晚上再決定</b>，不必提前定案。注意 B、C 是跟團要提前預約（B 在 Trazy 2 天前可全退；1/5 B 沒團），想保留跟團就先訂、再看天氣取消；1/4 晚上才決定的話，選不用預約的 A 或 D 最單純（A 的 ITX 回程是對號座，沒訂到可改搭京春線）。</p>
         <ol class="tt"><li class="tbd"><span class="t">白天</span><span class="w">待選（看 1/4 選哪個，這天選另一個或休息）</span></li><li><span class="t">18:00</span><span class="w">清溪川首爾燈節（免費，開到 23:00，見「活動」）</span></li></ol>
       </div>
     </section>
@@ -682,6 +702,7 @@ details.more .note{margin-top:2px}
       <div class="daybody">
         <div class="wx"><span>首爾 1 月平年</span><b class="mono">高 1.6°C／低 −5.8°C</b><span>回程日，台北晚上約 15°C</span><span class="wear"><b>穿搭</b>白天照市區穿法；厚外套和毛衣穿上身不托運（省行李空間），上機後脫掉</span></div>
         <ol class="tt">
+          <li><span class="t">09:00</span><span class="w">早餐：益善洞 <a href="https://map.naver.com/p/entry/place/2027195729" target="_blank" rel="noopener">골덴 Golden Coffee &amp; Sandwich</a>（三一大路 30 街 34-5，익선동 온천집旁，ONU 步行約 3 分）<span class="note">三明治、咖啡。Naver 訪客評論 346・Google ★4.9・Kakao ★3.4（7 則）；週三 08:00–17:00。想吃熱湯：<a href="https://map.naver.com/p/entry/place/1181396869" target="_blank" rel="noopener">이여곰탕 종로점</a>（牛骨湯，平日 07:30 開，Naver 訪客評論 1,843・Google ★4.8，ONU 搭 5 號線＋步行約 15 分）。營業時間 Naver 12/18 查</span></span></li>
           <li class="tbd"><span class="t">白天</span><span class="w">市區自由活動（check-out 後行李可寄飯店）</span></li>
           <li class="mv"><span class="t">17:30</span><span class="w">取行李出發到金浦機場，18:36 到<span class="dur">🕒 約 1h05</span><span class="note">原本寫約 25 分是只算 AREX；從 ONU 出發含轉車，Naver 查詢約 1 小時</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>ONU 出發</th><th>到金浦</th><th>路線</th></tr></thead><tbody><tr class="pick"><td class="mono">17:32</td><td class="mono">18:36</td><td>5 號線到忠正路，公車 271 到弘大入口，轉 AREX 18:12 → 金浦機場 18:26</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/14 查詢</span></details></span></li>
           <li class="key"><span class="t">20:15</span><span class="w">金浦起飛（長榮 BR155），22:00 抵達松山</span></li>
@@ -693,24 +714,31 @@ details.more .note{margin-top:2px}
   <section class="block" id="hotel">
     <h2>住宿</h2>
     <div class="callout glass"><b>已訂：ONU STAY 益善（ONU STAY Ikseon）</b>　1/2–1/6 共 4 晚，<b>總價 NT$9,850</b>（每晚約 2,463），房型以訂單為準。Agoda 9.4（1,764 則）、Google ★5.0。地址：首爾鐘路區敦化門路 61；鐘路3街站約 400 m、安國站約 560 m。<b>免費取消到 12/19</b>。</div>
-    <h3>其他選擇（12/1 起都比已訂貴）</h3>
-    <p class="sub">Agoda，1/2 入住 4 晚、1 位大人，2026/12/1 自動比價重抓（Hotel Atrium 為 11/24 價格）。含稅價＝不含稅價 × 各飯店結帳頁稅率（ONU STAY 稅率未取得，以 10% 估）。預算每晚 NT$3,000。</p>
+    <h3>已訂住宿</h3>
     <div class="tbl glass"><table>
       <thead><tr><th>飯店</th><th>位置</th><th>Agoda</th><th>Google</th><th>每晚含稅</th><th>4 晚</th><th>重點</th></tr></thead>
       <tbody>
-        <tr class="hl"><td><b>ONU STAY 益善（已訂）</b></td><td>益善洞</td><td class="n">9.4（1,764）</td><td class="n">★5.0</td><td class="n"><b>約 2,463</b></td><td class="n"><b>9,850</b></td><td>已訂價格；12/3 Agoda 同期只剩三人房約 3,267／晚，已訂價划算，不要取消</td></tr>
-        <tr><td><b>梨大首爾大旅館</b></td><td>梨大站 210 m</td><td class="n">9.1（2,000）</td><td class="n">★4.3</td><td class="n">2,797</td><td class="n">11,188</td><td>便宜單人房已沒了，剩雙人房，比已訂貴約 1,338；離鐘路遠</td></tr>
-        <tr><td>Hotel Yaja Jongno</td><td>鐘路3街站</td><td class="n">8.3（725）</td><td class="n">—</td><td class="n">3,022</td><td class="n">12,088</td><td>貴約 560／晚、評分較低</td></tr>
-        <tr><td>SimpleStay Hotel</td><td>鐘路3街站</td><td class="n">8.5（280）</td><td class="n">★4.7</td><td class="n">3,108</td><td class="n">12,432</td><td>Google 說含早餐</td></tr>
-        <tr><td>Venue G 飯店</td><td>清溪川</td><td class="n">8.3（18,444）</td><td class="n">★3.9</td><td class="n">3,573</td><td class="n">14,292</td><td>有電梯；設施舊</td></tr>
-        <tr><td>納法爾 Hotel Nafore</td><td>清溪川</td><td class="n">8.3（3,371）</td><td class="n">★4.2</td><td class="n">3,719</td><td class="n">14,876</td><td>房間大、地暖</td></tr>
-        <tr><td>Top Hotel &amp; Residence</td><td>仁寺洞</td><td class="n">8.7（2,368）</td><td class="n">★4.3</td><td class="n">3,722</td><td class="n">14,888</td><td>雙床房</td></tr>
-        <tr><td>Grid Inn 格子旅館</td><td>鐘路3街站 110 m</td><td class="n">8.8（4,346）</td><td class="n">★4.5</td><td class="n">3,589</td><td class="n">14,356</td><td>離地鐵最近</td></tr>
-        <tr><td>首爾鐘路中庭飯店 Hotel Atrium</td><td>鐘路5街站 350 m</td><td class="n">8.3（9,498）</td><td class="n">★4.1</td><td class="n">3,896</td><td class="n">15,585</td><td>早餐評價好；廣藏市場旁</td></tr>
-        <tr><td>Dormy Inn EXPRESS 仁寺洞</td><td>仁寺洞</td><td class="n">8.9（5,478）</td><td class="n">★4.3</td><td class="n">4,288</td><td class="n">17,152</td><td>單人房</td></tr>
-        <tr><td>The Prima Hotel Jongno</td><td>仁寺洞</td><td class="n">9.0（5,273）</td><td class="n">★4.6</td><td class="n">4,772</td><td class="n">19,088</td><td>評價好但貴</td></tr>
+        <tr class="hl"><td><b>ONU STAY 益善</b> <span class="pill p-ok">已訂</span></td><td>益善洞</td><td class="n">9.4（1,764）</td><td class="n">★5.0</td><td class="n"><b>約 NT$2,463</b><br><span class="krw">≈₩100,900</span></td><td class="n"><b>NT$9,850</b><br><span class="krw">≈₩403,700</span></td><td>已訂價格；12/3 Agoda 同期只剩三人房約 3,267／晚，已訂價划算，不要取消</td></tr>
       </tbody></table></div>
-    <h3>交通比較（Naver 地圖大眾運輸，查詢時間標在欄位）</h3>
+    <details class="more hcands"><summary>其他候選 10 間（沒訂，只是比價；12/1 起都比已訂貴，依每晚價格排）</summary>
+    <p class="sub">Agoda，1/2 入住 4 晚、1 位大人，2026/12/1 自動比價重抓（Hotel Atrium 為 11/24 價格）。含稅價＝不含稅價 × 各飯店結帳頁稅率（ONU STAY 稅率未取得，以 10% 估）。預算每晚 NT$3,000。韓元以 1 韓元 ≈ NT$0.0244 換算，取到百位。</p>
+    <div class="tbl glass"><table>
+      <thead><tr><th>飯店</th><th>位置</th><th>Agoda</th><th>Google</th><th>每晚含稅</th><th>4 晚</th><th>重點</th></tr></thead>
+      <tbody>
+        <tr><td><b>梨大首爾大旅館</b></td><td>梨大站 210 m</td><td class="n">9.1（2,000）</td><td class="n">★4.3</td><td class="n">NT$2,797<br><span class="krw">≈₩114,600</span></td><td class="n">NT$11,188<br><span class="krw">≈₩458,500</span></td><td>便宜單人房已沒了，剩雙人房，比已訂貴約 1,338；離鐘路遠</td></tr>
+        <tr><td>Hotel Yaja Jongno</td><td>鐘路3街站</td><td class="n">8.3（725）</td><td class="n">—</td><td class="n">NT$3,022<br><span class="krw">≈₩123,900</span></td><td class="n">NT$12,088<br><span class="krw">≈₩495,400</span></td><td>貴約 560／晚、評分較低</td></tr>
+        <tr><td>SimpleStay Hotel</td><td>鐘路3街站</td><td class="n">8.5（280）</td><td class="n">★4.7</td><td class="n">NT$3,108<br><span class="krw">≈₩127,400</span></td><td class="n">NT$12,432<br><span class="krw">≈₩509,500</span></td><td>Google 說含早餐</td></tr>
+        <tr><td>Venue G 飯店</td><td>清溪川</td><td class="n">8.3（18,444）</td><td class="n">★3.9</td><td class="n">NT$3,573<br><span class="krw">≈₩146,400</span></td><td class="n">NT$14,292<br><span class="krw">≈₩585,700</span></td><td>有電梯；設施舊</td></tr>
+        <tr><td>Grid Inn 格子旅館</td><td>鐘路3街站 110 m</td><td class="n">8.8（4,346）</td><td class="n">★4.5</td><td class="n">NT$3,589<br><span class="krw">≈₩147,100</span></td><td class="n">NT$14,356<br><span class="krw">≈₩588,400</span></td><td>離地鐵最近</td></tr>
+        <tr><td>納法爾 Hotel Nafore</td><td>清溪川</td><td class="n">8.3（3,371）</td><td class="n">★4.2</td><td class="n">NT$3,719<br><span class="krw">≈₩152,400</span></td><td class="n">NT$14,876<br><span class="krw">≈₩609,700</span></td><td>房間大、地暖</td></tr>
+        <tr><td>Top Hotel &amp; Residence</td><td>仁寺洞</td><td class="n">8.7（2,368）</td><td class="n">★4.3</td><td class="n">NT$3,722<br><span class="krw">≈₩152,500</span></td><td class="n">NT$14,888<br><span class="krw">≈₩610,200</span></td><td>雙床房</td></tr>
+        <tr><td>首爾鐘路中庭飯店 Hotel Atrium</td><td>鐘路5街站 350 m</td><td class="n">8.3（9,498）</td><td class="n">★4.1</td><td class="n">NT$3,896<br><span class="krw">≈₩159,700</span></td><td class="n">NT$15,585<br><span class="krw">≈₩638,700</span></td><td>早餐評價好；廣藏市場旁</td></tr>
+        <tr><td>Dormy Inn EXPRESS 仁寺洞</td><td>仁寺洞</td><td class="n">8.9（5,478）</td><td class="n">★4.3</td><td class="n">NT$4,288<br><span class="krw">≈₩175,700</span></td><td class="n">NT$17,152<br><span class="krw">≈₩703,000</span></td><td>單人房</td></tr>
+        <tr><td>The Prima Hotel Jongno</td><td>仁寺洞</td><td class="n">9.0（5,273）</td><td class="n">★4.6</td><td class="n">NT$4,772<br><span class="krw">≈₩195,600</span></td><td class="n">NT$19,088<br><span class="krw">≈₩782,300</span></td><td>評價好但貴</td></tr>
+      </tbody></table></div>
+    </details>
+    <details class="more hcands"><summary>各住宿位置交通比較（訂房前比較用）</summary>
+    <p class="sub">Naver 地圖大眾運輸，查詢時間標在欄位。</p>
     <div class="tbl glass"><table>
       <thead><tr><th>住宿位置</th><th>南怡島碼頭<br><span class="sub">1/4（一）08:00 出發</span></th><th>INSPIRE<br><span class="sub">1/3（日）12:00 出發</span></th><th>金浦機場國際線<br><span class="sub">1/6（三）17:30 出發</span></th></tr></thead>
       <tbody>
@@ -720,15 +748,16 @@ details.more .note{margin-top:2px}
         <tr><td>梨大<br><span class="sub">梨大首爾大旅館</span></td><td>約 2h05：公車 271 到清涼里轉 ITX；地鐵要約 2h30</td><td><b>約 1h40</b>：2 號線一站到弘大入口轉 AREX</td><td><b>約 38 分</b>：公車＋AREX</td></tr>
       </tbody></table></div>
     <p class="sub">南怡島：ITX-青春是對號座，要另外買座位；加平站到碼頭可搭公車 10-4（約 7 分）或計程車。往 INSPIRE：Naver 查到空港貨物廳舍站（1/3 11:03 出發，12:23 到），再轉官方免費接駁（開演前 5 小時起，每 10 分一班）。</p>
+    </details>
     <p class="sub">全部都有可免費取消的方案。比較檔在 repo 的 <span class="mono">hotel-search/agoda_stay_2027-01-02_4.html</span>。</p>
   </section>
 
 
   <section class="block" id="cost">
     <h2>花費分析</h2>
-    <p class="sub">只算實際花費：已付款的機票、住宿、演唱會門票，加上下方「記帳」的每一筆（標記退款的不算）。韓元以 1 韓元 ≈ NT$0.0244 換算。</p>
+    <p class="sub">上方總額是「已預付花費」：已付款的機票、住宿、演唱會門票。下方「記帳」的每一筆（標記退款的不算）另計，會加進比例條和明細。韓元以 1 韓元 ≈ NT$0.0244 換算。</p>
     <div class="costcard glass">
-      <div class="ctot"><span class="sub">實際花費</span><b class="mono" id="costTot">NT$29,169</b><span class="sub mono" id="costKrw">其中韓元 ₩302,000</span></div>
+      <div class="ctot"><span class="sub">已預付花費</span><b class="mono" id="costTot">NT$29,169</b><span class="sub mono" id="costKrw">其中韓元 ₩302,000</span><span class="sub">機票＋住宿＋演唱會門票；不含餐飲、交通、南怡島與購物</span><span class="sub mono" id="costLive" hidden></span></div>
       <div class="cbar" id="costBar" role="img" aria-label="實際花費比例"><span class="cseg s1" style="flex:11950" data-tip="機票：NT$11,950（41%）" tabindex="0"></span><span class="cseg s2" style="flex:9850" data-tip="住宿：NT$9,850（34%）" tabindex="0"></span><span class="cseg s4" style="flex:7369" data-tip="門票：NT$7,369（25%）" tabindex="0"></span></div>
       <div class="ctip" id="ctip" role="status"></div>
       <ul class="clist" id="costList"><li><i class="sw s1" aria-hidden="true"></i><span class="cn">機票</span><span class="cp mono">41%</span><span class="cv mono">NT$11,950</span></li><li><i class="sw s2" aria-hidden="true"></i><span class="cn">住宿</span><span class="cp mono">34%</span><span class="cv mono">NT$9,850</span></li><li><i class="sw s4" aria-hidden="true"></i><span class="cn">門票</span><span class="cp mono">25%</span><span class="cv mono">NT$7,369</span></li></ul>
@@ -740,11 +769,11 @@ details.more .note{margin-top:2px}
 
   <section class="block" id="pay">
     <h2>付款與回饋</h2>
-    <div class="callout glass"><b>先看這裡：</b>以下回饋是各卡 <b>2026 年下半年</b>的條款。2027 年 1 月的版本銀行還沒公布（11/24 查），12 月底再確認一次，並記得先登錄。韓國刷卡選「韓元」付款，不要選台幣（DCC 會多收）。</div>
+    <div class="callout glass"><b>先看這裡：</b>以下回饋一律以<b>旅遊期間 2027/1/2–1/6</b> 能用的條款為準，每張卡後面標了<b>最後查核日</b>（最新一次 12/18）。富邦 J、全支付現行活動到 2026/12/31，2027 年版還沒公布；<b>12 月底再確認登錄</b>（已列在待辦）。韓國刷卡選「韓元」付款，不要選台幣（DCC 會多收）。</div>
 
     <h3>刷卡試算・記帳</h3>
     <div class="pc glass" id="pc">
-      <p class="pcnote">輸入韓元金額和消費類型，算出刷哪張卡回饋最多。按「記一筆」存下來，各卡加碼上限會自動扣掉。規則照各卡 <b>2026 下半年</b>條款，12/30 查到 2027 年 1 月的版本後會更新。記帳只有你自己看得到，要在 claude.ai 開這頁才能存。</p>
+      <p class="pcnote">輸入韓元金額和消費類型，算出刷哪張卡回饋最多。按「記一筆」存下來，各卡加碼上限會自動扣掉。規則照各卡最新查到的條款（最後查核 12/18），12/30 再查 2027 年版後更新。記帳只有你自己看得到，要在 claude.ai 開這頁才能存。</p>
       <div class="pcform">
         <label>金額（韓元）<input id="pcKrw" type="number" inputmode="numeric" min="0" step="100" placeholder="例如 45000"></label>
         <label>類型<select id="pcCat"><option value="shop">店面購物</option><option value="food">餐廳</option><option value="small">便利商店／咖啡</option><option value="move">計程車／交通</option><option value="ticket">門票</option><option value="online">網購／線上預訂</option></select></label>
@@ -785,12 +814,12 @@ details.more .note{margin-top:2px}
     </div>
     <h3>刷哪張（速查）</h3>
     <div class="tblwrap"><table class="ctable">
-      <thead><tr><th>情況</th><th>刷什麼</th><th>2026 下半年條款</th></tr></thead>
+      <thead><tr><th>情況</th><th>刷什麼</th><th>條款（最後查核日）</th></tr></thead>
       <tbody>
-        <tr><td>熊本熊指定商店：Olive Young、T-money、現代百貨、樂天百貨、樂天超市、新世界免稅店、NOL World</td><td><b>玉山熊本熊（JCB 一般卡）</b></td><td>2027/1/1–3/31：韓國實體 2.5%＋指定商店加碼 6%＝最高 8.5%；加碼每期帳單上限 NT$400（約刷 ₩273,000 就滿），扣 1.5% 手續費實拿 7%</td></tr>
-        <tr><td>店面單筆 ≥ NT$1,000（約 ₩41,000），例如餐廳大筆；熊本熊加碼用完後的 Olive Young</td><td><b>富邦 J（JCB）</b></td><td>3%＋登錄加碼 3%；加碼每季上限 NT$1,000、限量 60,000 名</td></tr>
-        <tr><td>店面小額、計程車、門票</td><td>富邦 J 基本 3%；JCB 刷不過改星展 eco（Mastercard）</td><td>富邦 3%；eco 以 1 月新條款為準</td></tr>
-        <tr><td>便利商店、咖啡小額（掃 QR）</td><td>全支付／LINE Pay 遊韓活動</td><td>全支付 2026 日韓最高 15%（名額有限）；1 月是否延續待查</td></tr>
+        <tr><td>熊本熊指定商店：Olive Young、T-money、現代百貨、樂天百貨、樂天超市、新世界免稅店、NOL World</td><td><b>玉山熊本熊（JCB 一般卡）</b></td><td>2027/1/1–3/31：韓國實體 2.5%＋指定商店加碼 6%＝最高 8.5%；加碼每期帳單上限 NT$400（約刷 ₩273,000 就滿），扣 1.5% 手續費實拿 7%（官網 12/18 查）</td></tr>
+        <tr><td>店面單筆 ≥ NT$1,000（約 ₩41,000），例如餐廳大筆；熊本熊加碼用完後的 Olive Young</td><td><b>富邦 J（JCB）</b></td><td>3%＋登錄加碼 3%；加碼每季上限 NT$1,000、限量 60,000 名。現行活動到 2026/12/31，2027 年版未公布（12/18 查）</td></tr>
+        <tr><td>店面小額、計程車、門票</td><td>富邦 J 基本 3%；JCB 刷不過改星展 eco（Mastercard）</td><td>富邦同上；eco 2027 年條款未查到（11/24 查，12/30 再查）</td></tr>
+        <tr><td>便利商店、咖啡小額（掃 QR）</td><td>全支付／LINE Pay 遊韓活動</td><td>全支付「2026 日本韓國旅遊支付」最高 15%（名額有限）；2027 年是否延續未公布（12/18 查）</td></tr>
         <tr><td>WOWPASS 合作店</td><td>WOWPASS</td><td>看當月 App 活動</td></tr>
         <tr><td>JCB、Mastercard 都刷不過</td><td>國泰 CUBE（Visa）</td><td>—</td></tr>
         <tr><td>要現金</td><td>台灣換美元 → 明洞換錢所或 WOWPASS 機台換韓元</td><td>—</td></tr>
@@ -798,9 +827,9 @@ details.more .note{margin-top:2px}
     </table></div>
     <details class="cdet"><summary>各卡細則與來源</summary>
       <ul class="plist">
-        <li><b>富邦 J 卡（JCB）</b>：2026/12/31 前，符合帳單設定，日韓泰一般消費最高 3% 無上限；當地實體店單筆滿 NT$1,000 並登錄，再加碼 3%（每季每戶上限 NT$1,000、每季限量 60,000 名）。<a href="https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000307" target="_blank" rel="noopener">富邦活動頁</a></li>
+        <li><b>富邦 J 卡（JCB）</b>：2026/12/31 前，符合帳單設定，日韓泰一般消費最高 3% 無上限；當地實體店單筆滿 NT$1,000 並登錄，再加碼 3%（每季每戶上限 NT$1,000、每季限量 60,000 名）。12/18 查：活動期間 2026/4/1–12/31，2027 年未公布。<a href="https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000307" target="_blank" rel="noopener">富邦活動頁</a></li>
         <li><b>國泰 CUBE（Visa）</b>：海外權益以日本為主（切換方案）；韓國加碼要另外登錄，條件以官網為準。<a href="https://www.cathay-cube.com.tw/cathaybk/personal/event/overview" target="_blank" rel="noopener">CUBE 活動專區</a></li>
-        <li><b>全支付</b>：2026 日韓旅遊最高 15% 回饋。<a href="https://marketing.pxpayplus.com/pxplus_marketing_page/KoreaEvent" target="_blank" rel="noopener">活動頁</a></li>
+        <li><b>全支付</b>：2026 日韓旅遊最高 15% 回饋（12/18 查：活動頁仍是 2026 版）。<a href="https://marketing.pxpayplus.com/pxplus_marketing_page/KoreaEvent" target="_blank" rel="noopener">活動頁</a></li>
         <li><b>玉山熊本熊卡（JCB）</b>，2027/1/1–3/31（官網 12/18 查）：
           <ul>
             <li>韓國實體店以韓元結帳，活動期間累積滿 NT$6,666 才有 2.5%（無上限，2027 年 5 月起陸續回饋）。</li>
@@ -810,7 +839,7 @@ details.more .note{margin-top:2px}
             <li>國外交易都扣 1.5% 手續費。雙幣卡在韓國會用日圓結算，官網建議改用一般卡。</li>
             <li><a href="https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card" target="_blank" rel="noopener">玉山熊本熊卡官網</a></li>
           </ul></li>
-        <li><b>星展 eco（Mastercard）</b>：2027 年 1 月條款未查到，12 月底再查。</li>
+        <li><b>星展 eco（Mastercard）</b>：2027 年 1 月條款未查到（11/24 查），12/30 再查。</li>
       </ul>
     </details>
   </section>
@@ -819,18 +848,18 @@ details.more .note{margin-top:2px}
     <div class="wxgrid">
       <div class="wxc glass"><small>首爾 1 月平均高溫</small><span class="big">1.6°C</span></div>
       <div class="wxc glass"><small>首爾 1 月平均低溫</small><span class="big">−5.8°C</span></div>
-      <div class="wxc glass"><small>南怡島 1/2–1/3 有降雪</small><span class="big">23%</span><small>26 年中 6 年；近 10 年 0 次</small></div>
+      <div class="wxc glass"><small>南怡島 1/4（一）有沒有雪</small><span class="big">看預報</span><small>原本的 23% 是 1/2–1/3 的歷年統計，不是 1/4；出發前一天再查即時預報（12/23 起有 KMA 預報）</small></div>
     </div>
     <h3>建議穿搭（依平年氣溫）</h3>
     <div class="wxgrid">
       <div class="wxc glass"><small>市區白天（約 −2～2°C）</small><b>發熱衣＋毛衣＋長版羽絨</b><small>室內暖氣強：內層別太厚，進店拉開外套</small></div>
       <div class="wxc glass"><small>晚上燈節、光化門（約 −5°C）</small><b>再加毛帽、手套、脖圍</b><small>站著看最冷，口袋放暖暖包</small></div>
-      <div class="wxc glass"><small>南怡島（江邊，體感更低）</small><b>發熱衣褲上下＋刷毛＋過膝羽絨</b><small>防水止滑鞋＋厚襪；耳朵和脖子要包好</small></div>
+      <div class="wxc glass"><small>南怡島 1/4（江邊，體感更低）</small><b>發熱衣褲上下＋刷毛＋過膝羽絨</b><small>雪地：防水止滑靴（有積雪加冰爪 아이젠，韓國便利商店、登山用品店買得到）；厚襪多帶一雙備用；防水手套、毛帽、脖圍；暖暖包貼腰和腳底</small></div>
       <div class="wxc glass"><small>演唱會（戶外排隊＋場內熱）</small><b>薄內層＋羽絨，外套可塞包</b><small>暖暖包貼腰、腳底；不要穿厚毛衣進場</small></div>
     </div>
     <p class="sub">預報出來後（12/23 起）會依每天的高低溫、風和降雪改寫成每日穿搭。</p>
     <div class="callout glass"><b>天氣預報：還查不到。</b>韓國氣象廳（KMA）的中期預報只到 10 天後，1/2–1/6 最早 <b>12/23</b> 才會出現。12/23 起會每天查一次，有預報就換成每天的天氣卡片。</div>
-    <p class="sub">上方數字是首爾 1991–2020 年平年值。INSPIRE 在海邊，散場時風大，站位排隊 2 小時要穿保暖。</p>
+    <p class="sub">上方數字是首爾 1991–2020 年平年值。INSPIRE 在海邊，散場時風大，取票／周邊排隊在戶外要穿保暖。</p>
   </section>
 
   <footer>
@@ -887,8 +916,32 @@ details.more .note{margin-top:2px}
     el.addEventListener('change', function(){
       state[el.id] = el.checked;
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      if (el.closest('#todoOpen,#todoDone')) setTimeout(sortTodo, 250);
     });
   });
+  // 手機表格卡片：每格帶上欄名
+  function labelTables(){
+    document.querySelectorAll('.tbl table, table.ctable').forEach(function(t){
+      var hs=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent.replace(/\s+/g,' ').trim()});
+      t.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(hs[i]&&!td.hasAttribute('data-label'))td.setAttribute('data-label',hs[i])})});
+    });
+  }
+  labelTables(); window.labelTables=labelTables;
+  // 待辦：未完成依期限排（HTML 順序），完成的收進「已完成」
+  var tOpen = document.getElementById('todoOpen'), tDone = document.getElementById('todoDone');
+  var tOrder = tOpen ? Array.prototype.slice.call(tOpen.children) : [];
+  function sortTodo(){
+    if (!tOpen) return;
+    var n = 0;
+    tOrder.forEach(function(li){
+      var done = li.querySelector('input').checked;
+      (done ? tDone : tOpen).appendChild(li);
+      if (done) n++;
+    });
+    document.getElementById('todoDoneN').textContent = n;
+    document.getElementById('todoDoneBox').hidden = !n;
+  }
+  sortTodo();
 
 
   // 花費比例條：滑過或點選顯示金額
@@ -959,7 +1012,7 @@ if(cur&&typeof pos[cur]==='number')scrollTo({top:pos[cur],behavior:'instant'});
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (function(){
-const PTS=[{"d": "d1", "t": "12:50", "n": "金浦機場國際線（抵達）", "lat": 37.5660275, "lon": 126.800904, "id": 18952275, "note": ""}, {"d": "d1", "t": "14:28", "n": "ONU STAY 益善（放行李）", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": "先放行李，14:51 出發"}, {"d": "d1", "t": "16:08", "n": "空港貨物廳舍站（AREX）", "lat": 37.4590672, "lon": 126.4775041, "id": 13479777, "note": "2 號出口前搭官方免費接駁（每 10 分）"}, {"d": "d1", "t": "18:00", "n": "INSPIRE Arena 演唱會", "lat": 37.4666083, "lon": 126.3905461, "id": 1997613956, "note": "204 區 C 排 11 號"}, {"d": "d1", "t": "23:05", "n": "ONU STAY 益善", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": "T2 AREX 21:50"}, {"d": "d2", "t": "12:00", "n": "首爾站（AREX）", "lat": 37.5535831, "lon": 126.9694967, "id": 19537099, "note": ""}, {"d": "d2", "t": "13:00", "n": "空港貨物廳舍站（AREX）", "lat": 37.4590672, "lon": 126.4775041, "id": 13479777, "note": "轉 INSPIRE 接駁車"}, {"d": "d2", "t": "17:00", "n": "INSPIRE Arena 演唱會", "lat": 37.4666083, "lon": 126.3905461, "id": 1997613956, "note": "204 區 E 排 5 號"}, {"d": "d2", "t": "21:57", "n": "ONU STAY 益善", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": "T2 AREX 20:33"}, {"d": "d3", "t": "08:00", "n": "ONU STAY 益善（出發）", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": ""}, {"d": "d3", "t": "08:06", "n": "鐘路3街站（1 號線）", "lat": 37.5725842, "lon": 126.9903089, "id": 20536592, "note": ""}, {"d": "d3", "t": "08:21", "n": "回基站（轉京春線）", "lat": 37.5896861, "lon": 127.0578001, "id": 13479379, "note": ""}, {"d": "d3", "t": "09:19", "n": "加平站", "lat": 37.8145183, "lon": 127.5107311, "id": 13590931, "note": "公車 10-4 09:44"}, {"d": "d3", "t": "09:51", "n": "南怡島碼頭", "lat": 37.803657, "lon": 127.5259961, "id": 19147670, "note": "門票 ₩19,000 含渡輪"}, {"d": "d3", "t": "10:15", "n": "南怡島", "lat": 37.7900782, "lon": 127.5262228, "id": 11491866, "note": "水杉林道、松樹林道；冬季慶典 12/24 起，雪橇場可能 1 月中才開"}, {"d": "d3", "t": "12:30", "n": "남이섬꼬꼬춘천닭갈비", "lat": 37.8059024, "lon": 127.5249167, "id": 11822730, "note": "午餐；週一 09:30–20:00"}, {"d": "d3", "t": "16:22", "n": "加平站（ITX-青春）", "lat": 37.8145183, "lon": 127.5107311, "id": 13590931, "note": "15:51 碼頭搭公車回來"}, {"d": "d3", "t": "17:02", "n": "清涼里站（轉 1 號線）", "lat": 37.5800103, "lon": 127.044693, "id": 11636758, "note": ""}, {"d": "d3", "t": "17:30", "n": "ONU STAY 益善", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": ""}, {"d": "d3", "t": "18:00", "n": "清溪川首爾燈節（三一橋）", "lat": 37.5681609, "lon": 126.9875799, "id": 18689313, "note": "可選"}, {"d": "d4", "t": "白天", "n": "市區自由（待安排）", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": ""}, {"d": "d4", "t": "18:00", "n": "光化門廣場（首爾之光）", "lat": 37.5740533, "lon": 126.9768908, "id": 13349962, "note": "到 1/10；外牆秀只到 1/3"}, {"d": "d4", "t": "18:45", "n": "清溪廣場（燈節起點）", "lat": 37.569166, "lon": 126.9777119, "id": 13543936, "note": "燈節 18:00–23:00"}, {"d": "d4", "t": "19:30", "n": "三一橋（燈節東段）", "lat": 37.5681609, "lon": 126.9875799, "id": 18689313, "note": "走回住宿約 10 分"}, {"d": "d5", "t": "白天", "n": "ONU STAY（check-out，寄行李）", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": ""}, {"d": "d5", "t": "17:40", "n": "鐘路3街站（5 號線）", "lat": 37.5725842, "lon": 126.9903089, "id": 20536592, "note": "5 號線直達金浦"}, {"d": "d5", "t": "20:15", "n": "金浦機場國際線（BR155）", "lat": 37.5660275, "lon": 126.800904, "id": 18952275, "note": "18:25 前到"}];
+const PTS=[{"d": "d1", "t": "12:50", "n": "金浦機場國際線（抵達）", "lat": 37.5660275, "lon": 126.800904, "id": 18952275, "note": ""}, {"d": "d1", "t": "15:00", "n": "ONU STAY 益善（check-in）", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": "放行李，15:45 前出發（最晚 16:00）"}, {"d": "d1", "t": "17:08", "n": "空港貨物廳舍站（AREX）", "lat": 37.4590672, "lon": 126.4775041, "id": 13479777, "note": "2 號出口前搭官方免費接駁（每 10 分）"}, {"d": "d1", "t": "18:00", "n": "INSPIRE Arena 演唱會", "lat": 37.4666083, "lon": 126.3905461, "id": 1997613956, "note": "204 區 C 排 11 號"}, {"d": "d1", "t": "23:05", "n": "ONU STAY 益善", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": "T2 AREX 21:50"}, {"d": "d2", "t": "12:00", "n": "首爾站（AREX）", "lat": 37.5535831, "lon": 126.9694967, "id": 19537099, "note": ""}, {"d": "d2", "t": "13:00", "n": "空港貨物廳舍站（AREX）", "lat": 37.4590672, "lon": 126.4775041, "id": 13479777, "note": "轉 INSPIRE 接駁車"}, {"d": "d2", "t": "17:00", "n": "INSPIRE Arena 演唱會", "lat": 37.4666083, "lon": 126.3905461, "id": 1997613956, "note": "204 區 E 排 5 號"}, {"d": "d2", "t": "21:57", "n": "ONU STAY 益善", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": "T2 AREX 20:33"}, {"d": "d3", "t": "08:00", "n": "ONU STAY 益善（出發）", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": ""}, {"d": "d3", "t": "08:06", "n": "鐘路3街站（1 號線）", "lat": 37.5725842, "lon": 126.9903089, "id": 20536592, "note": ""}, {"d": "d3", "t": "08:21", "n": "回基站（轉京春線）", "lat": 37.5896861, "lon": 127.0578001, "id": 13479379, "note": ""}, {"d": "d3", "t": "09:19", "n": "加平站", "lat": 37.8145183, "lon": 127.5107311, "id": 13590931, "note": "公車 10-4 09:44"}, {"d": "d3", "t": "09:51", "n": "南怡島碼頭", "lat": 37.803657, "lon": 127.5259961, "id": 19147670, "note": "門票 ₩19,000 含渡輪"}, {"d": "d3", "t": "10:15", "n": "南怡島", "lat": 37.7900782, "lon": 127.5262228, "id": 11491866, "note": "水杉林道、松樹林道；冬季慶典 12/24 起，雪橇場可能 1 月中才開"}, {"d": "d3", "t": "12:30", "n": "남이섬꼬꼬춘천닭갈비", "lat": 37.8059024, "lon": 127.5249167, "id": 11822730, "note": "午餐；週一 09:30–20:00"}, {"d": "d3", "t": "16:22", "n": "加平站（ITX-青春）", "lat": 37.8145183, "lon": 127.5107311, "id": 13590931, "note": "15:51 碼頭搭公車回來"}, {"d": "d3", "t": "17:02", "n": "清涼里站（轉 1 號線）", "lat": 37.5800103, "lon": 127.044693, "id": 11636758, "note": ""}, {"d": "d3", "t": "17:30", "n": "ONU STAY 益善", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": ""}, {"d": "d3", "t": "18:00", "n": "清溪川首爾燈節（三一橋）", "lat": 37.5681609, "lon": 126.9875799, "id": 18689313, "note": "可選"}, {"d": "d4", "t": "白天", "n": "市區自由（待安排）", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": ""}, {"d": "d4", "t": "18:00", "n": "光化門廣場（首爾之光）", "lat": 37.5740533, "lon": 126.9768908, "id": 13349962, "note": "到 1/10；外牆秀只到 1/3"}, {"d": "d4", "t": "18:45", "n": "清溪廣場（燈節起點）", "lat": 37.569166, "lon": 126.9777119, "id": 13543936, "note": "燈節 18:00–23:00"}, {"d": "d4", "t": "19:30", "n": "三一橋（燈節東段）", "lat": 37.5681609, "lon": 126.9875799, "id": 18689313, "note": "走回住宿約 10 分"}, {"d": "d5", "t": "白天", "n": "ONU STAY（check-out，寄行李）", "lat": 37.573848, "lon": 126.9910133, "id": 1304323555, "note": ""}, {"d": "d5", "t": "17:40", "n": "鐘路3街站（5 號線）", "lat": 37.5725842, "lon": 126.9903089, "id": 20536592, "note": "5 號線直達金浦"}, {"d": "d5", "t": "20:15", "n": "金浦機場國際線（BR155）", "lat": 37.5660275, "lon": 126.800904, "id": 18952275, "note": "18:25 前到"}];
 const CANDS=[{"c": "ev", "n": "石村湖燈光節", "lat": 37.5095249, "lon": 127.102135, "id": 13491520, "it": "到 2/28，每天 17:30–22:30", "note": ""}, {"c": "ev", "n": "樂天城聖誕市集", "lat": 37.5125701, "lon": 127.1025624, "id": 35306752, "it": "到 1/3，World Park 戶外草坪；入場免預約", "note": "旋轉木馬要 ₩20,000 消費收據"}, {"c": "ev", "n": "首爾廣場溜冰場", "lat": 37.5657379, "lon": 126.9779487, "id": 11796247, "it": "12 月中起；₩1,000／小時（去年資訊）", "note": "今年日期未公布"}, {"c": "ev", "n": "寶可夢樹之村（長通橋）", "lat": 37.5683787, "lon": 126.9856544, "id": 18689049, "it": "12/11–1/31，每天 18:00–23:00 點燈（Threads 貼文；新聞未寫時間）；15 m 寶可夢聖誕樹＋300 多隻寶可夢，首爾燈節主題展區", "note": "在 1/5 燈節路線上：清溪廣場走 13 分、到三一橋 4 分；從 ONU 走 17 分（Naver 步行）"}, {"c": "ev", "n": "纛島漢江公園雪橇場", "lat": 37.5299711, "lon": 127.0668739, "id": 31357863, "it": "₩6,000（各年齡同價）；去年 12/31–2/18，每天 10:00–17:00；大滑道 80 m 大人可玩。今年開放日未公布", "note": "Naver 1,228 則・Google ★4.5・Kakao ★3.6（17 則）；7 號線紫陽站，從 ONU 約 34 分（Naver，1/5 10:00）"}, {"c": "ev", "n": "首爾休閒公園雪橇場（兒童會館）", "lat": 37.5460858, "lon": 127.0796341, "id": 13225473, "it": "₩15,000（Naver 預約 ₩13,500）；鑿冰釣西太公魚 ₩6,000。今年開放日未公布", "note": "Naver 2,970 則・Google ★3.9・Kakao ★4.3（10 則）；兒童大公園站，從 ONU 約 39 分（Naver，1/5 10:00）"}, {"c": "ev", "n": "HAPPY DITTO 百變怪快閃（樂天百貨總店 B1）", "lat": 37.5649826, "lon": 126.9818747, "id": 12124838, "it": "寶可夢年末快閃，主打百變怪盲盒。只到 1/3（日）：只能 1/3 早上 10:30 開門就去，11:00 前離開去 INSPIRE，很趕。百貨約 10:30–20:00", "note": "來源 @_seas11、@honeybadger_seoul IG；官方公告未查到，營業時間參考同館 Columbia（Naver）；聖水 Play in the Box 快閃 12/27 結束，趕不上"}, {"c": "ev", "n": "景福宮 香遠亭（雪景）", "lat": 37.5788408, "lon": 126.9770162, "id": 11571707, "it": "下雪才去：積雪古亭倒映池面。1–2 月 09:00–17:00，週二休（1/5 不開）", "note": "Naver 12,563 則；香遠亭在宮內北側；雪景候選來自 eateat.mag"}, {"c": "ev", "n": "仁王山 林中休憩所（雪景）", "lat": 37.5865537, "lon": 126.9622612, "id": 1234841693, "it": "下雪才去：雪中玻璃屋圖書館。10:00–17:00，週一休（1/4 不開）", "note": "未達 300 則（Naver 74 則）；要走山路，下雪要穿冰爪"}, {"c": "ev", "n": "奧林匹克公園 獨樹（雪景）", "lat": 37.5227549, "lon": 127.1202861, "id": 35966637, "it": "下雪才去：雪白山坡上的一棵樹；公園戶外", "note": "未達 300 則（Naver 18 則）；可跟石村湖燈光節、樂天城排同一天"}, {"c": "ev", "n": "N首爾塔（雪景）", "lat": 37.5512168, "lon": 126.9882475, "id": 11662870, "it": "下雪才去：雪中南山塔。每天 10:00–22:30（週六日到 23:00），觀景台 ₩29,000", "note": "Naver 13,590 則；雪景在南山步道看，不一定要上觀景台"}, {"c": "shop", "n": "Daiso 종로본점", "lat": 37.5699495, "lon": 126.9874534, "id": 1110980516, "it": "頭套 니트 바라클라바、冰爪 아이젠；每天 10:00–22:00", "note": "Naver 17,046 則；離 ONU 走路近"}, {"c": "shop", "n": "Columbia 樂天百貨本店（7F）", "lat": 37.5650146, "lon": 126.9820563, "id": 11769834, "it": "燈芯絨護耳帽 켄드릭 파크 퍼 플립 캡 ₩55,000（會員券 ₩49,500）；黑 C76PU5737010、米白 C76PU5737191。每天 10:30–20:00", "note": "官網列表顯示缺貨／即將開賣，去前先打 02-772-3701 問貨；從 ONU 地鐵約 17 分（Naver，1/5 11:00），走路 27 分；Naver 61 則"}, {"c": "shop", "n": "Daiso 명동역점", "lat": 37.5608148, "lon": 126.9867329, "id": 1072866873, "it": "大型多樓層店，品項較齊；每天 10:00–22:00", "note": "Naver 7,881 則；明洞站"}, {"c": "food", "n": "합정광안리 숙성횟집 본점", "lat": 37.5498862, "lon": 126.9175491, "id": 1223384037, "it": "冬季大方魚生魚片；週一到週四 17:00–01:00（最後點餐 00:00），週五 17:00–02:00", "note": "Naver 4,888 則・Google ★4.2；1–2 人本店、3 人以上去隔壁 2 號店（Naver 4,366 則）；從 ONU 約 32 分（Naver，1/5 16:30）"}, {"c": "food", "n": "이복희해장 종로직영점", "lat": 37.5689415, "lon": 126.9873599, "id": 2050664995, "it": "醒酒湯（田柾國去過）；每天 11:00–23:30；곱창선지해장국 ₩12,000，粥要加胡椒粉", "note": "Naver 4,574 則・Google ★4.0・Kakao 無評分；三一橋旁，從 ONU 走路 14 分（837 m）；Naver 可預約 2–4 人"}, {"c": "food", "n": "無垢屋 무구옥 本店", "lat": 37.5764071, "lon": 126.9799066, "id": 1891400404, "it": "北韓式蔘雞套餐 ₩18,000、辣燉雞；每天 11:00–21:00，15:00–17:30 休息，最後點餐 14:00／20:00", "note": "Naver 448 則・Google ★4.4・Kakao ★3.3（77 則）；不收預約，現場用 CatchTable 候位，開門就去；從 ONU 走路 22 分（1.4 km）"}, {"c":  "food", "n":  "실비옥（聖水）", "lat":  37.5434961, "lon":  127.0580599, "id":  2026535112, "it":  "海帶牛肉湯鍋＋麵疙瘩，最後煮粥；煎餃。每天 11:00–23:00，平日 15:00–17:00 休息，最後點餐 平日午 14:20／晚 22:00", "note":  "Naver 6,357 則・Google ★4.7・Kakao 無評分；聖水站，從 ONU 約 28 分（Naver，1/5 11:00）"}, {"c":  "food", "n":  "고봉당 혜화대학로본점", "lat":  37.5832052, "lon":  127.0007774, "id":  1044037751, "it":  "起司排骨（2 人份起）、黃豆粉烤年糕、蛤蜊湯。平日 11:30–23:00（15:00–17:00 休息），週末 12:00–23:00，最後點餐 22:10", "note":  "Naver 6,361 則・Google ★4.9（可能偏高）・Kakao ★3.9（75 則）；惠化站 4 號出口，從 ONU 約 19 分（Naver，1/5 11:00）"}, {"c":  "food", "n":  "면서울 麵首爾", "lat":  37.5241152, "lon":  127.0390649, "id":  1881172296, "it":  "金度潤主廚麵店：生紫蘇油麵、冷拌麵。週一到週六 11:00–22:00，15:00–17:00 休息，最後點餐 14:30／21:30；週日公休", "note":  "Naver 676 則・Google ★4.3・Kakao ★4.0（191 則）；狎鷗亭羅德奧站，從 ONU 約 35 分（Naver，1/5 11:00）；平板點餐，一人友善"}, {"c": "food", "n": "궁전갈비 宮殿排骨（麻浦）", "lat": 37.5400854, "lon": 126.9478734, "id": 2075441329, "it": "韓牛烤肉，店員桌邊代烤；套餐附大醬湯飯、草莓馬格利。每天 11:00–24:00，最後點餐 23:00，全年無休", "note": "Naver 1,008 則・Google ★4.9（可能偏高）・Kakao ★4.0（4 則）；套餐 ₩149,000–209,000 為 2–3 人份，一人可單點豬排骨 ₩21,000／牛肋條 ₩79,000；麻浦站 3 號出口，從 ONU 5 號線直達約 19 分（Naver，1/5 17:30）；Naver 可預約包廂"}, {"c": "food", "n": "승우네식당（廣藏市場旁）", "lat": 37.5704887, "lon": 126.9988221, "id": 1593068563, "it": "家常白飯：雪裡蕻、清麴醬、大醬、嫩豆腐套餐各 ₩10,000。週一到週六 07:00–15:00，最後點餐 14:30，週日休；早餐備選（1/5、1/6）", "note": "未達 300 則（Naver 48 則）・Google ★4.0・Kakao ★2.6（49 則）；鐘路5街站 8 號出口，從 ONU 走 16 分（1.1 km）"}, {"c": "cafe", "n": "테르트르 tertre（駱山咖啡廳）", "lat": 37.5782228, "lon": 127.0112709, "id": 1248044853, "it": "駱山坡上的安靜咖啡廳；週二到週日 11:30–22:30（22:00 最後點餐），週一休（1/4 不開）。美式 ₩9,000，No Kids Zone", "note": "Naver 2,511 則・Google ★4.1・Kakao 無評分；ONU 約 35 分（公車＋鐘路 03，Naver 1/3 14:00）；可配駱山城郭、梨花洞壁畫村；來源 @sinyi_una IG"}, {"c": "food", "n": "로스옥 羅斯屋 漢南店（韓牛）", "lat": 37.5343224, "lon": 127.0062361, "id": 1154831588, "it": "韓牛烤肉；招牌牛胸肉三合（餅皮包牛胸肉＋醃漬海鮮）。週一到週五 11:30–22:00（15:00–17:00 休息），週六 11:30–22:00，週日 11:30–21:00。可 Naver／CatchTable 訂位", "note": "Naver 348 則・Google ★4.5・Kakao 無評分；ONU 約 31 分（3 號線藥水站轉 144，Naver 1/5 17:30）；價位偏高未查；來源 @siasopretty IG"}, {"c": "food", "n": "거대곰탕 巨大牛骨湯 瑞草店", "lat": 37.4924723, "lon": 127.026839, "id": 2081289739, "it": "濃厚牛骨湯（特級版較濃）、巨大煎餃、牛肉餅（常賣完）。週一到週五 10:00–22:00，週六日 07:00–22:00，最後點餐 21:00。可 CatchTable 訂位", "note": "Naver 303 則・Google ★4.7・Kakao ★4.4（131 則）；ONU 約 40 分（3 號線教大站轉瑞草03，Naver 1/5 11:00）；來源 @mogu.tw Threads"}, {"c": "food", "n": "통의동 국빈관 通義洞國賓館（韓屋韓牛）", "lat": 37.5766155, "lon": 126.9738782, "id": 1025314822, "it": "韓屋內吃 1++ 韓牛，炭火、店員代烤，連續 7 年藍緞帶。每天 11:30–22:00（15:00–17:00 休息，午餐最後點餐 14:30、晚餐 20:30）。可 Naver 預約（1–4 人）", "note": "Naver 1,432 則・Google ★4.5・Kakao ★3.6（58 則）；ONU 約 11 分（3 號線鐘路3街→景福宮站，Naver 1/5 18:00）；價位未查；來源 @yujini_inseoul IG"}, {"c": "cafe", "n": "숲오 Sup-O（貓咪咖啡廳）", "lat": 37.6558395, "lon": 127.0164187, "id": 1160545670, "it": "有大隻橘白店貓 @ban_ttaeng；週二到週五 11:00–22:00，週六日 12:00–22:00（21:50 最後點餐），週一休（1/4 不開）", "note": "Naver 612 則・Google ★4.7・Kakao ★4.1（50 則）；牛耳新設線松坡公園站 1 號出口 350 m；ONU 約 47 分（1 號線→新設洞轉牛耳新設線，Naver 1/5 13:00）；來源 @jj__paint IG"}, {"c": "food", "n": "Mr박의돈워리", "lat": 37.5697094, "lon": 127.0323763, "id": 35451955, "it": "豬肉燒烤；週二到週六 17:00–02:00，週日 16:00–24:00，週一休", "note": "未達 300 則（Kakao ★4.0・21 則）"}, {"c": "food", "n": "힐링닭갈비 가평본점", "lat": 37.8091162, "lon": 127.5235703, "id": 19147769, "it": "1/4 午餐備選；週一 10:00–19:30", "note": "Naver 4,292 則・Google ★4.4"}, {"c": "food", "n": "아띠춘천닭갈비", "lat": 37.8089115, "lon": 127.5242888, "id": 38018471, "it": "1/4 午餐備選；每天 09:00–21:00", "note": "Kakao ★4.4"}];
 const DAYS={"d1":["1/2","#d1495b"],"d2":["1/3","#2e6fbf"],"d3":["1/4","#1f8a70"],"d4":["1/5","#b07d00"],"d5":["1/6","#7b4fb3"]};
 const CATS={ev:['活動','#5f6b7a','🎉'],shop:['購物','#a8741a','🛍'],food:['餐廳','#c2185b','🍴'],cafe:['咖啡廳','#6d4c41','☕']};
@@ -980,6 +1033,9 @@ Object.keys(DAYS).forEach(k=>{const ps=PTS.filter(p=>p.d===k),c=DAYS[k][1],g=L.l
   if(ps.length>1)L.polyline(ps.map(p=>[p.lat,p.lon]),{color:c,weight:2.5,opacity:.75,dashArray:'6 6',interactive:false}).addTo(g);
   lines[k]=g;ps.forEach((p,i)=>items.push({t:'i',k,i,p,c}));});
 const citems=CANDS.map((p,j)=>({t:'c',j,k:p.c,p,c:CATS[p.c][1]}));
+/* 候選推薦順序（依：離 ONU 近、行程期間有開、Naver 評論數）；其餘收合 */
+const RANK={ev:['寶可夢樹之村（長通橋）','石村湖燈光節','景福宮 香遠亭（雪景）'],shop:['Daiso 종로본점','Columbia 樂天百貨本店（7F）','Daiso 명동역점'],food:['이복희해장 종로직영점','통의동 국빈관 通義洞國賓館（韓屋韓牛）','無垢屋 무구옥 本店'],cafe:['테르트르 tertre（駱山咖啡廳）','숲오 Sup-O（貓咪咖啡廳）']};
+const cexp={};
 const popOf=x=>x.t==='c'
   ?`<b>${CATS[x.k][2]} ${esc(x.p.n)}</b><br>${esc(x.p.it)}${x.p.note?`<br><small>${esc(x.p.note)}</small>`:''}<br><a href="${nv(x.p.id)}" target="_blank" rel="noopener">Naver 地圖</a>`
   :`<b>${esc(DAYS[x.k][0])}・${esc(x.p.t)}</b><br>${esc(x.p.n)}${x.p.note?`<br><small>${esc(x.p.note)}</small>`:''}<br><a href="${nv(x.p.id)}" target="_blank" rel="noopener">Naver 地圖</a>`;
@@ -1002,10 +1058,16 @@ function focus(x){const open=()=>{const m=where.get(x);if(!m)return;if(m._cl&&ma
   const z=Math.max(map.getZoom(),14);document.getElementById('leaf').scrollIntoView({block:'nearest',behavior:'smooth'});
   if(map.getZoom()===z&&map.getCenter().distanceTo([x.p.lat,x.p.lon])<5)open();else{map.once('moveend',open);map.flyTo([x.p.lat,x.p.lon],z,{duration:.6})}}
 const list=document.getElementById('maplist');
+list.addEventListener('click',e=>{const b=e.target.closest('[data-more]');if(!b)return;e.stopPropagation();const k=b.dataset.more;cexp[k]=!cexp[k];render(cur,true);const nb=list.querySelector(`[data-more="${k}"]`);if(nb)nb.focus()},true);
 function render(sel,keep){cur=sel;Object.entries(lines).forEach(([k,g])=>{if(sel==='all'||sel===k)g.addTo(map);else map.removeLayer(g)});
   const vis=items.filter(x=>sel==='all'||x.k===sel);
   let h=vis.map(x=>`<li><button type="button" data-j="${items.indexOf(x)}"><span class="no" style="background:${x.c}">${x.i+1}</span><span class="dt">${esc(DAYS[x.k][0])} ${esc(x.p.t)}</span><span class="nm">${esc(x.p.n)}</span></button></li>`).join('');
-  Object.entries(CATS).forEach(([k,[lab,c,e]])=>{if(!on[k])return;h+=`<li class="sh">${e} ${lab}候選</li>`+citems.filter(x=>x.k===k).map(x=>`<li><button type="button" data-c="${x.j}"><span class="no sq" style="background:${c}">${e}</span><span class="nm">${esc(x.p.n)}<br><small>${esc(x.p.it)}</small></span></button></li>`).join('')});
+  Object.entries(CATS).forEach(([k,[lab,c,e]])=>{if(!on[k])return;const rk=RANK[k]||[];
+    const all=citems.filter(x=>x.k===k).map(x=>({x,r:rk.indexOf(x.p.n)})).sort((a,b)=>(a.r<0?99:a.r)-(b.r<0?99:b.r));
+    const top=all.filter(o=>o.r>=0),rest=all.filter(o=>o.r<0);
+    const li=(o)=>`<li><button type="button" data-c="${o.x.j}"><span class="no sq" style="background:${c}">${e}</span><span class="nm">${o.r>=0?`<b class="rk">推薦 ${o.r+1}</b> `:''}${esc(o.x.p.n)}<br><small>${esc(o.x.p.it)}</small></span></button></li>`;
+    h+=`<li class="sh">${e} ${lab}候選${top.length?'（前 '+top.length+' 名推薦）':''}</li>`+top.map(li).join('');
+    if(rest.length){h+=cexp[k]?rest.map(li).join('')+`<li class="cmore"><button type="button" data-more="${k}">收起其他 ${lab}</button></li>`:`<li class="cmore"><button type="button" data-more="${k}">其他 ${rest.length} 個${lab}候選 ▸</button></li>`}});
   list.innerHTML=h;
   bar.querySelectorAll('.mchip[data-d]').forEach(c=>{const a=c.dataset.d===sel;c.classList.toggle('on',a);c.setAttribute('aria-pressed',a)});
   cbar.querySelectorAll('.mcat').forEach(c=>{const a=on[c.dataset.c];c.classList.toggle('on',a);c.setAttribute('aria-pressed',a)});
@@ -1040,10 +1102,10 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
   });
 })();
 
-/* 刷卡試算＋記帳。規則：各卡 2026 下半年條款，12/30 更新 */
+/* 刷卡試算＋記帳。規則：各卡最新查到條款（12/18 查），12/30 再確認 */
 (function(){
   var RULES={
-    updated:'2026 下半年條款（12/30 更新）',
+    updated:'各卡最新查到條款（12/18 查，12/30 再確認）',
     fx:0.0244,          // 1 韓元 ≈ 新台幣
     fee:0.015,          // 海外手續費
     fubon:{name:'富邦 J 卡（JCB）',base:0.03,baseNoAuto:0.005,bonus:0.03,bonusMinTwd:1000,bonusCap:1000,jcb:true},
@@ -1199,9 +1261,10 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
     var rows=[['fly','機票','長榮 BR156／BR155 來回，實付',0,11950],['stay','住宿','ONU STAY 益善 4 晚，實付',0,9850],['ticket','門票','演唱會 2 場 × ₩151,000（含服務費，實付）',302000,Math.round(302000*FX)]];
     var agg={}; live.forEach(function(x){var g=MAP[x.cat]||'shop',a=agg[g]||(agg[g]={k:0,t:0,n:0});a.k+=x.krw||0;a.t+=x.twd||Math.round((x.krw||0)*FX);a.n++});
     G.forEach(function(g){var a=agg[g[0]];if(a)rows.push([g[0],g[1],'記帳 '+a.n+' 筆',a.k,Math.round(a.t)])});
-    var by={},tt=0,tk=0; rows.forEach(function(r){by[r[0]]=(by[r[0]]||0)+r[4];tt+=r[4];tk+=r[3]});
+    var by={},tt=0,tk=0,pt=0,pk=0; rows.forEach(function(r,i){by[r[0]]=(by[r[0]]||0)+r[4];tt+=r[4];tk+=r[3];if(i<3){pt+=r[4];pk+=r[3]}});
     var f=function(n){return Math.round(n).toLocaleString('en-US')};
-    $('costTot').textContent='NT$'+f(tt); $('costKrw').textContent='其中韓元 ₩'+f(tk);
+    $('costTot').textContent='NT$'+f(pt); $('costKrw').textContent='其中韓元 ₩'+f(pk);
+    var cl=$('costLive'); if(tt>pt){cl.hidden=false;cl.textContent='記帳另計 NT$'+f(tt-pt)+'，合計 NT$'+f(tt)}else{cl.hidden=true}
     var bar=$('costBar'),ul=$('costList'),tb=$('costRows'),lab=[]; bar.textContent='';ul.textContent='';tb.textContent='';
     G.forEach(function(g){var v=by[g[0]];if(!v)return;var pc=Math.round(v/tt*100);lab.push(g[1]+' '+pc+'%');
       var sg=el('span','cseg '+g[2]);sg.style.flex=String(Math.round(v));sg.setAttribute('data-tip',g[1]+'：NT$'+f(v)+'（'+pc+'%）');sg.tabIndex=0;bar.appendChild(sg);
@@ -1210,6 +1273,7 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
     var tr=function(c,cells){var r=el('tr',c||'');cells.forEach(function(v,j){r.appendChild(el('td',j>1?'n mono':'',v))});tb.appendChild(r)};
     rows.forEach(function(r){tr('',[r[1],r[2],r[3]?'₩'+f(r[3]):'—',f(r[4])])});
     tr('sum',['合計','',tk?'₩'+f(tk):'—',f(tt)]);
+    if(window.labelTables)window.labelTables();
   }
   function renderLedger(){
     var live=entries.filter(function(x){return !x.rfd}), u=used();
