@@ -309,6 +309,9 @@ details.more .note{margin-top:2px}
 .pcform{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pcform label{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--muted);min-width:0}
 .pcform label.wide{grid-column:1/-1}
+.pcq{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin-top:-2px}
+.pcq button{font:inherit;font-size:13px;color:var(--pencil);background:var(--paper);border:1.5px solid var(--pencil);border-radius:999px;padding:3px 10px;cursor:pointer;min-height:30px}
+.pcq button.on{background:var(--pencil);color:var(--paper)}
 .pcform input,.pcform select{font:inherit;font-size:16px;color:var(--pencil);background:var(--paper);border:2px solid var(--pencil);border-radius:10px;padding:5px 8px;width:100%;box-sizing:border-box;min-width:0}
 .pcset{display:flex;flex-direction:column;gap:4px;font-size:14px}
 .pcset label{display:flex;gap:8px;align-items:flex-start}
@@ -750,6 +753,7 @@ details.more .note{margin-top:2px}
         <label>類型<select id="pcCat"><option value="shop">店面購物</option><option value="food">餐廳</option><option value="small">便利商店／咖啡</option><option value="move">計程車／交通</option><option value="ticket">門票</option><option value="online">網購／線上預訂</option></select></label>
         <label>日期<select id="pcDay"><option>1/2</option><option>1/3</option><option>1/4</option><option>1/5</option><option>1/6</option><option>出發前</option></select></label>
         <label>店家<input id="pcWhat" type="text" maxlength="60" placeholder="例如 Olive Young 明洞"></label>
+        <div class="wide pcq" role="group" aria-label="熊本熊指定商店快選"><span>熊本熊指定商店：</span><button type="button" data-n="Olive Young" data-c="shop">Olive Young</button><button type="button" data-n="現代百貨" data-c="shop">現代百貨</button><button type="button" data-n="樂天百貨" data-c="shop">樂天百貨</button><button type="button" data-n="樂天超市" data-c="shop">樂天超市</button><button type="button" data-n="新世界免稅店" data-c="shop">新世界免稅店</button><button type="button" data-n="T-money" data-c="move">T-money</button><button type="button" data-n="NOL World" data-c="ticket">NOL World</button></div>
         <label class="wide">品項明細（選填，用「、」分隔）<input id="pcItems" type="text" maxlength="300" placeholder="例如 氣墊粉餅 ₩25,000、面膜 ₩12,000"></label>
         <label class="wide" style="flex-direction:row;gap:8px;align-items:center"><input id="pcJcb" type="checkbox" checked style="width:auto"> 這家可以刷 JCB</label>
         <label class="wide" style="flex-direction:row;gap:8px;align-items:center"><input id="pcKShop" type="checkbox" style="width:auto"> 熊本熊指定商店（Olive Young、T-money、現代／樂天百貨、樂天超市、新世界免稅店、NOL World）</label>
@@ -1135,7 +1139,11 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
   ['pcKrw','pcCat','pcDay','pcJcb','pcKShop','sFbAuto','sFbReg','sEcoDine','sCube','sKuma','sKumaReg'].forEach(function(k){$(k).addEventListener('input',render);$(k).addEventListener('change',render)});
   var picked=false; $('pcCard').addEventListener('change',function(){picked=true});
   var KSHOP=/olive\s*young|올리브영|t-?money|티머니|현대백화점|現代百貨|hyundai\s*dep|롯데백화점|樂天百貨|lotte\s*dep|롯데마트|롯데슈퍼|樂天超市|lotte\s*(mart|super)|신세계면세|新世界免稅|shinsegae\s*duty|nol\s*world|interpark/i;
-  $('pcWhat').addEventListener('input',function(){$('pcKShop').checked=KSHOP.test(this.value);render()});
+  function markQ(){var v=$('pcWhat').value.trim();[].forEach.call(document.querySelectorAll('.pcq button'),function(b){b.classList.toggle('on',v.indexOf(b.getAttribute('data-n'))===0)})}
+  $('pcWhat').addEventListener('input',function(){$('pcKShop').checked=KSHOP.test(this.value);markQ();render()});
+  [].forEach.call(document.querySelectorAll('.pcq button'),function(b){b.addEventListener('click',function(){
+    var w=$('pcWhat'); w.value=b.getAttribute('data-n')+' '; $('pcCat').value=b.getAttribute('data-c'); $('pcJcb').checked=true; $('pcKShop').checked=true; markQ(); render(); w.focus();
+  })});
   render();
 
   /* 記帳（db，只有自己看得到） */
@@ -1272,13 +1280,13 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
   }
   function startEdit(x){
     editId=x._id; $('pcKrw').value=x.krw||''; $('pcCat').value=x.cat||'shop'; $('pcDay').value=x.d||'1/2'; $('pcWhat').value=x.what||''; $('pcItems').value=x.items||''; $('pcTf').checked=!!x.tf;
-    if(x.card==='fubon'||x.card==='kuma') $('pcJcb').checked=true; $('pcKShop').checked=x.card==='kuma'?!!x.kb:KSHOP.test(x.what||'');
+    if(x.card==='fubon'||x.card==='kuma') $('pcJcb').checked=true; $('pcKShop').checked=x.card==='kuma'?!!x.kb:KSHOP.test(x.what||''); markQ();
     render(); var sel=$('pcCard'); if([].some.call(sel.options,function(o){return o.value===x.card})){sel.value=x.card;picked=true;}
     btn.textContent='儲存修改'; $('pcCancel').hidden=false; $('pcEditing').hidden=false; renderLedger();
     $('pcKrw').scrollIntoView({behavior:'smooth',block:'center'}); stat.textContent='';
   }
   function endEdit(){
-    editId=null; $('pcKrw').value=''; $('pcWhat').value=''; $('pcItems').value=''; $('pcTf').checked=false; picked=false;
+    editId=null; $('pcKrw').value=''; $('pcWhat').value=''; $('pcItems').value=''; $('pcTf').checked=false; $('pcKShop').checked=false; picked=false; markQ();
     btn.textContent='記一筆'; $('pcCancel').hidden=true; $('pcEditing').hidden=true; render(); renderLedger();
   }
   $('pcCancel').addEventListener('click',function(){endEdit();stat.textContent='已取消修改'});
