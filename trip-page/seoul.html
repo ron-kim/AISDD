@@ -752,6 +752,7 @@ details.more .note{margin-top:2px}
         <label>店家<input id="pcWhat" type="text" maxlength="60" placeholder="例如 Olive Young 明洞"></label>
         <label class="wide">品項明細（選填，用「、」分隔）<input id="pcItems" type="text" maxlength="300" placeholder="例如 氣墊粉餅 ₩25,000、面膜 ₩12,000"></label>
         <label class="wide" style="flex-direction:row;gap:8px;align-items:center"><input id="pcJcb" type="checkbox" checked style="width:auto"> 這家可以刷 JCB</label>
+        <label class="wide" style="flex-direction:row;gap:8px;align-items:center"><input id="pcKShop" type="checkbox" style="width:auto"> 熊本熊指定商店（Olive Young、T-money、現代／樂天百貨、樂天超市、新世界免稅店、NOL World）</label>
         <label class="wide" style="flex-direction:row;gap:8px;align-items:center"><input id="pcTf" type="checkbox" style="width:auto"> 要到機場退稅（記帳時標記，回國後追蹤入帳）</label>
       </div>
       <details class="cdet"><summary>我的卡片設定</summary>
@@ -759,6 +760,8 @@ details.more .note{margin-top:2px}
           <label><input type="checkbox" id="sFbAuto" checked> 富邦 J 已設富邦帳戶自動扣繳或電子帳單（沒設只有 0.5%）</label>
           <label><input type="checkbox" id="sFbReg"> 富邦 J 已登錄當季日韓泰加碼</label>
           <label><input type="checkbox" id="sEcoDine"> 星展 eco 已登錄當月海外餐飲加碼</label>
+          <label><input type="checkbox" id="sKuma" checked> 有玉山熊本熊卡（一般卡；雙幣卡在韓國會用日圓結算，不建議）</label>
+          <label><input type="checkbox" id="sKumaReg"> 熊本熊已登錄「韓國實體 2.5%」和「指定商店 6%」（兩個要分開登錄）</label>
           <label>國泰 CUBE 趣旅行等級 <select id="sCube"><option value="0.02">Level 1（2%）</option><option value="0.03" selected>Level 2（3%）</option><option value="0.033">Level 3（3.3%）</option><option value="0">沒切趣旅行</option></select></label>
         </div>
       </details>
@@ -783,7 +786,8 @@ details.more .note{margin-top:2px}
     <div class="tblwrap"><table class="ctable">
       <thead><tr><th>情況</th><th>刷什麼</th><th>2026 下半年條款</th></tr></thead>
       <tbody>
-        <tr><td>店面單筆 ≥ NT$1,000（約 ₩41,000），例如 Olive Young、餐廳大筆</td><td><b>富邦 J（JCB）</b></td><td>3%＋登錄加碼 3%；加碼每季上限 NT$1,000、限量 60,000 名</td></tr>
+        <tr><td>熊本熊指定商店：Olive Young、T-money、現代百貨、樂天百貨、樂天超市、新世界免稅店、NOL World</td><td><b>玉山熊本熊（JCB 一般卡）</b></td><td>2027/1/1–3/31：韓國實體 2.5%＋指定商店加碼 6%＝最高 8.5%；加碼每期帳單上限 NT$400（約刷 ₩273,000 就滿），扣 1.5% 手續費實拿 7%</td></tr>
+        <tr><td>店面單筆 ≥ NT$1,000（約 ₩41,000），例如餐廳大筆；熊本熊加碼用完後的 Olive Young</td><td><b>富邦 J（JCB）</b></td><td>3%＋登錄加碼 3%；加碼每季上限 NT$1,000、限量 60,000 名</td></tr>
         <tr><td>店面小額、計程車、門票</td><td>富邦 J 基本 3%；JCB 刷不過改星展 eco（Mastercard）</td><td>富邦 3%；eco 以 1 月新條款為準</td></tr>
         <tr><td>便利商店、咖啡小額（掃 QR）</td><td>全支付／LINE Pay 遊韓活動</td><td>全支付 2026 日韓最高 15%（名額有限）；1 月是否延續待查</td></tr>
         <tr><td>WOWPASS 合作店</td><td>WOWPASS</td><td>看當月 App 活動</td></tr>
@@ -796,7 +800,16 @@ details.more .note{margin-top:2px}
         <li><b>富邦 J 卡（JCB）</b>：2026/12/31 前，符合帳單設定，日韓泰一般消費最高 3% 無上限；當地實體店單筆滿 NT$1,000 並登錄，再加碼 3%（每季每戶上限 NT$1,000、每季限量 60,000 名）。<a href="https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000307" target="_blank" rel="noopener">富邦活動頁</a></li>
         <li><b>國泰 CUBE（Visa）</b>：海外權益以日本為主（切換方案）；韓國加碼要另外登錄，條件以官網為準。<a href="https://www.cathay-cube.com.tw/cathaybk/personal/event/overview" target="_blank" rel="noopener">CUBE 活動專區</a></li>
         <li><b>全支付</b>：2026 日韓旅遊最高 15% 回饋。<a href="https://marketing.pxpayplus.com/pxplus_marketing_page/KoreaEvent" target="_blank" rel="noopener">活動頁</a></li>
-        <li><b>星展 eco（Mastercard）、玉山熊本熊（JCB）</b>：2027 年 1 月條款未查到，12 月底再查。</li>
+        <li><b>玉山熊本熊卡（JCB）</b>，2027/1/1–3/31（官網 12/18 查）：
+          <ul>
+            <li>韓國實體店以韓元結帳，活動期間累積滿 NT$6,666 才有 2.5%（無上限，2027 年 5 月起陸續回饋）。</li>
+            <li>指定商店再加碼 6%，每期帳單上限 NT$400，和日本、台灣街口支付的加碼共用。</li>
+            <li>2.5% 和 6% 要分開登錄，各登錄一次，3/31 前都可以登錄。</li>
+            <li>帳單上的商店名稱要看得出是指定商店：開在百貨、購物中心、飯店、車站、美食街裡的店可能不算。</li>
+            <li>國外交易都扣 1.5% 手續費。雙幣卡在韓國會用日圓結算，官網建議改用一般卡。</li>
+            <li><a href="https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card" target="_blank" rel="noopener">玉山熊本熊卡官網</a></li>
+          </ul></li>
+        <li><b>星展 eco（Mastercard）</b>：2027 年 1 月條款未查到，12 月底再查。</li>
       </ul>
     </details>
   </section>
@@ -1034,7 +1047,8 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
     fee:0.015,          // 海外手續費
     fubon:{name:'富邦 J 卡（JCB）',base:0.03,baseNoAuto:0.005,bonus:0.03,bonusMinTwd:1000,bonusCap:1000,jcb:true},
     eco:{name:'星展 eco 永續卡（Mastercard）',base:0.01,bonus:0.04,bonusCap:600,dine:0.05,dineDay:300,dineMonth:1000},
-    cube:{name:'國泰 CUBE（Visa）'}
+    cube:{name:'國泰 CUBE（Visa）'},
+    kuma:{name:'玉山熊本熊卡（JCB）',base:0.025,minTwd:6666,bonus:0.06,bonusCap:400}   // 2027/1/1–3/31 官網條款
   };
   var PHYS={shop:1,food:1,small:1,move:1,ticket:1,online:0};
   var CATN={shop:'店面購物',food:'餐廳',small:'便利商店／咖啡',move:'計程車／交通',ticket:'門票',online:'網購／線上預訂'};
@@ -1042,16 +1056,16 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
   var el=function(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
   var nt=function(v){return 'NT$'+Math.round(v).toLocaleString('en-US')};
   var SK='seoul-pc-v1';
-  var ids=['sFbAuto','sFbReg','sEcoDine','sCube','pcJcb'];
+  var ids=['sFbAuto','sFbReg','sEcoDine','sCube','pcJcb','sKuma','sKumaReg'];
   try{var sv=JSON.parse(localStorage.getItem(SK)||'{}');ids.forEach(function(k){if(!(k in sv))return;var e=$(k);if(e.type==='checkbox')e.checked=!!sv[k];else e.value=sv[k];});}catch(e){}
   function saveSet(){try{var o={};ids.forEach(function(k){var e=$(k);o[k]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(SK,JSON.stringify(o));}catch(e){}}
 
   var entries=[], editId=null;
   function used(){
-    var u={fb:0,eb:0,edDay:{},edMonth:0,dineMax:{}};
+    var u={fb:0,eb:0,kb:0,kt:0,edDay:{},edMonth:0,dineMax:{}};
     entries.forEach(function(x){
       if(x.rfd||x._id===editId) return;
-      u.fb+=x.fb||0; u.eb+=x.eb||0;
+      u.fb+=x.fb||0; u.eb+=x.eb||0; u.kb+=x.kb||0; if(x.card==='kuma'&&PHYS[x.cat]) u.kt+=x.twd||0;
       if(x.ed){u.edDay[x.d]=(u.edDay[x.d]||0)+x.ed;u.edMonth+=x.ed;}
       if(x.card==='eco'&&x.cat==='food'){u.dineMax[x.d]=Math.max(u.dineMax[x.d]||0,x.krw);}
     });
@@ -1068,6 +1082,17 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
       else if(phys&&!$('sFbReg').checked) det.push('沒登錄沒加碼');
       out.push({card:'fubon',name:r.name,rb:base+fb,fb:fb,eb:0,ed:0,det:det.join('，')});
     }
+    // 玉山熊本熊（2027/1/1–3/31）
+    if(jcb&&$('sKuma').checked){
+      var k=RULES.kuma, reg=$('sKumaReg').checked, kshop=$('pcKShop').checked, kbase=0, kb=0, d3=[];
+      if(!reg) d3.push('還沒登錄，沒有回饋');
+      else{
+        if(phys){kbase=twd*k.base;var acc=u.kt+twd;d3.push('韓國實體 2.5%'+(acc<k.minTwd?'（全期韓國實體累積要滿 NT$6,666 才給，含這筆 '+nt(acc)+'）':''));}
+        else d3.push('網購不算韓國實體，沒有 2.5%');
+        if(kshop){kb=Math.min(twd*k.bonus,Math.max(0,k.bonusCap-u.kb));d3.push(kb>0?'指定商店加碼 6%'+(kb<twd*k.bonus?'（只剩 '+nt(k.bonusCap-u.kb)+' 額度）':''):'加碼 NT$400 已滿');}
+      }
+      out.push({card:'kuma',name:k.name,rb:kbase+kb,fb:0,eb:0,ed:0,kb:kb,det:d3.join('，')});
+    }
     // 星展 eco
     var e=RULES.eco, eb=0, ed=0, d2=['基本 1%'];
     if(phys){eb=Math.min(twd*e.bonus,Math.max(0,e.bonusCap-u.eb));d2.push(eb>0?'實體加碼 4%':'實體加碼已滿');}
@@ -1079,7 +1104,7 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
     // CUBE
     var cr=parseFloat($('sCube').value)||0;
     out.push({card:'cube',name:RULES.cube.name,rb:twd*cr,fb:0,eb:0,ed:0,det:cr?('趣旅行 '+(cr*100).toFixed(1).replace('.0','')+'%'):'沒切趣旅行，不算回饋'});
-    out.forEach(function(o){o.net=o.rb-fee});
+    out.forEach(function(o){o.net=o.rb-fee;o.kb=o.kb||0});
     out.sort(function(a,b){return b.net-a.net});
     return {twd:twd,fee:fee,opts:out};
   }
@@ -1107,12 +1132,14 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
     if(picked&&[].some.call(sel.options,function(o){return o.value===prev})) sel.value=prev;
     else if(opts.length) sel.value=opts[0].card;
   }
-  ['pcKrw','pcCat','pcDay','pcJcb','sFbAuto','sFbReg','sEcoDine','sCube'].forEach(function(k){$(k).addEventListener('input',render);$(k).addEventListener('change',render)});
+  ['pcKrw','pcCat','pcDay','pcJcb','pcKShop','sFbAuto','sFbReg','sEcoDine','sCube','sKuma','sKumaReg'].forEach(function(k){$(k).addEventListener('input',render);$(k).addEventListener('change',render)});
   var picked=false; $('pcCard').addEventListener('change',function(){picked=true});
+  var KSHOP=/olive\s*young|올리브영|t-?money|티머니|현대백화점|現代百貨|hyundai\s*dep|롯데백화점|樂天百貨|lotte\s*dep|롯데마트|롯데슈퍼|樂天超市|lotte\s*(mart|super)|신세계면세|新世界免稅|shinsegae\s*duty|nol\s*world|interpark/i;
+  $('pcWhat').addEventListener('input',function(){$('pcKShop').checked=KSHOP.test(this.value);render()});
   render();
 
   /* 記帳（db，只有自己看得到） */
-  var CARDN={fubon:'富邦 J',eco:'星展 eco',cube:'CUBE',tmoney:'T-money',cash:'現金'};
+  var CARDN={fubon:'富邦 J',kuma:'熊本熊',eco:'星展 eco',cube:'CUBE',tmoney:'T-money',cash:'現金'};
   var btn=$('pcSave'), stat=$('pcStat'), col=null, busy=false;
   btn.disabled=true; stat.textContent='記帳功能載入中…';
   var timer=setTimeout(function(){if(!col){stat.textContent='記帳要在 claude.ai 登入後開這頁才能用；試算照常可用。'}},10000);
@@ -1138,7 +1165,7 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
     var card=$('pcCard').value, o=last&&last.opts.filter(function(x){return x.card===card})[0];
     var old=editId?entries.filter(function(x){return x._id===editId})[0]:null;
     var ts=old&&old.ts?old.ts:Date.now(), doc={kind:'spend',ts:ts,d:$('pcDay').value,what:($('pcWhat').value||'').slice(0,60),items:($('pcItems').value||'').slice(0,300),krw:krw,cat:$('pcCat').value,card:card,
-      twd:Math.round(krw*RULES.fx),rb:o?Math.round(o.rb):0,fb:o?Math.round(o.fb):0,eb:o?Math.round(o.eb):0,ed:o?Math.round(o.ed):0,fee:o?Math.round(krw*RULES.fx*RULES.fee):0,
+      twd:Math.round(krw*RULES.fx),rb:o?Math.round(o.rb):0,fb:o?Math.round(o.fb):0,eb:o?Math.round(o.eb):0,ed:o?Math.round(o.ed):0,kb:o?Math.round(o.kb||0):0,fee:o?Math.round(krw*RULES.fx*RULES.fee):0,
       tf:$('pcTf').checked,rfd:old?!!old.rfd:false};
     if(old) doc.edited=Date.now();
     busy=true;btn.disabled=true;stat.textContent='存檔中…';
@@ -1181,6 +1208,7 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
     caps.appendChild(bar('富邦加碼',u.fb,RULES.fubon.bonusCap));
     caps.appendChild(bar('eco 實體',u.eb,RULES.eco.bonusCap));
     caps.appendChild(bar('eco 餐飲',u.edMonth,RULES.eco.dineMonth));
+    if($('sKuma').checked){caps.appendChild(bar('熊本熊加碼',u.kb,RULES.kuma.bonusCap));caps.appendChild(bar('熊本熊門檻',u.kt,RULES.kuma.minTwd));}
     var cats=$('anCats'); cats.textContent=''; var by={},mx=0;
     live.forEach(function(x){by[x.cat]=(by[x.cat]||0)+(x.twd||0)}); for(var k in by) mx=Math.max(mx,by[k]);
     Object.keys(CATN).forEach(function(k){if(!by[k])return;var r=bar(CATN[k],by[k],mx||1);r.lastChild.textContent=nt(by[k]);cats.appendChild(r)});
@@ -1211,7 +1239,7 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
       row('付款',(CARDN[x.card]||x.card),'');
       row('約合','≈ '+nt(x.twd||0),'');
       if(x.card!=='cash'&&x.card!=='tmoney'){
-        var add=[]; if(x.fb) add.push('富邦加碼 '+nt(x.fb)); if(x.eb) add.push('eco 實體加碼 '+nt(x.eb)); if(x.ed) add.push('eco 餐飲加碼 '+nt(x.ed));
+        var add=[]; if(x.fb) add.push('富邦加碼 '+nt(x.fb)); if(x.eb) add.push('eco 實體加碼 '+nt(x.eb)); if(x.ed) add.push('eco 餐飲加碼 '+nt(x.ed)); if(x.kb) add.push('熊本熊加碼 '+nt(x.kb));
         row('回饋',nt(x.rb||0),add.length?'含 '+add.join('、'):'');
         if(x.fee) row('手續費','−'+nt(x.fee),'');
         row('淨回饋',nt((x.rb||0)-(x.fee||0)),'','net');
@@ -1244,7 +1272,7 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
   }
   function startEdit(x){
     editId=x._id; $('pcKrw').value=x.krw||''; $('pcCat').value=x.cat||'shop'; $('pcDay').value=x.d||'1/2'; $('pcWhat').value=x.what||''; $('pcItems').value=x.items||''; $('pcTf').checked=!!x.tf;
-    if(x.card==='fubon') $('pcJcb').checked=true;
+    if(x.card==='fubon'||x.card==='kuma') $('pcJcb').checked=true; $('pcKShop').checked=x.card==='kuma'?!!x.kb:KSHOP.test(x.what||'');
     render(); var sel=$('pcCard'); if([].some.call(sel.options,function(o){return o.value===x.card})){sel.value=x.card;picked=true;}
     btn.textContent='儲存修改'; $('pcCancel').hidden=false; $('pcEditing').hidden=false; renderLedger();
     $('pcKrw').scrollIntoView({behavior:'smooth',block:'center'}); stat.textContent='';
