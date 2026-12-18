@@ -322,7 +322,7 @@ details.more .note{margin-top:2px}
 .pcopts .val{font-family:var(--f-num);font-size:18px;white-space:nowrap}
 .pcopts .det{font-size:13px;color:var(--muted)}
 .pcbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.pcbtns button,.pcdel,.pcrfd{font:inherit;font-size:15px;color:var(--pencil);background:var(--card);border:2px solid var(--pencil);border-radius:var(--wob2);box-shadow:2px 2px 0 var(--pencil);padding:3px 14px;cursor:pointer;min-height:36px}
+.pcbtns button,.pcdel,.pcrfd,.pcedit{font:inherit;font-size:15px;color:var(--pencil);background:var(--card);border:2px solid var(--pencil);border-radius:var(--wob2);box-shadow:2px 2px 0 var(--pencil);padding:3px 14px;cursor:pointer;min-height:36px}
 .pcbtns button.pri{background:var(--blue);color:var(--paper)}
 .pcbtns button[disabled]{opacity:.5;cursor:default}
 .pcstat{font-size:14px;color:var(--muted);min-height:1.2em;margin:0}
@@ -339,8 +339,8 @@ details.more .note{margin-top:2px}
 .pcl li{border:1.5px solid var(--rule);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;gap:4px;font-size:14px}
 .pcl .row{display:flex;justify-content:space-between;gap:8px}
 .pcl .row span:last-child{white-space:nowrap;font-family:var(--f-num)}
-.pcl .acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
-.pcdel,.pcrfd{font-size:13px;padding:1px 10px;min-height:30px;box-shadow:none}
+.pcl .acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}.pcl>li{cursor:pointer}.pcl>li.open{outline:2px solid var(--blue);outline-offset:-1px}.pcl>li:not(.open) .acts{display:none}.pcl>li.editing{outline:2px dashed var(--blue)}.pcl .det{font-size:13px;color:var(--muted)}.kchip{display:inline-block;font-size:12px;padding:0 7px;border-radius:999px;border:1.5px solid var(--rule);color:var(--muted);white-space:nowrap;margin:0 4px}.pcitems{font-size:13px;color:var(--pencil)}.pcit{font-size:13px}.pcit summary{cursor:pointer;list-style:none;display:inline-block}.pcit summary::-webkit-details-marker{display:none}.pcit summary::after{content:" ▸"}.pcit[open] summary::after{content:" ▾"}.pcit ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}.pcl .pcit li{display:flex;flex-direction:row;justify-content:space-between;gap:10px;border:0;border-radius:0;padding:0;font-size:13px;cursor:auto}.pcl .pcit li span:last-child{white-space:nowrap;font-family:var(--f-num)}.pclhint{font-size:13px;color:var(--muted);margin:4px 0}.antop{list-style:none;margin:6px 0 0;padding:0;font-size:14px}.antop li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px dashed var(--rule)}.antop li span:last-child{white-space:nowrap;font-family:var(--f-num)}.pcediting{margin:4px 0 0;padding:6px 10px;border:1.5px dashed var(--blue);border-radius:10px;font-size:13px}
+.pcdel,.pcrfd,.pcedit{font-size:13px;padding:1px 10px;min-height:30px;box-shadow:none}
 .pcrfd.on{border-color:var(--green);color:var(--green)}
 .pcdel.arm{background:var(--red);color:var(--paper);border-color:var(--red)}
 </style>
@@ -749,7 +749,8 @@ details.more .note{margin-top:2px}
         <label>金額（韓元）<input id="pcKrw" type="number" inputmode="numeric" min="0" step="100" placeholder="例如 45000"></label>
         <label>類型<select id="pcCat"><option value="shop">店面購物</option><option value="food">餐廳</option><option value="small">便利商店／咖啡</option><option value="move">計程車／交通</option><option value="ticket">門票</option><option value="online">網購／線上預訂</option></select></label>
         <label>日期<select id="pcDay"><option>1/2</option><option>1/3</option><option>1/4</option><option>1/5</option><option>1/6</option><option>出發前</option></select></label>
-        <label>店家／品項<input id="pcWhat" type="text" maxlength="60" placeholder="例如 Olive Young 明洞"></label>
+        <label>店家<input id="pcWhat" type="text" maxlength="60" placeholder="例如 Olive Young 明洞"></label>
+        <label class="wide">品項明細（選填，用「、」分隔）<input id="pcItems" type="text" maxlength="300" placeholder="例如 氣墊粉餅 ₩25,000、面膜 ₩12,000"></label>
         <label class="wide" style="flex-direction:row;gap:8px;align-items:center"><input id="pcJcb" type="checkbox" checked style="width:auto"> 這家可以刷 JCB</label>
         <label class="wide" style="flex-direction:row;gap:8px;align-items:center"><input id="pcTf" type="checkbox" style="width:auto"> 要到機場退稅（記帳時標記，回國後追蹤入帳）</label>
       </div>
@@ -763,13 +764,18 @@ details.more .note{margin-top:2px}
       </details>
       <p class="pcstat" id="pcSum" aria-live="polite">輸入金額後會顯示各卡回饋。</p>
       <ul class="pcopts" id="pcOpts"></ul>
-      <div class="pcbtns"><select id="pcCard" aria-label="記帳用的卡"></select><button type="button" class="pri" id="pcSave">記一筆</button></div>
+      <p class="pcediting" id="pcEditing" hidden>正在修改一筆記錄，改好按「儲存修改」。</p>
+      <div class="pcbtns"><select id="pcCard" aria-label="記帳用的卡"></select><button type="button" id="pcCancel" hidden>取消</button><button type="button" class="pri" id="pcSave">記一筆</button></div>
       <p class="pcstat" id="pcStat" role="status"></p>
       <div id="pcLedger" hidden>
         <h3 style="margin:6px 0 0">記帳</h3>
         <div class="anstat" id="anStat"></div>
         <div class="anb" id="anCaps"></div>
         <details class="cdet"><summary>依類型</summary><div class="anb" id="anCats"></div></details>
+        <details class="cdet"><summary>依天</summary><div class="anb" id="anDays"></div></details>
+        <details class="cdet"><summary>依卡片</summary><div class="anb" id="anCards"></div></details>
+        <details class="cdet"><summary>前 5 大筆</summary><ol class="antop" id="anTop"></ol></details>
+        <p class="pclhint" id="pcHint">點一下記錄可以修改、標記退款或刪除</p>
         <ul class="pcl" id="pcList"></ul>
       </div>
     </div>
@@ -1041,11 +1047,11 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
   try{var sv=JSON.parse(localStorage.getItem(SK)||'{}');ids.forEach(function(k){if(!(k in sv))return;var e=$(k);if(e.type==='checkbox')e.checked=!!sv[k];else e.value=sv[k];});}catch(e){}
   function saveSet(){try{var o={};ids.forEach(function(k){var e=$(k);o[k]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(SK,JSON.stringify(o));}catch(e){}}
 
-  var entries=[];
+  var entries=[], editId=null;
   function used(){
     var u={fb:0,eb:0,edDay:{},edMonth:0,dineMax:{}};
     entries.forEach(function(x){
-      if(x.rfd) return;
+      if(x.rfd||x._id===editId) return;
       u.fb+=x.fb||0; u.eb+=x.eb||0;
       if(x.ed){u.edDay[x.d]=(u.edDay[x.d]||0)+x.ed;u.edMonth+=x.ed;}
       if(x.card==='eco'&&x.cat==='food'){u.dineMax[x.d]=Math.max(u.dineMax[x.d]||0,x.krw);}
@@ -1131,11 +1137,13 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
     if(!col||busy) return;
     var krw=parseInt($('pcKrw').value,10)||0; if(krw<=0){stat.textContent='先輸入金額。';return;}
     var card=$('pcCard').value, o=last&&last.opts.filter(function(x){return x.card===card})[0];
-    var ts=Date.now(), doc={kind:'spend',ts:ts,d:$('pcDay').value,what:($('pcWhat').value||'').slice(0,60),krw:krw,cat:$('pcCat').value,card:card,
+    var old=editId?entries.filter(function(x){return x._id===editId})[0]:null;
+    var ts=old&&old.ts?old.ts:Date.now(), doc={kind:'spend',ts:ts,d:$('pcDay').value,what:($('pcWhat').value||'').slice(0,60),items:($('pcItems').value||'').slice(0,300),krw:krw,cat:$('pcCat').value,card:card,
       twd:Math.round(krw*RULES.fx),rb:o?Math.round(o.rb):0,fb:o?Math.round(o.fb):0,eb:o?Math.round(o.eb):0,ed:o?Math.round(o.ed):0,fee:o?Math.round(krw*RULES.fx*RULES.fee):0,
-      tf:$('pcTf').checked,rfd:false};
+      tf:$('pcTf').checked,rfd:old?!!old.rfd:false};
+    if(old) doc.edited=Date.now();
     busy=true;btn.disabled=true;stat.textContent='存檔中…';
-    try{await col.doc('sp_'+ts).set(doc);stat.textContent='已記下 ₩'+krw.toLocaleString('en-US')+'（'+(CARDN[card]||card)+'）';$('pcKrw').value='';$('pcWhat').value='';$('pcTf').checked=false;picked=false;render();}
+    try{await col.doc(old?editId:'sp_'+ts).set(doc);stat.textContent=(old?'已儲存修改 ₩':'已記下 ₩')+krw.toLocaleString('en-US')+'（'+(CARDN[card]||card)+'）';endEdit();}
     catch(e){stat.textContent='存檔失敗：'+((e&&e.message)||'請再試一次');}
     busy=false;btn.disabled=false;
   });
@@ -1158,25 +1166,73 @@ addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.
     live.forEach(function(x){by[x.cat]=(by[x.cat]||0)+(x.twd||0)}); for(var k in by) mx=Math.max(mx,by[k]);
     Object.keys(CATN).forEach(function(k){if(!by[k])return;var r=bar(CATN[k],by[k],mx||1);r.lastChild.textContent=nt(by[k]);cats.appendChild(r)});
     if(!live.length) cats.appendChild(el('p','pcnote','還沒有記錄。'));
+    /* 依天、依卡片、前 5 大筆 */
+    var DAYS=['出發前','1/2','1/3','1/4','1/5','1/6'], byD={}, byC={}, mxD=0, mxC=0;
+    live.forEach(function(x){byD[x.d]=(byD[x.d]||0)+(x.twd||0);var c=byC[x.card]||(byC[x.card]={t:0,r:0});c.t+=x.twd||0;c.r+=(x.rb||0)-(x.fee||0)});
+    for(var k1 in byD) mxD=Math.max(mxD,byD[k1]); for(var k2 in byC) mxC=Math.max(mxC,byC[k2].t);
+    var ad=$('anDays'); ad.textContent='';
+    DAYS.forEach(function(d){if(!byD[d])return;var r=bar(d,byD[d],mxD||1);r.lastChild.textContent=nt(byD[d]);ad.appendChild(r)});
+    var ac=$('anCards'); ac.textContent='';
+    Object.keys(byC).sort(function(a,b){return byC[b].t-byC[a].t}).forEach(function(c){var r=bar(CARDN[c]||c,byC[c].t,mxC||1);r.lastChild.textContent=nt(byC[c].t)+(c==='cash'||c==='tmoney'?'':'（回饋 '+nt(byC[c].r)+'）');ac.appendChild(r)});
+    var at=$('anTop'); at.textContent='';
+    live.slice().sort(function(a,b){return (b.krw||0)-(a.krw||0)}).slice(0,5).forEach(function(x,i){var li=el('li');li.appendChild(el('span','',(i+1)+'. '+x.d+' '+(x.what||CATN[x.cat]||'')));li.appendChild(el('span','','₩'+(x.krw||0).toLocaleString('en-US')));at.appendChild(li)});
+    [ad,ac].forEach(function(b){if(!b.childNodes.length)b.appendChild(el('p','pcnote','還沒有記錄。'))});
+    $('pcHint').hidden=!entries.length;
+
     var ul=$('pcList'); ul.textContent='';
     if(!entries.length){ul.appendChild(el('li','','還沒記任何一筆。'));return;}
-    entries.forEach(function(x){
-      var li=el('li'), r1=el('div','row');
-      r1.appendChild(el('span','',x.d+'・'+(x.what||CATN[x.cat]||'')+(x.tf?'・退稅':'')+(x.rfd?'（已退款）':'')));
-      r1.appendChild(el('span','','₩'+(x.krw||0).toLocaleString('en-US')));
-      li.appendChild(r1);
-      li.appendChild(el('span','det',(CARDN[x.card]||x.card)+'・'+(CATN[x.cat]||'')+'・回饋 '+nt(x.rb||0)));
+    var dayIdx=function(d){var i=DAYS.indexOf(d);return i<0?99:i};
+    entries.slice().sort(function(a,b){return dayIdx(b.d)-dayIdx(a.d)||(b.ts||0)-(a.ts||0)}).forEach(function(x){
+      var li=el('li',(x._id===openId?'open':'')+(x._id===editId?' editing':'')); li.tabIndex=0;
+      var r1=el('div','row'), left=el('span');
+      left.appendChild(el('b','',x.d)); left.appendChild(el('span','kchip',(KICON[x.cat]||'')+' '+(CATN[x.cat]||'')));
+      left.appendChild(document.createTextNode((x.what||'')+(x.tf?'・退稅':'')+(x.rfd?'（已退款）':'')));
+      r1.appendChild(left); r1.appendChild(el('span','','₩'+(x.krw||0).toLocaleString('en-US'))); li.appendChild(r1);
+      var parts=[(CARDN[x.card]||x.card),'≈ '+nt(x.twd||0)];
+      if(x.card!=='cash'&&x.card!=='tmoney'){
+        var add=[]; if(x.fb) add.push('富邦加碼 '+nt(x.fb)); if(x.eb) add.push('eco 實體加碼 '+nt(x.eb)); if(x.ed) add.push('eco 餐飲加碼 '+nt(x.ed));
+        parts.push('回饋 '+nt(x.rb||0)+(add.length?'（含'+add.join('、')+'）':''));
+        if(x.fee) parts.push('手續費 −'+nt(x.fee));
+        parts.push('淨 '+nt((x.rb||0)-(x.fee||0)));
+      }
+      li.appendChild(el('span','det',parts.join('・')));
+      var it=itemsEl(x.items); if(it) li.appendChild(it);
       var acts=el('div','acts');
+      var ed=el('button','pcedit','修改'); ed.type='button';
+      ed.addEventListener('click',function(){startEdit(x)});
       var rf=el('button','pcrfd'+(x.rfd?' on':''),x.rfd?'已退款':'標記退款'); rf.type='button';
       rf.addEventListener('click',async function(){if(busy)return;busy=true;try{await col.doc(x._id).update({rfd:!x.rfd})}catch(e){stat.textContent='更新失敗'}busy=false;});
       var del=el('button','pcdel','刪除'); del.type='button';
       del.addEventListener('click',async function(){
         if(!del.classList.contains('arm')){del.classList.add('arm');del.textContent='確定刪除';setTimeout(function(){del.classList.remove('arm');del.textContent='刪除'},3000);return;}
-        if(busy)return;busy=true;try{await col.doc(x._id).delete()}catch(e){stat.textContent='刪除失敗'}busy=false;
+        if(busy)return;busy=true;try{await col.doc(x._id).delete();if(editId===x._id)endEdit()}catch(e){stat.textContent='刪除失敗'}busy=false;
       });
-      acts.appendChild(rf);acts.appendChild(del);li.appendChild(acts);ul.appendChild(li);
+      acts.appendChild(ed);acts.appendChild(rf);acts.appendChild(del);li.appendChild(acts);
+      li.addEventListener('click',function(ev){if(ev.target.closest('button,summary,details,a'))return;openId=openId===x._id?null:x._id;li.classList.toggle('open',openId===x._id);[].forEach.call(ul.children,function(o){if(o!==li)o.classList.remove('open')})});
+      li.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target===li){ev.preventDefault();li.click()}});
+      ul.appendChild(li);
     });
   }
+  var KICON={shop:'🛍',food:'🍴',small:'☕',move:'🚕',ticket:'🎫',online:'💻'}, openId=null;
+  function itemsEl(raw){
+    raw=String(raw||'').trim(); if(!raw) return null;
+    var its=raw.split(/[、，\n；;]|,(?!\d{3})/).map(function(t){return t.trim()}).filter(Boolean).map(function(t){var q=t.match(/^(.*?)\s*(₩\s?[\d,]+|[\d,]{3,}\s?(?:원|韓元)?)$/);return q&&q[1]?[q[1],q[2]]:[t,'']});
+    if(its.length<=2) return el('span','pcitems','🧾 '+raw);
+    var d=el('details','pcit'); d.appendChild(el('summary','','🧾 品項 '+its.length+' 項'));
+    var u=el('ul'); its.forEach(function(a){var li=el('li');li.appendChild(el('span','',a[0]));li.appendChild(el('span','',a[1]));u.appendChild(li)}); d.appendChild(u); return d;
+  }
+  function startEdit(x){
+    editId=x._id; $('pcKrw').value=x.krw||''; $('pcCat').value=x.cat||'shop'; $('pcDay').value=x.d||'1/2'; $('pcWhat').value=x.what||''; $('pcItems').value=x.items||''; $('pcTf').checked=!!x.tf;
+    if(x.card==='fubon') $('pcJcb').checked=true;
+    render(); var sel=$('pcCard'); if([].some.call(sel.options,function(o){return o.value===x.card})){sel.value=x.card;picked=true;}
+    btn.textContent='儲存修改'; $('pcCancel').hidden=false; $('pcEditing').hidden=false; renderLedger();
+    $('pcKrw').scrollIntoView({behavior:'smooth',block:'center'}); stat.textContent='';
+  }
+  function endEdit(){
+    editId=null; $('pcKrw').value=''; $('pcWhat').value=''; $('pcItems').value=''; $('pcTf').checked=false; picked=false;
+    btn.textContent='記一筆'; $('pcCancel').hidden=true; $('pcEditing').hidden=true; render(); renderLedger();
+  }
+  $('pcCancel').addEventListener('click',function(){endEdit();stat.textContent='已取消修改'});
 })();
 </script>
 
