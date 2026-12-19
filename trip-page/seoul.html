@@ -384,6 +384,7 @@ details.more .note{margin-top:2px}
       <span class="pill p-ok">演唱會：1/2、1/3 兩場都買了</span>
     </div>
     <div class="cd" id="cd" aria-live="polite"></div>
+    <a class="nextcard" id="nextStep" href="#todo" hidden><span class="nxl">下一步</span><span class="nxt" id="nextTxt"></span><span class="nxd" id="nextDue"></span><span class="nxgo">看待辦 →</span></a>
   </header>
 
   <nav class="days" aria-label="選擇日期">
@@ -504,7 +505,7 @@ details.more .note{margin-top:2px}
         <h3>1/2（六）場 <small>18:00 開演・204 區 C 排 11 號</small></h3>
         <ol class="tt">
           <li class="mv"><span class="t">15:30</span><span class="w">站位依號碼排隊（買座位不用）</span></li>
-          <li class="mv"><span class="t">15:45</span><span class="w">先到 ONU 寄放行李（約 15:00–15:20 到；16:00 起才能入住），15:45 前出發（硬期限）：5 號線孔德轉 AREX → 約 17:08 空港貨物廳舍站，2 號出口前搭<b>官方免費接駁</b>（1/2 場 13:00–18:00，每 10 分一班）<span class="note">買的是座位，行李放飯店再去；14:15 後才離開機場就直接去，見 Day 1 備案</span></span></li>
+          <li class="mv"><span class="t">15:45</span><span class="w"><span class="alertbox"><b>硬期限</b> 15:45 離開 ONU</span>先到 ONU 寄放行李（約 15:00–15:20 到；16:00 起才能入住），15:45 前出發：5 號線孔德轉 AREX → 約 17:08 空港貨物廳舍站，2 號出口前搭<b>官方免費接駁</b>（1/2 場 13:00–18:00，每 10 分一班）<span class="note">買的是座位，行李放飯店再去；14:15 後才離開機場就直接去，見 Day 1 備案</span></span></li>
           <li><span class="t">16:30</span><span class="w">開始入場（對號座也是）</span></li>
           <li class="key"><span class="t">~17:15</span><span class="w">到 INSPIRE（約 17:15–17:30），現場取票後入場（售票處 14:00 開）<span class="note">護照正本＋購票明細</span><span class="warnchip">⚠ 取票只收護照正本</span></span></li>
           <li class="red key"><span class="t">18:00</span><span class="w">開演</span></li>
@@ -586,7 +587,7 @@ details.more .note{margin-top:2px}
     <h2>地圖</h2>
     <div class="mapbar" role="group" aria-label="選擇日期"><button type="button" class="mchip on" data-d="all" aria-pressed="true">全部</button></div>
     <div class="mapbox glass"><div id="leaf" aria-label="行程互動地圖"></div></div>
-    <p class="mapnote">日期按鈕顯示每天行程（含轉乘站和回住宿），右邊「🎉 活動／🛍 購物／🍴 餐廳／☕ 咖啡廳」四個開關可分別顯示或隱藏候選地點。目前縮放下會疊在一起的圖釘合併成一個，右上角紅色數字是合併了幾個，點一下放大；放到最大仍重疊的會散開排列。候選清單每類先列前 3 名推薦（依離 ONU 近、行程期間有開、Naver 評論數排序），其他收在「其他 N 個」裡。點編號或下方清單看時間、說明和 Naver 地圖連結；可用滑鼠滾輪或雙指縮放。虛線只是依時間順序連起來，不是實際路線。1/2、1/3 的演唱會行程只會去其中一天。底圖是 OpenStreetMap 圖磚，只預先下載了行程會去的區域，拖到別處會是空白。座標取自 Naver 地圖（2026/11/28）。</p>
+    <details class="more mapnote"><summary>地圖說明</summary><p class="mapnote">手機上用<b>兩指</b>移動和縮放地圖，單指滑動是捲動頁面。日期按鈕顯示每天行程（含轉乘站和回住宿），右邊「🎉 活動／🛍 購物／🍴 餐廳／☕ 咖啡廳」一次只開一類候選地點，再點一次關閉。目前縮放下會疊在一起的圖釘合併成一個，右上角紅色數字是合併了幾個，點一下放大；放到最大仍重疊的會散開排列。候選清單每類先列前 3 名推薦（依離 ONU 近、行程期間有開、Naver 評論數排序），其他收在「其他 N 個」裡。點編號或下方清單看時間、說明和 Naver 地圖連結；可用滑鼠滾輪或雙指縮放。虛線只是依時間順序連起來，不是實際路線。1/2、1/3 的演唱會行程只會去其中一天。底圖是 OpenStreetMap 圖磚，只預先下載了行程會去的區域，拖到別處會是空白。座標取自 Naver 地圖（2026/11/28）。</p></details>
     <ol class="maplist" id="maplist"></ol>
   </section>
   <section class="block" id="events">
@@ -639,10 +640,10 @@ details.more .note{margin-top:2px}
         <ol class="tt">
           <li class="key"><span class="t">09:20</span><span class="w">台北松山起飛（長榮 BR156）</span></li>
           <li><span class="t">12:50</span><span class="w">抵達金浦，約 13:40 出關<span class="note">已有 SES，走自動通關，免填入境卡（電子入境卡網站維修到 1/6；SES 不能用才填紙本）</span></span></li>
-          <li class="mv"><span class="t">~13:40</span><span class="w">出關後從金浦機場站去 ONU：AREX 13:50 → 孔德轉 5 號線，14:28 到（或 5 號線 13:49 直達，14:35 到）<span class="dur">🕒 約 50 分</span><span class="note">Naver 最快 14:28–14:35 到；行程抓 15:00–15:20 到飯店，多出來的是出關、提行李的緩衝</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>出發</th><th>到 ONU</th><th>路線</th></tr></thead><tbody><tr><td class="mono">13:34</td><td class="mono">14:28</td><td>5 號線 13:42 金浦機場 → 鐘路3街，不用轉車（出關快才趕得上）</td></tr><tr class="pick"><td class="mono">13:40</td><td class="mono">14:28</td><td>AREX 13:50 → 孔德轉 5 號線</td></tr><tr><td class="mono">13:38</td><td class="mono">14:38</td><td>9 號線 → 鷺梁津轉 1 號線</td></tr><tr><td class="mono">13:41</td><td class="mono">14:49</td><td>5 號線 → 喜鵲山轉 2 號線、新道林轉 1 號線</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/15 查詢（1/2 週六班次），12/18 再查 13:40 出發一致；AREX 班次 12/16 已對官方週末時刻表</span></details></span></li><li class="key"><span class="t">15:00–15:20</span><span class="w">到 ONU STAY 益善寄放行李<span class="note">官方入住 16:00 起（Naver 12/19 查），這時先寄行李，散場回來再辦入住；深夜入住方式請先跟飯店確認（網路心得寫櫃台到 21:00，未經官方確認）。沒電梯，行李要提上樓（店主會幫忙）</span></span></li><li class="mv"><span class="t">15:45</span><span class="w"><b>離開飯店的硬期限</b>：5 號線 → 孔德轉 AREX → 空港貨物廳舍站，2 號出口前搭<b>官方免費接駁</b>（1/2 場 13:00–18:00，每 10 分一班）<span class="dur">🕒 約 1h20 到車站</span><span class="note">15:49 搭上 5 號線，約 17:08 到車站，轉接駁約 17:15–17:30 到場</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>ONU 出發</th><th>到貨物廳舍</th><th>路線</th></tr></thead><tbody><tr><td class="mono">15:30</td><td class="mono">16:48</td><td>5 號線 → 孔德轉 AREX 15:54（提早走）</td></tr><tr><td class="mono">15:33</td><td class="mono">17:01</td><td>1 號線 → 首爾站轉 AREX 16:05</td></tr><tr class="pick"><td class="mono">15:49</td><td class="mono">17:08</td><td>5 號線 15:54 → 孔德轉 AREX 16:16</td></tr><tr><td class="mono">15:46</td><td class="mono">17:17</td><td>1 號線 → 首爾站轉 AREX 16:19</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/18 查詢（1/2 週六班次）</span></details></span></li><li class="mv"><span class="t">備案</span><span class="w"><b>14:15 後才離開機場</b>：不回 ONU，直接從金浦去 INSPIRE，行李帶到場館寄放，散場後再回益善 check-in<span class="note">場館寄物需當天現場確認；深夜入住方式請先跟飯店確認</span><details class="ttx"><summary>金浦直接去的班次</summary><div class="tblwrap"><table><thead><tr><th>出發</th><th>到貨物廳舍</th><th>路線</th></tr></thead><tbody><tr class="pick"><td class="mono">14:23</td><td class="mono">15:07</td><td>步行到金浦機場站，AREX 14:33 → 空港貨物廳舍</td></tr><tr><td class="mono">14:15</td><td class="mono">15:23</td><td>9 號線 → 麻谷渡口轉 AREX 14:45</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/18 查詢（1/2 週六班次）</span></details></span></li><li class="key"><span class="t">17:15–17:30</span><span class="w">到 INSPIRE 現場取票、入場（16:30 開始入場）<span class="note">護照正本＋購票明細；取票 18:30 截止</span></span></li>
+          <li class="mv"><span class="t">~13:40</span><span class="w">出關後從金浦機場站去 ONU：AREX 13:50 → 孔德轉 5 號線，14:28 到（或 5 號線 13:49 直達，14:35 到）<span class="dur">🕒 約 50 分</span><span class="note">Naver 最快 14:28–14:35 到；行程抓 15:00–15:20 到飯店，多出來的是出關、提行李的緩衝</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>出發</th><th>到 ONU</th><th>路線</th></tr></thead><tbody><tr><td class="mono">13:34</td><td class="mono">14:28</td><td>5 號線 13:42 金浦機場 → 鐘路3街，不用轉車（出關快才趕得上）</td></tr><tr class="pick"><td class="mono">13:40</td><td class="mono">14:28</td><td>AREX 13:50 → 孔德轉 5 號線</td></tr><tr><td class="mono">13:38</td><td class="mono">14:38</td><td>9 號線 → 鷺梁津轉 1 號線</td></tr><tr><td class="mono">13:41</td><td class="mono">14:49</td><td>5 號線 → 喜鵲山轉 2 號線、新道林轉 1 號線</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/15 查詢（1/2 週六班次），12/18 再查 13:40 出發一致；AREX 班次 12/16 已對官方週末時刻表</span></details></span></li><li class="key"><span class="t">15:00–15:20</span><span class="w">到 ONU STAY 益善寄放行李<span class="note">官方入住 16:00 起（Naver 12/19 查），這時先寄行李，散場回來再辦入住；深夜入住方式請先跟飯店確認（網路心得寫櫃台到 21:00，未經官方確認）。沒電梯，行李要提上樓（店主會幫忙）</span></span></li><li class="mv"><span class="t">15:45</span><span class="w"><span class="alertbox"><b>硬期限</b> 15:45 離開飯店</span>離開飯店：5 號線 → 孔德轉 AREX → 空港貨物廳舍站，2 號出口前搭<b>官方免費接駁</b>（1/2 場 13:00–18:00，每 10 分一班）<span class="dur">🕒 約 1h20 到車站</span><span class="note">15:49 搭上 5 號線，約 17:08 到車站，轉接駁約 17:15–17:30 到場</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>ONU 出發</th><th>到貨物廳舍</th><th>路線</th></tr></thead><tbody><tr><td class="mono">15:30</td><td class="mono">16:48</td><td>5 號線 → 孔德轉 AREX 15:54（提早走）</td></tr><tr><td class="mono">15:33</td><td class="mono">17:01</td><td>1 號線 → 首爾站轉 AREX 16:05</td></tr><tr class="pick"><td class="mono">15:49</td><td class="mono">17:08</td><td>5 號線 15:54 → 孔德轉 AREX 16:16</td></tr><tr><td class="mono">15:46</td><td class="mono">17:17</td><td>1 號線 → 首爾站轉 AREX 16:19</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/18 查詢（1/2 週六班次）</span></details></span></li><li class="mv"><span class="t">備案</span><span class="w"><span class="alertbox"><b>備案門檻</b> 14:15 後才離開機場</span>不回 ONU，直接從金浦去 INSPIRE，行李帶到場館寄放，散場後再回益善 check-in<span class="note">場館寄物需當天現場確認；深夜入住方式請先跟飯店確認</span><details class="ttx"><summary>金浦直接去的班次</summary><div class="tblwrap"><table><thead><tr><th>出發</th><th>到貨物廳舍</th><th>路線</th></tr></thead><tbody><tr class="pick"><td class="mono">14:23</td><td class="mono">15:07</td><td>步行到金浦機場站，AREX 14:33 → 空港貨物廳舍</td></tr><tr><td class="mono">14:15</td><td class="mono">15:23</td><td>9 號線 → 麻谷渡口轉 AREX 14:45</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/18 查詢（1/2 週六班次）</span></details></span></li><li class="key"><span class="t">17:15–17:30</span><span class="w">到 INSPIRE 現場取票、入場（16:30 開始入場）<span class="alertbox"><b>期限</b> 取票 18:30 截止</span><span class="note">護照正本＋購票明細</span></span></li>
           <li class="red key"><span class="t">18:00</span><span class="w">한로로 演唱會<span class="note">204 區 C 排 11 號</span></span></li>
-          <li class="mv"><span class="t">~21:30</span><span class="w"><b class="est">離場搭接駁的最晚估計</b>（不是固定時間）：散場後到 Arena 外搭免費接駁到仁川機場 T2 站<span class="warnchip">⚠ 接駁排隊、人潮無法控制，可能等 30 分以上</span><span class="note">演出約 120 分鐘，含安可約 20:00–20:30 結束；2 樓出場＋排接駁＋車程，到 T2 約 21:00–21:30。<b>期限：免費接駁只開到散場後 1.5 小時（約 21:30–22:00）</b></span></span></li>
-          <li class="mv"><span class="t">~23:05</span><span class="w"><b class="est">抵達 ONU 的最晚估計</b>：T2 搭 AREX <b>21:50</b> → 首爾站轉 1 號線，<b>23:05</b> 到 ONU<span class="dur">🕒 T2 起 1h15</span><span class="note">早到就搭 21:43；晚了還有 22:13、22:40<b>（最後一班全程地鐵，23:54 到）</b>。再晚：T2 B1 機場巴士 6002 22:49 直達鐘路3街，00:22 到 ONU；AREX 末班 23:32 要轉夜間公車，約 01:15 到</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>T2 發車</th><th>到 ONU</th><th>路線</th></tr></thead><tbody><tr><td class="mono">21:16</td><td class="mono">22:45</td><td>AREX → 孔德轉 5 號線（散場快才搭得到）</td></tr><tr><td class="mono">21:43</td><td class="mono">23:08</td><td>AREX → 孔德轉 5 號線</td></tr><tr class="pick"><td class="mono">21:50</td><td class="mono">23:05</td><td>AREX → 首爾站轉 1 號線</td></tr><tr><td class="mono">22:13</td><td class="mono">23:42</td><td>AREX → 孔德轉 5 號線</td></tr><tr><td class="mono">22:40</td><td class="mono">23:54</td><td>AREX → 首爾站轉 1 號線（最晚可接到 ONU 附近）</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/16 查詢（1/2 週六、1/3 週日班次）</span></details></span></li>
+          <li class="mv"><span class="t">~21:30</span><span class="w"><b class="est">離場搭接駁的最晚估計</b>（不是固定時間）：散場後到 Arena 外搭免費接駁到仁川機場 T2 站<span class="warnchip">⚠ 接駁排隊、人潮無法控制，可能等 30 分以上</span><span class="alertbox"><b>期限</b> 免費接駁只開到散場後 1.5 小時（約 21:30–22:00）</span><span class="note">演出約 120 分鐘，含安可約 20:00–20:30 結束；2 樓出場＋排接駁＋車程，到 T2 約 21:00–21:30。</span></span></li>
+          <li class="mv"><span class="t">~23:05</span><span class="w"><b class="est">抵達 ONU 的最晚估計</b>：T2 搭 AREX <b>21:50</b> → 首爾站轉 1 號線，<b>23:05</b> 到 ONU<span class="dur">🕒 T2 起 1h15</span><span class="alertbox"><b>最晚出發</b> T2 22:40 是最後一班全程地鐵（23:54 到 ONU）</span><span class="note">早到就搭 21:43；晚了還有 22:13、22:40（最後一班全程地鐵，23:54 到）。再晚：T2 B1 機場巴士 6002 22:49 直達鐘路3街，00:22 到 ONU；AREX 末班 23:32 要轉夜間公車，約 01:15 到</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>T2 發車</th><th>到 ONU</th><th>路線</th></tr></thead><tbody><tr><td class="mono">21:16</td><td class="mono">22:45</td><td>AREX → 孔德轉 5 號線（散場快才搭得到）</td></tr><tr><td class="mono">21:43</td><td class="mono">23:08</td><td>AREX → 孔德轉 5 號線</td></tr><tr class="pick"><td class="mono">21:50</td><td class="mono">23:05</td><td>AREX → 首爾站轉 1 號線</td></tr><tr><td class="mono">22:13</td><td class="mono">23:42</td><td>AREX → 孔德轉 5 號線</td></tr><tr><td class="mono">22:40</td><td class="mono">23:54</td><td>AREX → 首爾站轉 1 號線（最晚可接到 ONU 附近）</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/16 查詢（1/2 週六、1/3 週日班次）</span></details></span></li>
         </ol>
         <p class="stay">住宿 <b>ONU STAY 益善</b>（敦化門路 61，鐘路3街站約 400 m）；沒電梯，行李要提上樓（店主會幫忙）</p>
       </div>
@@ -654,10 +655,10 @@ details.more .note{margin-top:2px}
         <div class="wx"><span>首爾 1 月平年</span><b class="mono">高 1.6°C／低 −5.8°C</b><span>演唱會日：戶外排隊冷、場內熱</span><span class="wear"><b>穿搭</b>同 1/2 的演唱會穿法（內層要薄、能脫）</span></div>
         <ol class="tt">
           <li class="tbd"><span class="t">上午</span><span class="w">市區自由活動（待定）<span class="warnchip">⚠ 百變怪快閃今天最後一天</span><span class="note">樂天百貨總店 B1「HAPPY DITTO」，見地圖 🎉 活動</span></span></li>
-          <li class="mv"><span class="t">11:03</span><span class="w">（自由參加）想早點去<b>取票／周邊排隊</b>：ONU → 5 號線孔德轉 AREX → 12:23 空港貨物廳舍站，轉官方免費接駁<span class="dur">🕒 1h20</span><span class="note">售票處 13:00 開，取票 17:30 截止</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>ONU 出發</th><th>到貨物廳舍</th><th>路線</th></tr></thead><tbody><tr><td class="mono">10:44</td><td class="mono">12:02</td><td>5 號線孔德轉 AREX 11:08</td></tr><tr class="pick"><td class="mono">11:03</td><td class="mono">12:23</td><td>5 號線孔德轉 AREX 11:31</td></tr><tr><td class="mono">11:29</td><td class="mono">12:46</td><td>5 號線孔德轉 AREX 11:54</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/14 查詢</span></details></span></li>
+          <li class="mv"><span class="t">11:03</span><span class="w">（自由參加）想早點去<b>取票／周邊排隊</b>：ONU → 5 號線孔德轉 AREX → 12:23 空港貨物廳舍站，轉官方免費接駁<span class="dur">🕒 1h20</span><span class="alertbox"><b>期限</b> 取票 17:30 截止</span><span class="note">售票處 13:00 開</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>ONU 出發</th><th>到貨物廳舍</th><th>路線</th></tr></thead><tbody><tr><td class="mono">10:44</td><td class="mono">12:02</td><td>5 號線孔德轉 AREX 11:08</td></tr><tr class="pick"><td class="mono">11:03</td><td class="mono">12:23</td><td>5 號線孔德轉 AREX 11:31</td></tr><tr><td class="mono">11:29</td><td class="mono">12:46</td><td>5 號線孔德轉 AREX 11:54</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/14 查詢</span></details></span></li>
           <li class="mv"><span class="t">14:25 前</span><span class="w">不去排周邊的話：對號座以<b>開演前 1 小時（16:00）到場</b>為原則，14:25 前離開 ONU → 5 號線孔德轉 AREX → 15:42 空港貨物廳舍站，轉接駁<span class="dur">🕒 1h17 到車站</span><span class="note">還沒取票的話要在 17:30 前取完</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>ONU 出發</th><th>到貨物廳舍</th><th>路線</th></tr></thead><tbody><tr><td class="mono">14:20</td><td class="mono">15:50</td><td>1 號線 → 首爾站轉 AREX 14:53</td></tr><tr class="pick"><td class="mono">14:25</td><td class="mono">15:42</td><td>5 號線 → 孔德轉 AREX 14:50</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/18 查詢（1/3 週日班次）</span></details></span></li>
           <li class="red key"><span class="t">17:00</span><span class="w">한로로 演唱會<span class="note">204 區 E 排 5 號</span></span></li>
-          <li class="mv"><span class="t">~20:30</span><span class="w"><b class="est">離場搭接駁的最晚估計</b>（不是固定時間）：散場後到 Arena 外搭免費接駁到仁川機場 T2 站<span class="warnchip">⚠ 接駁排隊、人潮無法控制，可能等 30 分以上</span><span class="note">演出約 120 分鐘，含安可約 19:00–19:30 結束；到 T2 約 20:00–20:30。<b>期限：免費接駁只開到散場後 1.5 小時（約 20:30–21:00）</b></span></span></li>
+          <li class="mv"><span class="t">~20:30</span><span class="w"><b class="est">離場搭接駁的最晚估計</b>（不是固定時間）：散場後到 Arena 外搭免費接駁到仁川機場 T2 站<span class="warnchip">⚠ 接駁排隊、人潮無法控制，可能等 30 分以上</span><span class="alertbox"><b>期限</b> 免費接駁只開到散場後 1.5 小時（約 20:30–21:00）</span><span class="note">演出約 120 分鐘，含安可約 19:00–19:30 結束；到 T2 約 20:00–20:30。</span></span></li>
           <li class="mv"><span class="t">~21:57</span><span class="w"><b class="est">抵達 ONU 的最晚估計</b>：T2 搭 AREX <b>20:33</b> → 孔德轉 5 號線，<b>21:57</b> 到 ONU<span class="dur">🕒 T2 起 1h24</span><span class="note">趕不上就搭 20:55（22:14 到）或 21:07（22:30 到）。再晚：T2 B1 機場巴士 6002 22:49 直達鐘路3街，00:22 到 ONU；AREX 末班 23:32 要轉夜間公車，約 01:15 到</span><details class="ttx"><summary>時刻表</summary><div class="tblwrap"><table><thead><tr><th>T2 發車</th><th>到 ONU</th><th>路線</th></tr></thead><tbody><tr><td class="mono">20:17</td><td class="mono">21:44</td><td>AREX → 孔德轉 5 號線（散場快才搭得到）</td></tr><tr class="pick"><td class="mono">20:33</td><td class="mono">21:57</td><td>AREX → 孔德轉 5 號線</td></tr><tr><td class="mono">20:55</td><td class="mono">22:14</td><td>AREX → 首爾站轉 1 號線</td></tr><tr><td class="mono">21:07</td><td class="mono">22:30</td><td>AREX → 孔德轉 5 號線</td></tr></tbody></table></div><span class="src">Naver 地圖大眾運輸，2026/12/16 查詢（1/2 週六、1/3 週日班次）</span></details></span></li>
         </ol>
         <p class="stay">住宿 <b>ONU STAY 益善</b>。這天要再去現場領一次 1/3 場的票（13:00 開）</p>
@@ -780,6 +781,8 @@ details.more .note{margin-top:2px}
       <div class="pcform">
         <label>金額（韓元）<input id="pcKrw" type="number" inputmode="numeric" min="0" step="100" placeholder="例如 45000"></label>
         <label>類型<select id="pcCat"><option value="shop">店面購物</option><option value="food">餐廳</option><option value="small">便利商店／咖啡</option><option value="move">計程車／交通</option><option value="ticket">門票</option><option value="online">網購／線上預訂</option></select></label>
+        </div>
+      <details class="pcadv"><summary>進階</summary><div class="pcform">
         <label>日期<select id="pcDay"><option>1/2</option><option>1/3</option><option>1/4</option><option>1/5</option><option>1/6</option><option>出發前</option></select></label>
         <label>店家<select id="pcShop"></select></label>
         <label class="wide">店名備註（選「其他」時填店名；指定商店可填分店）<input id="pcWhat" type="text" maxlength="60" placeholder="例如 明洞店、GS25、計程車"></label>
@@ -787,7 +790,7 @@ details.more .note{margin-top:2px}
         <label class="wide" style="flex-direction:row;gap:8px;align-items:center"><input id="pcJcb" type="checkbox" checked style="width:auto"> 這家可以刷 JCB</label>
         <label class="wide" style="flex-direction:row;gap:8px;align-items:center"><input id="pcKShop" type="checkbox" style="width:auto"> 熊本熊指定商店（選店家會自動勾；「其他」的話看備註判斷）</label>
         <label class="wide" style="flex-direction:row;gap:8px;align-items:center"><input id="pcTf" type="checkbox" style="width:auto"> 要到機場退稅（記帳時標記，回國後追蹤入帳）</label>
-      </div>
+      </div></details>
       <details class="cdet"><summary>我的卡片設定</summary>
         <div class="pcset">
           <label><input type="checkbox" id="sFbAuto" checked> 富邦 J 已設富邦帳戶自動扣繳或電子帳單（沒設只有 0.5%）</label>
@@ -801,8 +804,8 @@ details.more .note{margin-top:2px}
       <p class="pcstat" id="pcSum" aria-live="polite">輸入金額後會顯示各卡回饋。</p>
       <ul class="pcopts" id="pcOpts"></ul>
       <p class="pcediting" id="pcEditing" hidden>正在修改一筆記錄，改好按「儲存修改」。</p>
-      <div class="pcbtns"><select id="pcCard" aria-label="記帳用的卡"></select><button type="button" id="pcCancel" hidden>取消</button><button type="button" class="pri" id="pcSave">記一筆</button></div>
       <p class="pcstat" id="pcStat" role="status"></p>
+      <div class="pcbtns"><select id="pcCard" aria-label="記帳用的卡"></select><button type="button" id="pcCancel" hidden>取消</button><button type="button" class="pri" id="pcSave">記一筆</button></div>
       <div id="pcLedger" hidden>
         <h3 style="margin:6px 0 0">記帳</h3>
         <div class="anstat" id="anStat"></div>
@@ -919,7 +922,7 @@ details.more .note{margin-top:2px}
     el.addEventListener('change', function(){
       state[el.id] = el.checked;
       try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
-      if (el.closest('#todoOpen,#todoDone')) setTimeout(sortTodo, 250);
+      if (el.closest('#todoOpen,#todoDone')) todoChanged(el);
     });
   });
   // 手機表格卡片：每格帶上欄名
@@ -945,6 +948,35 @@ details.more .note{margin-top:2px}
     document.getElementById('todoDoneBox').hidden = !n;
   }
   sortTodo();
+  // 勾選後先顯示「已完成・復原」，幾秒後才移到已完成
+  function todoChanged(el){
+    var li=el.closest('li'), old=li.querySelector('.undo'); if(old) old.remove(); clearTimeout(li._t);
+    if(el.checked && li.parentNode===tOpen){
+      var u=document.createElement('span'); u.className='undo'; u.setAttribute('role','status');
+      u.innerHTML='已完成・<button type="button">復原</button>'; li.appendChild(u);
+      u.querySelector('button').addEventListener('click',function(e){e.stopPropagation();el.checked=false;el.dispatchEvent(new Event('change'));});
+      li._t=setTimeout(function(){u.remove();sortTodo();nextStep();},4000);
+    } else { setTimeout(function(){sortTodo();nextStep();},250); }
+    nextStep();
+  }
+  // 整列可點
+  [tOpen,tDone].forEach(function(ul){ if(ul) ul.addEventListener('click',function(e){
+    if(e.target.closest('a,button,input,label,.undo')) return; var li=e.target.closest('li'); if(!li) return;
+    var i=li.querySelector('input'); i.checked=!i.checked; i.dispatchEvent(new Event('change'));
+  });});
+  // 首屏「下一步」：最近到期的未完成待辦
+  function nextStep(){
+    var box=document.getElementById('nextStep'); if(!box) return;
+    var li=tOrder.filter(function(x){return !x.querySelector('input').checked})[0];
+    if(!li){box.hidden=true;return}
+    var lb=li.querySelector('label'), b=lb.querySelector('b'), due=lb.querySelector('.due'), cat=lb.querySelector('.tcat');
+    var t=b?b.textContent:lb.textContent.replace(due?due.textContent:'','').replace(cat?cat.textContent:'','');
+    t=t.trim(); if(t.length>40) t=t.slice(0,40)+'…';
+    document.getElementById('nextTxt').textContent=(cat?cat.textContent+'・':'')+t;
+    document.getElementById('nextDue').textContent=due?due.textContent:'';
+    box.hidden=false;
+  }
+  nextStep();
 
 
   // 花費比例條：滑過或點選顯示金額
@@ -985,9 +1017,9 @@ function show(id,scroll){
   tabLinks.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   planLink.classList.toggle('active',day);day?planLink.setAttribute('aria-current','page'):planLink.removeAttribute('aria-current');
   if(day){lastDay=id;store('seoul-lastday',id);const a=nav.querySelector('a.active');if(a)nav.scrollLeft=a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2}
-  store('seoul-tab',id);
+  store('seoul-tab',id);document.documentElement.classList.toggle('hdr-slim',!day);
   dispatchEvent(new CustomEvent('seoul-tab',{detail:id}));
-  if(scroll){const el=day?nav:document.getElementById(GROUP[id][0]);const top=el.getBoundingClientRect().top+scrollY-16;scrollTo({top:typeof pos[id]==='number'?pos[id]:Math.max(0,top),behavior:'instant'})}
+  if(scroll){if(!day||scroll==='top')scrollTo({top:0,behavior:'instant'});else{const el=document.getElementById(id);const top=el.getBoundingClientRect().top+scrollY-nav.offsetHeight-28;if(scrollY>top)scrollTo({top:Math.max(0,top),behavior:'instant'})}}
 }
 function open(h,scroll){if(h==='plan'){h=defDay()}if(ALIAS[h]){show(ALIAS[h],false);jump(h);return true}if(valid(h)){show(h,scroll);return true}return false}
 const today=()=>{const t=new Date(),m=t.getMonth()+1,d=t.getDate();return(t.getFullYear()===2027&&m===1&&d>=2&&d<=6)?'d'+(d-1):null};
@@ -995,8 +1027,8 @@ const defDay=()=>today()||(isDay(lastDay)?lastDay:'d1');
 const toTop=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
 const go=(id,scroll)=>{history.replaceState(null,'','#'+id);show(id,scroll)};
 dayLinks.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.getAttribute('href').slice(1),true)}));
-tabLinks.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);if(id===cur){toTop();return}go(id,true)}));
-planLink.addEventListener('click',e=>{e.preventDefault();if(isDay(cur)){toTop();return}go(defDay(),true)});
+tabLinks.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);if(id===cur){toTop();return}go(id,'top')}));
+planLink.addEventListener('click',e=>{e.preventDefault();if(isDay(cur)){toTop();return}go(defDay(),'top')});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||nav.contains(a)||bar.contains(a))return;const id=a.getAttribute('href').slice(1);if(valid(id)||ALIAS[id]||id==='plan'){e.preventDefault();history.replaceState(null,'','#'+id);open(id,true)}});
 addEventListener('hashchange',()=>open(location.hash.slice(1),true));
 function step(dir){const i=ORDER.indexOf(cur);if(i<0)return;const j=i+dir;if(j<0||j>=ORDER.length)return;go(ORDER[j],true);
@@ -1024,8 +1056,8 @@ const bar=sec.querySelector('.mapbar');
 Object.entries(DAYS).forEach(([k,[lab,c]])=>{const b=document.createElement('button');b.type='button';b.className='mchip';b.dataset.d=k;b.style.setProperty('--c',c);b.textContent=lab;b.setAttribute('aria-pressed','false');bar.appendChild(b)});
 const cbar=document.createElement('div');cbar.className='mcats';cbar.setAttribute('role','group');cbar.setAttribute('aria-label','顯示候選地點');bar.appendChild(cbar);
 Object.entries(CATS).forEach(([k,[lab,c,e]])=>{const b=document.createElement('button');b.type='button';b.className='mchip mcat';b.dataset.c=k;b.style.setProperty('--c',c);b.textContent=e+' '+lab;b.setAttribute('aria-pressed','false');cbar.appendChild(b)});
-let on={ev:false,shop:false,food:false,cafe:false};try{const v=JSON.parse(localStorage.getItem('seoul-mapcats')||'{}');Object.keys(on).forEach(k=>{if(v[k]===true)on[k]=true})}catch(e){}
-const map=L.map('leaf',{zoomSnap:0.5,minZoom:8,maxZoom:17,maxBounds:[[37.2,126.1],[38.0,127.8]]});
+let on={ev:false,shop:false,food:false,cafe:false};try{const v=JSON.parse(localStorage.getItem('seoul-mapcats')||'{}');const k=Object.keys(on).find(k=>v[k]===true);if(k)on[k]=true}catch(e){}
+const TOUCH=matchMedia('(pointer:coarse)').matches;const map=L.map('leaf',{dragging:!TOUCH,zoomSnap:0.5,minZoom:8,maxZoom:17,maxBounds:[[37.2,126.1],[38.0,127.8]]});
 map.attributionControl.setPrefix(false);
 L.tileLayer('tiles/{z}/{x}/{y}.png',{minZoom:8,maxZoom:17,maxNativeZoom:14,errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',attribution:'地圖 © OpenStreetMap contributors'}).addTo(map);
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1070,7 +1102,7 @@ function render(sel,keep){cur=sel;Object.entries(lines).forEach(([k,g])=>{if(sel
     const top=all.filter(o=>o.r>=0),rest=all.filter(o=>o.r<0);
     const li=(o)=>`<li><button type="button" data-c="${o.x.j}"><span class="no sq" style="background:${c}">${e}</span><span class="nm">${o.r>=0?`<b class="rk">推薦 ${o.r+1}</b> `:''}${esc(o.x.p.n)}<br><small>${esc(o.x.p.it)}</small></span></button></li>`;
     h+=`<li class="sh">${e} ${lab}候選${top.length?'（前 '+top.length+' 名推薦）':''}</li>`+top.map(li).join('');
-    if(rest.length){h+=cexp[k]?rest.map(li).join('')+`<li class="cmore"><button type="button" data-more="${k}">收起其他 ${lab}</button></li>`:`<li class="cmore"><button type="button" data-more="${k}">其他 ${rest.length} 個${lab}候選 ▸</button></li>`}});
+    if(rest.length){h+=cexp[k]?rest.map(li).join('')+`<li class="cmore"><button type="button" data-more="${k}" aria-expanded="true">收起其他${lab}<span class="cnt">${rest.length}</span></button></li>`:`<li class="cmore"><button type="button" data-more="${k}" aria-expanded="false">其他${lab}候選<span class="cnt">${rest.length}</span></button></li>`}});
   list.innerHTML=h;
   bar.querySelectorAll('.mchip[data-d]').forEach(c=>{const a=c.dataset.d===sel;c.classList.toggle('on',a);c.setAttribute('aria-pressed',a)});
   cbar.querySelectorAll('.mcat').forEach(c=>{const a=on[c.dataset.c];c.classList.toggle('on',a);c.setAttribute('aria-pressed',a)});
@@ -1078,13 +1110,120 @@ function render(sel,keep){cur=sel;Object.entries(lines).forEach(([k,g])=>{if(sel
   const b=L.latLngBounds(vis.map(x=>[x.p.lat,x.p.lon]).concat(sel==='all'?citems.filter(x=>on[x.k]).map(x=>[x.p.lat,x.p.lon]):[]));
   draw();if(!keep&&b.isValid())map.fitBounds(b,{padding:[28,28],maxZoom:14});}
 bar.addEventListener('click',e=>{const b=e.target.closest('.mchip');if(!b)return;
-  if(b.dataset.c){on[b.dataset.c]=!on[b.dataset.c];try{localStorage.setItem('seoul-mapcats',JSON.stringify(on))}catch(e){};render(cur,true)}else render(b.dataset.d)});
+  if(b.dataset.c){const k=b.dataset.c,nv=!on[k];Object.keys(on).forEach(x=>on[x]=false);on[k]=nv;try{localStorage.setItem('seoul-mapcats',JSON.stringify(on))}catch(e){};render(cur,true)}else render(b.dataset.d)});
 list.addEventListener('click',e=>{const bc=e.target.closest('button[data-c]');if(bc){focus(citems[+bc.dataset.c]);return}
   const b=e.target.closest('button[data-j]');if(b)focus(items[+b.dataset.j])});
 let first='all';try{const v=localStorage.getItem('seoul-mapday');if(v&&(v==='all'||DAYS[v]))first=v}catch(e){}
 render(first);
 let fitted=!sec.hidden&&sec.offsetWidth>0;
 addEventListener('seoul-tab',e=>{if(e.detail!=='map')return;setTimeout(()=>{map.invalidateSize();if(!fitted){fitted=true;render(cur)}},0)});
+})();
+</script>
+
+<style>
+/* 顯示與操作調整（12/19）：頁首瘦身、日期選中、待辦、展開鈕、小字、警示框、住宿卡片、地圖、外部連結 */
+:root{--muted:#3d3a34}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--muted:#ddd6c8}}
+:root[data-theme="dark"]{--muted:#ddd6c8}
+/* 1 頁首：非行程分頁只留一行 */
+.hdr-slim header.top{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+.hdr-slim header.top h1{order:0;font-size:22px}
+.hdr-slim header.top .toprow{order:1}
+.hdr-slim header.top :is(.eyebrow,.meta,.status,.cd,.nextcard){display:none!important}
+.hdr-slim .wrap{padding-top:14px;gap:22px}
+.nextcard{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 14px;text-decoration:none;color:var(--pencil);background:var(--postit);border:2.5px solid var(--pencil);border-radius:var(--wob2);box-shadow:3px 3px 0 var(--pencil)}
+.nextcard .nxl{font-family:var(--f-display);font-weight:700;font-size:15px;background:var(--pencil);color:var(--paper);border-radius:999px;padding:0 10px}
+.nextcard .nxt{flex:1 1 12em;min-width:0;font-size:16px}
+.nextcard .nxd{font-size:14px;color:var(--red);border:1.5px solid currentColor;border-radius:999px;padding:0 8px;white-space:nowrap}
+.nextcard .nxgo{font-size:14px;color:var(--blue);white-space:nowrap;margin-left:auto}
+/* 3 日期導覽：選中實心＋粗框，其他素色框；演唱會日用 ♪ 標示 */
+nav.days a{border:2px solid var(--rule);background:var(--card)}
+nav.days a.concert{border:2px solid var(--rule)}
+nav.days a.concert small::after{content:" ♪";color:var(--red)}
+nav.days a.active{background:var(--pencil);color:var(--paper);border:3px solid var(--pencil);box-shadow:2px 2px 0 var(--red);transform:none}
+nav.days a.active small,nav.days a.active small::after{color:var(--paper)}
+/* 6 警示框 */
+.alertbox{display:block;margin:6px 0;padding:5px 10px;font-size:15px;line-height:1.45;color:var(--pencil);background:var(--red-soft);border:2px solid var(--red);border-left-width:6px;border-radius:8px}
+.alertbox::before{content:"⚠ ";color:var(--red)}
+.alertbox b{color:var(--red);font-weight:700;margin-right:4px}
+.tt li.mv .w .alertbox{font-size:15px;color:var(--pencil)}
+/* 7 待辦 */
+#todo .checks li{grid-template-columns:36px 1fr;padding:6px 6px;border-radius:10px;cursor:pointer;align-items:center}
+#todo .checks li:hover{background:var(--blue-soft)}
+#todo .checks input{width:30px;height:30px;margin:0}
+#todo .checks input:checked::after{width:14px;height:8px;border-color:var(--muted)}
+#todo .checks input:checked + label{color:var(--muted);text-decoration:none}
+#todo .checks input:checked + label b{text-decoration:line-through 1.5px var(--muted)}
+#todo .due{white-space:normal;font-size:14px;display:inline-block}
+#todo .checks label{min-height:0;min-width:0;overflow-wrap:anywhere}
+#todo .undo{grid-column:2;font-size:15px;color:var(--green)}
+#todo .undo button{font:inherit;color:var(--blue);background:none;border:0;padding:4px 6px;text-decoration:underline;cursor:pointer;min-height:36px}
+/* 8 展開／收合：膠囊＋箭頭＋數量 */
+details:is(.ttx,.more,.tdone,.cdet,.pcadv)>summary{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-body);font-size:15px;line-height:1.3;color:var(--blue);background:var(--card);border:2px solid currentColor;border-radius:999px;padding:4px 14px;min-height:36px;cursor:pointer;list-style:none;overflow-anchor:none}
+details:is(.ttx,.more,.tdone,.cdet,.pcadv)>summary::-webkit-details-marker{display:none}
+details:is(.ttx,.more,.tdone,.cdet,.pcadv)>summary::after{content:"";flex:none;width:0;height:0;border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+details:is(.ttx,.more,.tdone,.cdet,.pcadv)[open]>summary::after{content:"";transform:rotate(90deg)}
+details:is(.ttx,.more,.tdone,.cdet,.pcadv)[open]>summary{margin-bottom:6px}
+.warnchip,.dur{white-space:normal;max-width:100%}
+summary .cnt,#maplist li.cmore .cnt{white-space:nowrap;font-size:13px;line-height:18px;color:var(--pencil);background:var(--blue-soft);border-radius:999px;padding:0 8px}
+#maplist li.cmore button::after{content:"";width:0;height:0;border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}#maplist li.cmore button[aria-expanded="true"]::after{transform:rotate(-90deg)}
+#maplist li.cmore button{display:inline-flex;width:auto;justify-content:center;gap:6px;border:2px solid var(--blue);border-radius:999px;min-height:36px;padding:4px 14px}
+@media (prefers-reduced-motion:reduce){details>summary::after{transition:none}}
+/* 9 小字 */
+.ttx .src,.krw,.pcopts .det,.pcl .det,.opt .omt,.opthint,.dur,.warnchip{font-size:14px}
+.tt .note,.mapnote,.pcnote,.pcstat,.ttx table,.ttx th{font-size:15px}
+.anstat small,.kchip,#maplist .rk,.leaflet-control-attribution{font-size:13px}
+nav.days a small{font-size:12.5px}
+/* 4 住宿：窄版一間一卡 */
+.hfc{display:block;font-size:14px;color:var(--green)}
+.hxp{display:none}
+@media (max-width:640px){
+  #hotel tr.hrow{display:flex!important;flex-direction:column}
+  #hotel tr.hrow td:first-child{order:0}
+  #hotel tr.hrow td:nth-child(6){order:1}
+  #hotel tr.hrow td:nth-child(3){order:2}
+  #hotel tr.hrow td:is(:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7)){order:3}
+  #hotel tr.hrow:not(.xp) td:is(:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7)){display:none}
+  #hotel tr.hrow td:nth-child(6) b,#hotel tr.hrow td:nth-child(6){font-size:17px}
+  .hxp{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font:inherit;font-size:14px;color:var(--blue);background:var(--card);border:2px solid currentColor;border-radius:999px;padding:2px 12px;min-height:36px;cursor:pointer}
+  .hxp::after{content:"";width:0;height:0;border-left:7px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+  tr.xp .hxp::after{transform:rotate(90deg)}
+}
+/* 5 地圖 */
+.leaflet-bar a,.leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:24px}
+details.mapnote{font-size:15px}
+/* 10 試算進階 */
+details.pcadv>.pcform{margin-top:4px}
+/* 11 外部連結 */
+a[target="_blank"]::after{content:"↗";display:inline-block;margin-left:2px;font-size:.8em;text-decoration:none}
+.leaflet-control-attribution a::after{content:none}
+/* 12 底部導覽不遮內容 */
+body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+</style>
+<script>
+(function(){
+  // 4 住宿表：名稱格加免費取消、展開鈕
+  document.querySelectorAll('#hotel .tbl table').forEach(function(t){
+    if(t.querySelectorAll('thead th').length!==7) return;
+    t.querySelectorAll('tbody tr').forEach(function(tr){
+      tr.classList.add('hrow'); var td=tr.children[0];
+      var fc=document.createElement('span'); fc.className='hfc';
+      fc.textContent=tr.classList.contains('hl')?'免費取消到 12/19（六）':'有免費取消方案'; td.appendChild(fc);
+      var b=document.createElement('button'); b.type='button'; b.className='hxp'; b.textContent='位置、每晚、重點'; b.setAttribute('aria-expanded','false');
+      b.addEventListener('click',function(){var on=tr.classList.toggle('xp');b.setAttribute('aria-expanded',on)}); td.appendChild(b);
+    });
+  });
+  // 8 數量標示
+  document.querySelectorAll('details.ttx>summary').forEach(function(s){
+    var n=s.parentNode.querySelectorAll('tbody tr').length; if(!n) return;
+    var c=document.createElement('span'); c.className='cnt'; c.textContent=n+' 班'; s.appendChild(c);
+  });
+  var adv=document.querySelector('details.pcadv>summary');
+  if(adv){var c=document.createElement('span');c.className='cnt';c.textContent=document.querySelectorAll('details.pcadv label').length+' 項';adv.appendChild(c);}
+  // 1 初次載入：依目前分頁決定頁首
+  var h=location.hash.slice(1), t=null; try{t=localStorage.getItem('seoul-tab')}catch(e){}
+  var cur=document.querySelector('nav.tabbar a.active'); 
+  document.documentElement.classList.toggle('hdr-slim', !!cur && cur.getAttribute('href')!=='#plan');
 })();
 </script>
 <script>
