@@ -34,3 +34,12 @@
 - Speech is not transcribed (no speech-to-text installed); say so if narration seems to matter.
 - Never pass cookies, log in, like, comment, follow or save.
 - The same steps were added to the synced threads-ig-extract skill (scripts/ig_reel_frames.sh). That copy may be overwritten by a plugin sync; this section and `tools/ig_reel_frames.sh` are the durable copy.
+
+## Threads posts with a video
+- yt-dlp does not support Threads. Run:
+  `PW=$(npm root -g)/playwright NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt node tools/threads_video_frames.cjs "<post url>" <outDir> [secondsPerFrame=2]`
+  - It opens the public post logged out, takes the main post's `<video>` source, downloads it and tiles frames into `gridNN.jpg` (4×2).
+  - It ends with `STOP=end`, `STOP=no_video`, `STOP=login_wall` or `STOP=error`.
+- Read every grid in order; copy on-screen text word for word with timestamps, then translate to Traditional Chinese. Speech is not transcribed.
+- Never like, reply, follow, repost or save.
+- Also added to the synced threads-ig-extract skill (scripts/threads_video_frames.cjs); this section and `tools/threads_video_frames.cjs` are the durable copy.
