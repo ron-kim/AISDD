@@ -479,6 +479,39 @@ details.more .note{margin-top:2px}
     </div>
   </section>
 
+    <section class="block" id="shop">
+    <h2>購物清單</h2>
+    <p class="sub">想買、想喝的東西依店家列；勾選只存在你這台裝置。</p>
+    <div class="glass pack">
+      <div class="packgrid">
+        <div>
+          <h3>☕ MEGA COFFEE <span class="krw">連鎖，各分店都有</span></h3>
+          <ul class="checks">
+            <li><input type="checkbox" id="s-mega-straw"><label for="s-mega-straw"><b>草莓拿鐵</b> 딸기라떼<span class="note">無咖啡因、草莓果醬；冰塊稀釋後甜度剛好</span></label></li>
+            <li><input type="checkbox" id="s-mega-sweet"><label for="s-mega-sweet"><b>經典地瓜拿鐵</b> 고구마라떼<span class="note">很有飽足感，適合冷天</span></label></li>
+          </ul>
+          <h3>☕ EDIYA COFFEE <span class="krw">連鎖，各分店都有</span></h3>
+          <ul class="checks">
+            <li><input type="checkbox" id="s-ediya-nut"><label for="s-ediya-nut"><b>堅果奶油拿鐵</b> 넛츠크림라떼<span class="note">比一般拿鐵不苦，奶油剛好</span></label></li>
+          </ul>
+        </div>
+        <div>
+          <h3>☕ Brewda Coffee</h3>
+          <ul class="checks">
+            <li><input type="checkbox" id="s-brewda-persim"><label for="s-brewda-persim"><b>奶油紅柿拿鐵</b> 크리미 홍시라떼<span class="note">作者說這趟最驚艷的一杯</span></label></li>
+          </ul>
+          <p class="srcline">最近分店：그랑서울점（鐘閣站 2 號出口約 200 m）<br>平日 06:30–18:30、週六 08:00–16:00，<b>週日公休</b><br>Naver 評論 59 則（未達 300）・<a href="https://map.naver.com/p/entry/place/2050147397" target="_blank" rel="noopener">Naver</a></p>
+          <h3>☕ Starbucks Reserve 光化門</h3>
+          <ul class="checks">
+            <li><input type="checkbox" id="s-sb-straw"><label for="s-sb-straw"><b>草莓拿鐵</b> 딸기라떼<span class="note">無咖啡因、草莓果醬；比 MEGA 甜，香精味較重</span></label></li>
+          </ul>
+          <p class="srcline">光化門站 2 號出口旁<br>平日 07:00、週末 08:00 開，到 22:00<br>Naver 評論 204 則（未達 300）・<a href="https://map.naver.com/p/entry/place/1589255683" target="_blank" rel="noopener">Naver</a></p>
+        </div>
+      </div>
+      <p class="srcline">來源：Threads @by_0807「我的首爾寶藏咖啡清單」（2026/12/19）；營業時間與評論數 Naver 12/19 查；MEGA、EDIYA 菜單未逐店核對</p>
+    </div>
+  </section>
+
   <section class="block" id="flight">
     <h2>航班（已訂・來回 NT$11,950）</h2>
     <p class="sub">長榮航空，台北松山 ⇄ 首爾金浦直飛。兩座都是市區機場，比桃園⇄仁川近很多。</p>
@@ -995,8 +1028,8 @@ const nav=document.querySelector('nav.days'),bar=document.querySelector('nav.tab
 const planLink=bar.querySelector('a[href="#plan"]'),plan=document.getElementById('plan');
 const dayLinks=[...nav.querySelectorAll('a[href^="#d"]')],tabLinks=[...bar.querySelectorAll('a[href^="#"]')].filter(a=>a!==planLink);
 const DAYS=dayLinks.map(a=>a.getAttribute('href').slice(1));
-const GROUP={todo:['todo','flight','pack','weather'],concert:['concert','tickets'],map:['map','events'],hotel:['hotel'],cost:['cost','pay']};
-const ALIAS={flight:'todo',pack:'todo',weather:'todo',tickets:'concert',events:'map',pay:'cost'};
+const GROUP={todo:['todo','flight','pack','shop','weather'],concert:['concert','tickets'],map:['map','events'],hotel:['hotel'],cost:['cost','pay']};
+const ALIAS={flight:'todo',pack:'todo',shop:'todo',weather:'todo',tickets:'concert',events:'map',pay:'cost'};
 const TABS=Object.keys(GROUP),ORDER=DAYS.concat(TABS);
 const isDay=id=>DAYS.includes(id);
 const panels=TABS.flatMap(t=>GROUP[t]).map(id=>document.getElementById(id)).filter(Boolean);
@@ -1201,6 +1234,8 @@ a[target="_blank"]::after{content:"↗";display:inline-block;margin-left:2px;fon
 .srcline{display:block;font-size:14px;color:var(--muted);margin-top:4px}
 .callout details.more,.wx details.more,.opt details.more{margin-top:6px}
 .wx details.more{flex-basis:100%}
+#shop .checks .note{display:block;font-size:14px;color:var(--muted)}
+#shop h3 .krw{font-family:var(--f-body);font-weight:400}
 /* 12 底部導覽不遮內容 */
 body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 </style>
