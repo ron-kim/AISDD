@@ -481,27 +481,27 @@ details.more .note{margin-top:2px}
 
     <section class="block" id="shop">
     <h2>購物清單</h2>
-    <p class="sub">想買、想喝的東西依店家列；勾選只存在你這台裝置。</p>
+    <p class="sub">想買、想喝的東西依店家列；「🔍 附近的…」會打開 Naver 地圖搜尋你所在位置附近的分店。勾選只存在你這台裝置。</p>
     <div class="glass pack">
       <div class="packgrid">
         <div>
-          <h3>☕ MEGA COFFEE <span class="krw">連鎖，各分店都有</span></h3>
+          <h3>☕ MEGA COFFEE <span class="krw">連鎖，各分店都有</span></h3><a class="nsearch" href="https://map.naver.com/p/search/%EB%A9%94%EA%B0%80MGC%EC%BB%A4%ED%94%BC" target="_blank" rel="noopener">🔍 附近的메가MGC커피</a>
           <ul class="checks">
             <li><input type="checkbox" id="s-mega-straw"><label for="s-mega-straw"><b>草莓拿鐵</b> 딸기라떼<span class="note">無咖啡因、草莓果醬；冰塊稀釋後甜度剛好</span></label></li>
             <li><input type="checkbox" id="s-mega-sweet"><label for="s-mega-sweet"><b>經典地瓜拿鐵</b> 고구마라떼<span class="note">很有飽足感，適合冷天</span></label></li>
           </ul>
-          <h3>☕ EDIYA COFFEE <span class="krw">連鎖，各分店都有</span></h3>
+          <h3>☕ EDIYA COFFEE <span class="krw">連鎖，各分店都有</span></h3><a class="nsearch" href="https://map.naver.com/p/search/%EC%9D%B4%EB%94%94%EC%95%BC%EC%BB%A4%ED%94%BC" target="_blank" rel="noopener">🔍 附近的이디야커피</a>
           <ul class="checks">
             <li><input type="checkbox" id="s-ediya-nut"><label for="s-ediya-nut"><b>堅果奶油拿鐵</b> 넛츠크림라떼<span class="note">比一般拿鐵不苦，奶油剛好</span></label></li>
           </ul>
         </div>
         <div>
-          <h3>☕ Brewda Coffee</h3>
+          <h3>☕ Brewda Coffee</h3><a class="nsearch" href="https://map.naver.com/p/search/%EB%B8%8C%EB%A3%A8%EB%8B%A4%EC%BB%A4%ED%94%BC" target="_blank" rel="noopener">🔍 附近的브루다커피</a>
           <ul class="checks">
             <li><input type="checkbox" id="s-brewda-persim"><label for="s-brewda-persim"><b>奶油紅柿拿鐵</b> 크리미 홍시라떼<span class="note">作者說這趟最驚艷的一杯</span></label></li>
           </ul>
           <p class="srcline">最近分店：그랑서울점（鐘閣站 2 號出口約 200 m）<br>平日 06:30–18:30、週六 08:00–16:00，<b>週日公休</b><br>Naver 評論 59 則（未達 300）・<a href="https://map.naver.com/p/entry/place/2050147397" target="_blank" rel="noopener">Naver</a></p>
-          <h3>☕ Starbucks Reserve 光化門</h3>
+          <h3>☕ Starbucks Reserve 光化門</h3><a class="nsearch" href="https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EB%A6%AC%EC%A0%80%EB%B8%8C" target="_blank" rel="noopener">🔍 附近的스타벅스 리저브</a>
           <ul class="checks">
             <li><input type="checkbox" id="s-sb-straw"><label for="s-sb-straw"><b>草莓拿鐵</b> 딸기라떼<span class="note">無咖啡因、草莓果醬；比 MEGA 甜，香精味較重</span></label></li>
           </ul>
@@ -1234,6 +1234,7 @@ a[target="_blank"]::after{content:"↗";display:inline-block;margin-left:2px;fon
 .srcline{display:block;font-size:14px;color:var(--muted);margin-top:4px}
 .callout details.more,.wx details.more,.opt details.more{margin-top:6px}
 .wx details.more{flex-basis:100%}
+#shop .nsearch{display:inline-flex;align-items:center;min-height:36px;margin:2px 0 4px;padding:2px 12px;font-size:15px;color:var(--blue);background:var(--card);border:2px solid currentColor;border-radius:999px;text-decoration:none}
 #shop .checks .note{display:block;font-size:14px;color:var(--muted)}
 #shop h3 .krw{font-family:var(--f-body);font-weight:400}
 /* 12 底部導覽不遮內容 */
