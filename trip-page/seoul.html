@@ -292,6 +292,65 @@ footer ul{margin:0;padding-left:20px}
 .optdots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--pencil);display:block}
 .optdots i.on{background:var(--pencil)}
 .opthint{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 0}
+
+/* v90：地址卡、複製、硬時間、座位卡、進度、日副標、活動標籤、花費小分頁 */
+nav.days a .dsub{display:block;font-size:11.5px;line-height:1.15;color:var(--muted);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+nav.days a.active .dsub{color:inherit}
+.hardcard{display:flex;flex-direction:column;gap:2px;margin-top:4px;padding:10px 14px;text-decoration:none;color:var(--ink,var(--pencil));background:var(--red-soft);border:2.5px solid var(--red);border-radius:var(--wob2);box-shadow:3px 3px 0 var(--red)}
+.hardcard .hl{font-size:14px;color:var(--red);font-weight:700}
+.hardcard .ht{font-size:18px;line-height:1.35}
+.hardcard .ht b{font-family:inherit}
+.hardcard .hc{font-size:16px;color:var(--red)}
+.hardcard::after{content:none!important}
+.hdr-slim header.top .hardcard{display:none!important}
+.seatcard{display:block;width:100%;text-align:left;font:inherit;color:var(--pencil);margin:4px 0 10px;padding:10px 14px;background:var(--postit);border:2.5px solid var(--pencil);border-radius:var(--wob2);box-shadow:3px 3px 0 var(--pencil);cursor:pointer}
+.seatcard small{display:block;font-size:13px;letter-spacing:.12em;color:var(--muted)}
+.seatcard b{display:block;font-size:26px;line-height:1.25}
+.seatcard .sg{display:block;font-size:16px}
+.seatcard .tap{display:block;font-size:13px;color:var(--blue);margin-top:2px}
+.seatsum{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}
+.seatsum li{display:grid;grid-template-columns:44px 1fr;gap:8px;font-size:16px}
+.seatsum li span{color:var(--muted)}
+.prog{margin:4px 0 12px}
+.prog .ptxt{font-size:16px;margin-bottom:4px}
+.prog .pbar{height:12px;border:2px solid var(--pencil);border-radius:8px;background:var(--card);overflow:hidden}
+.prog .pbar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.evtags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.evtags .pill{font-size:14px;white-space:normal}
+.taxigrid{display:grid;gap:12px}
+.taxicard{padding:12px 14px;background:var(--card);border:2.5px solid var(--pencil);border-radius:var(--wob2);box-shadow:3px 3px 0 var(--pencil)}
+.taxicard .tbig{display:block;width:100%;text-align:left;font:inherit;color:var(--pencil);background:none;border:0;padding:0;cursor:pointer}
+.taxicard .zh{display:block;font-size:15px;color:var(--muted)}
+.taxicard .ko{display:block;font-size:21px;font-weight:700;line-height:1.3}
+.taxicard .ad{display:block;font-size:16px}
+.taxicard .fare{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.taxicard .tbtns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.copybtn,.taxicard .tbtns button{min-height:40px;padding:2px 12px;font:inherit;font-size:15px;color:var(--pencil);background:var(--card);border:2px solid var(--pencil);border-radius:var(--wob2);box-shadow:2px 2px 0 var(--pencil);cursor:pointer}
+.copybtn:active,.taxicard .tbtns button:active{transform:translate(2px,2px);box-shadow:none}
+.checks li>details{grid-column:1/-1;min-width:0}
+.kmsg{overflow-wrap:anywhere;white-space:pre-wrap;font-size:16px;line-height:1.55;padding:10px 12px;margin:6px 0;background:var(--card);border:2px dashed var(--pencil);border-radius:10px;-webkit-user-select:text;user-select:text}
+.bigshow{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px 20px calc(28px + env(safe-area-inset-bottom,0px));background:#fff;color:#000;overflow:auto}
+.bigshow p{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.bigshow .bsmsg{font-size:22px;color:#444}
+.bigshow .bsbig{font-size:clamp(30px,10vw,48px);font-weight:700;line-height:1.3}
+.bigshow .bsaddr{font-size:clamp(22px,7vw,34px);line-height:1.4}
+.bigshow .bsx{align-self:flex-start;min-height:48px;padding:6px 18px;font:inherit;font-size:18px;background:#fff;color:#000;border:2.5px solid #000;border-radius:12px}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.subtabs button{min-height:42px;padding:2px 12px;font:inherit;font-size:15px;color:var(--pencil);background:var(--card);border:2px solid var(--pencil);border-radius:var(--wob2);box-shadow:2px 2px 0 var(--pencil);cursor:pointer}
+.subtabs button[aria-selected="true"]{background:var(--postit);transform:rotate(-1.5deg)}
+.bud{display:grid;gap:12px}
+.bud .bstat{font-size:17px}
+.bud .bstat b{font-size:22px}
+.bud .pbar{height:14px;border:2px solid var(--pencil);border-radius:8px;background:var(--card);overflow:hidden}
+.bud .pbar i{display:block;height:100%;width:0;background:var(--green)}
+.bud .pbar.over i{background:var(--red)}
+.bud label{display:flex;flex-direction:column;gap:4px;font-size:15px}
+.bud input{min-height:44px;font:inherit;font-size:17px;padding:4px 10px;border:2px solid var(--pencil);border-radius:8px;background:var(--card);color:var(--pencil);width:100%;box-sizing:border-box}
+.bud .brow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bud .bbtn{justify-self:start}
+.tfl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tfl li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;font-size:16px}
+.tfl input{width:24px;height:24px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -388,20 +447,22 @@ details.more .note{margin-top:2px}
       <span class="pill p-ok">演唱會：1/2、1/3 兩場都買了</span>
     </div>
     <div class="cd" id="cd" aria-live="polite"></div>
+    <a class="hardcard" id="hardCard" href="#d1" hidden><span class="hl">下一個硬時間</span><span class="ht" id="hardTxt"></span><span class="hc mono" id="hardLeft"></span></a>
     <a class="nextcard" id="nextStep" href="#todo" hidden><span class="nxl">下一步</span><span class="nxt" id="nextTxt"></span><span class="nxd" id="nextDue"></span><span class="nxgo">看待辦 →</span></a>
   </header>
 
   <nav class="days" aria-label="選擇日期">
-    <a href="#d1" class="concert"><small>DAY 1<span class="wd">・週六</span></small><span class="mono">1/2</span></a>
-    <a href="#d2" class="concert"><small>DAY 2<span class="wd">・週日</span></small><span class="mono">1/3</span></a>
-    <a href="#d3"><small>DAY 3<span class="wd">・週一</span></small><span class="mono">1/4</span></a>
-    <a href="#d4"><small>DAY 4<span class="wd">・週二</span></small><span class="mono">1/5</span></a>
-    <a href="#d5"><small>DAY 5<span class="wd">・週三</span></small><span class="mono">1/6</span></a>
+    <a href="#d1" class="concert"><small>DAY 1<span class="wd">・週六</span></small><span class="mono">1/2</span><span class="dsub">演唱會①</span></a>
+    <a href="#d2" class="concert"><small>DAY 2<span class="wd">・週日</span></small><span class="mono">1/3</span><span class="dsub">演唱會②</span></a>
+    <a href="#d3"><small>DAY 3<span class="wd">・週一</span></small><span class="mono">1/4</span><span class="dsub">待選</span></a>
+    <a href="#d4"><small>DAY 4<span class="wd">・週二</span></small><span class="mono">1/5</span><span class="dsub">待選</span></a>
+    <a href="#d5"><small>DAY 5<span class="wd">・週三</span></small><span class="mono">1/6</span><span class="dsub">回程</span></a>
   </nav>
 
   <section class="block" id="todo">
     <div class="todo">
       <h2>出發前待辦</h2>
+      <div class="prog" id="progTodo"><div class="ptxt"></div><div class="pbar" role="progressbar" aria-label="待辦進度"><i></i></div></div>
       <p class="sub" style="color:var(--ink)">勾選只存在你這台裝置。</p>
       <h3>依期限排序</h3>
       <p class="sub" style="color:var(--ink)">只列未完成，完成的收在最下面。</p>
@@ -413,7 +474,10 @@ details.more .note{margin-top:2px}
         <li><input type="checkbox" id="c-f-hotel"><label for="c-f-hotel"><span class="tcat">住宿</span><b>選方案 F：訂江陵住宿一晚</b>（1/4）：江陵站或中央市場附近，不要住海邊（隔天一早出發）<span class="due">選 F 才要</span></label></li>
         <li><input type="checkbox" id="c-f-ktx"><label for="c-f-ktx"><span class="tcat">交通</span><b>選方案 F：訂 KTX</b>：1/4 清涼里→江陵、1/5 珍富→首爾<span class="due">選 F 才要</span></label></li>
         <li><input type="checkbox" id="c-f-cable"><label for="c-f-cable"><span class="tcat">票券</span><b>查 1 月線上纜車票</b>：目前只看到到 12/31 的版本，不要買錯；線上票只省售票排隊<span class="due">選 F 才要</span></label></li>
-        <li><input type="checkbox" id="c-onu-ask"><label for="c-onu-ask"><span class="tcat">住宿</span><b>跟 ONU 確認</b>：1/2 深夜入住方式；選 F 的話 1/4–1/5 大行李寄放<span class="due">出發前</span></label></li>
+        <li><input type="checkbox" id="c-onu-ask"><label for="c-onu-ask"><span class="tcat">住宿</span><b>跟 ONU 確認</b>：1/2 深夜入住方式；選 F 的話 1/4–1/5 大行李寄放<span class="due">出發前</span></label><details class="more"><summary>韓文詢問文</summary><p class="kmsg" id="msgOnu">안녕하세요. 1월 2일부터 6일까지 4박 예약한 손님입니다. 몇 가지 여쭤봐도 될까요?
+1. 1월 2일 오후 3시쯤 도착해서 짐만 먼저 맡기고 나갔다가, 밤 11시쯤 돌아와서 체크인해도 될까요? 늦은 체크인 방법(키 또는 비밀번호)을 알려 주세요.
+2. 1월 4일에 1박 여행을 다녀오려고 하는데, 그동안 큰 캐리어를 방에 두고 가도 될까요?
+감사합니다.</p><button type="button" class="copybtn" data-copy="msgOnu">複製詢問文</button><p class="srcline">第 2 點只有選方案 F 才要問；不用就刪掉</p></details></li>
         <li><input type="checkbox" id="c-arrival" checked><label for="c-arrival"><span class="tcat">證件</span>入境卡：<b>已有 SES，走自動通關免填</b>。電子入境卡網站維修到 2027/1/6，萬一 SES 閘門不能用，就到入境審查前拿紙本入境卡填（帶筆，ONU STAY 韓文地址和電話先存在手機）<span class="due">出發前確認 SES 還在有效期內</span></label></li>
         <li><input type="checkbox" id="c-nolid"><label for="c-nolid"><span class="tcat">演唱會</span>NOL World 帳號完成 <b>Verified Member</b> 護照驗證，英文姓名和護照一致<span class="due">出發前</span></label></li>
         <li><input type="checkbox" id="c-proof"><label for="c-proof"><span class="tcat">演唱會</span>確認購票明細能在 App／網頁開出來（現場取票<b>不收截圖</b>）<span class="due">出發前</span></label></li>
@@ -433,6 +497,7 @@ details.more .note{margin-top:2px}
 
   <section class="block" id="pack">
     <h2>行李清單</h2>
+    <div class="prog" id="progPack"><div class="ptxt"></div><div class="pbar" role="progressbar" aria-label="打包進度"><i></i></div></div>
     <p class="sub">依 1 月初首爾（平均高溫 1.6°C、低溫 −5.8°C）和演唱會整理。勾選只存在你這台裝置。</p>
     <div class="glass pack">
       <div class="packgrid">
@@ -543,7 +608,9 @@ details.more .note{margin-top:2px}
     <div class="callout glass"><b>한로로 5th 〔물음표〕</b> 1/2（六）18:00、1/3（日）17:00・NAVER Arena at INSPIRE<details class="more"><summary>詳細</summary><ul class="bul"><li>約 120 分鐘</li><li>場館在仁川永宗島</li><li>站位與 2 樓 ₩143,000、3 樓 ₩132,000</li><li>每場每人限 4 張，普遍級</li></ul></details></div>
     <div class="show">
       <div class="track glass">
-        <h3>1/2（六）場 <small>18:00 開演・204 區 C 排 11 號</small></h3>
+        <h3>1/2（六）場 <small>18:00 開演</small></h3>
+        <button type="button" class="seatcard" data-big="좌석|204구역 C열 11번|2층 W1 GATE · 1월 2일 18:00"><small>SEAT</small><b>204 區 C 排 11 號</b><span class="sg">2 樓對號座・W1 GATE</span><span class="tap">點一下放大給工作人員看</span></button>
+        <ul class="seatsum"><li><span>出發</span>15:45 離開 ONU（硬期限）</li><li><span>取票</span>14:00 起，18:30 截止</li><li><span>散場</span>~20:00，接駁到 T2 站</li></ul>
         <ol class="tt">
           <li class="mv"><span class="t">15:30</span><span class="w">站位依號碼排隊（買座位不用）</span></li>
           <li class="mv"><span class="t">15:45</span><span class="w"><span class="alertbox"><b>硬期限</b> 15:45 離開 ONU</span>寄放行李後出發，約 17:08 到空港貨物廳舍站<span class="note">約 15:00–15:20 到 ONU，16:00 起才能入住；5 號線孔德轉 AREX → 空港貨物廳舍站；2 號出口前搭官方免費接駁（1/2 場 13:00–18:00，每 10 分一班）；買的是座位，行李放飯店再去；14:15 後才離開機場就直接去，見 Day 1 備案</span></span></li>
@@ -555,7 +622,9 @@ details.more .note{margin-top:2px}
         </ol>
       </div>
       <div class="track glass">
-        <h3>1/3（日）場 <small>17:00 開演・204 區 E 排 5 號</small></h3>
+        <h3>1/3（日）場 <small>17:00 開演</small></h3>
+        <button type="button" class="seatcard" data-big="좌석|204구역 E열 5번|2층 W1 GATE · 1월 3일 17:00"><small>SEAT</small><b>204 區 E 排 5 號</b><span class="sg">2 樓對號座・W1 GATE</span><span class="tap">點一下放大給工作人員看</span></button>
+        <ul class="seatsum"><li><span>出發</span>14:25 前離開 ONU（排周邊 11:03）</li><li><span>取票</span>13:00 起，17:30 截止</li><li><span>散場</span>~19:00，接駁到 T2 站</li></ul>
         <ol class="tt">
           <li class="mv"><span class="t">11:03</span><span class="w">排周邊才這麼早：ONU 出發，12:23 到空港貨物廳舍站<span class="note">不排周邊就 14:25 前出發；鐘路3街 5 號線 → 孔德轉 AREX → 空港貨物廳舍站；2 號出口前搭官方免費接駁（1/3 場 12:00–17:00，每 10 分一班）</span></span></li>
           <li class="key"><span class="t">13:00</span><span class="w">售票處開放，現場取票<span class="note">護照正本＋購票明細</span><span class="warnchip">⚠ 取票只收護照正本</span></span></li>
@@ -631,12 +700,28 @@ details.more .note{margin-top:2px}
     <details class="more mapnote"><summary>地圖說明</summary><p class="mapnote">手機上用<b>兩指</b>移動和縮放地圖，單指滑動是捲動頁面。日期按鈕顯示每天行程（含轉乘站和回住宿），右邊「🎉 活動／🛍 購物／🍴 餐廳／☕ 咖啡廳」一次只開一類候選地點，再點一次關閉。目前縮放下會疊在一起的圖釘合併成一個，右上角紅色數字是合併了幾個，點一下放大；放到最大仍重疊的會散開排列。候選清單每類先列前 3 名推薦（依離 ONU 近、行程期間有開、Naver 評論數排序），其他收在「其他 N 個」裡。點編號或下方清單看時間、說明和 Naver 地圖連結；可用滑鼠滾輪或雙指縮放。虛線只是依時間順序連起來，不是實際路線。1/2、1/3 的演唱會行程只會去其中一天。底圖是 OpenStreetMap 圖磚，只預先下載了行程會去的區域，拖到別處會是空白。座標取自 Naver 地圖（2026/11/28）。</p></details>
     <ol class="maplist" id="maplist"></ol>
   </section>
+  <section class="block" id="taxi">
+    <h2>計程車地址卡</h2>
+    <p class="sub">點卡片放大成韓文大字，直接給司機看。</p>
+    <div class="taxigrid">
+      <div class="taxicard"><button type="button" class="tbig" data-big="이 주소로 가 주세요|온유스테이 익선|서울 종로구 돈화문로 61"><span class="zh">ONU STAY 益善（住宿）</span><span class="ko">온유스테이 익선</span><span class="ad">서울 종로구 돈화문로 61</span><span class="fare">鐘路3街站附近</span></button><div class="tbtns"><button type="button" data-big="이 주소로 가 주세요|온유스테이 익선|서울 종로구 돈화문로 61">放大給司機看</button><button type="button" data-copytext="온유스테이 익선 서울 종로구 돈화문로 61">複製地址</button></div></div>
+      <div class="taxicard"><button type="button" class="tbig" data-big="이 주소로 가 주세요|김포국제공항 국제선|서울 강서구 하늘길 38"><span class="zh">金浦機場 國際線（1/6 回程）</span><span class="ko">김포국제공항 국제선</span><span class="ad">서울 강서구 하늘길 38</span></button><div class="tbtns"><button type="button" data-big="이 주소로 가 주세요|김포국제공항 국제선|서울 강서구 하늘길 38">放大給司機看</button><button type="button" data-copytext="김포국제공항 국제선 서울 강서구 하늘길 38">複製地址</button></div></div>
+    </div>
+    <details class="more"><summary>方案 F 用（4 張）</summary><div class="taxigrid">
+      <div class="taxicard"><button type="button" class="tbig" data-big="이 주소로 가 주세요|강릉역|강원 강릉시 용지로 176"><span class="zh">江陵站</span><span class="ko">강릉역</span><span class="ad">강원 강릉시 용지로 176</span></button><div class="tbtns"><button type="button" data-big="이 주소로 가 주세요|강릉역|강원 강릉시 용지로 176">放大給司機看</button><button type="button" data-copytext="강릉역 강원 강릉시 용지로 176">複製地址</button></div></div>
+      <div class="taxicard"><button type="button" class="tbig" data-big="이 주소로 가 주세요|강릉 안목 커피거리|강원 강릉시 창해로14번길 20-1"><span class="zh">安木咖啡街</span><span class="ko">강릉 안목 커피거리</span><span class="ad">강원 강릉시 창해로14번길 20-1</span></button><div class="tbtns"><button type="button" data-big="이 주소로 가 주세요|강릉 안목 커피거리|강원 강릉시 창해로14번길 20-1">放大給司機看</button><button type="button" data-copytext="강릉 안목 커피거리 강원 강릉시 창해로14번길 20-1">複製地址</button></div></div>
+      <div class="taxicard"><button type="button" class="tbig" data-big="이 주소로 가 주세요|용평리조트 드래곤플라자|강원 평창군 대관령면 올림픽로 715"><span class="zh">龍平 Dragon Plaza（纜車）</span><span class="ko">용평리조트 드래곤플라자</span><span class="ad">강원 평창군 대관령면 올림픽로 715</span><span class="fare">江陵出發約 35 分，約 ₩37,000–45,000</span></button><div class="tbtns"><button type="button" data-big="이 주소로 가 주세요|용평리조트 드래곤플라자|강원 평창군 대관령면 올림픽로 715">放大給司機看</button><button type="button" data-copytext="용평리조트 드래곤플라자 강원 평창군 대관령면 올림픽로 715">複製地址</button></div></div>
+      <div class="taxicard"><button type="button" class="tbig" data-big="이 주소로 가 주세요|진부(오대산)역|강원 평창군 진부면 송정길 120"><span class="zh">珍富（五台山）站</span><span class="ko">진부(오대산)역</span><span class="ad">강원 평창군 진부면 송정길 120</span><span class="fare">龍平出發約 ₩15,000–23,000；趕 11:40 KTX</span></button><div class="tbtns"><button type="button" data-big="이 주소로 가 주세요|진부(오대산)역|강원 평창군 진부면 송정길 120">放大給司機看</button><button type="button" data-copytext="진부(오대산)역 강원 평창군 진부면 송정길 120">複製地址</button></div></div>
+    </div></details>
+    <p class="srcline">地址：Naver 地點頁（12/20 查）；車資是方案 F 卡片的預估</p>
+  </section>
   <section class="block" id="events">
     <h2>活動</h2>
     <p class="sub">行程期間（1/2–1/6）有在辦的冬季活動，多數免費。日期以主辦公告為準。</p>
     <div class="show">
       <div class="track glass">
         <h3>首爾燈節 서울빛초롱축제 <small>清溪川</small></h3>
+        <div class="evtags"><span class="pill p-ok">行程期間都有・到 1/31</span><span class="pill p-wait">適合 1/4、1/5 晚上</span></div>
         <ol class="tt">
           <li><span class="t">期間</span><span class="w">至 2027/1/31，1/2–1/6 都在期間內<span class="note">2026/12/11（五）開幕；日期與時間是首爾觀光財團的事業介紹；節慶官網只寫「預定 12 月」，細節開幕前公布</span></span></li>
           <li class="key"><span class="t">時間</span><span class="w">每天 18:00–23:00</span></li>
@@ -647,6 +732,7 @@ details.more .note{margin-top:2px}
       </div>
       <div class="track glass">
         <h3>石村湖燈光節 석촌호수 루미나리에 <small>蠶室</small></h3>
+        <div class="evtags"><span class="pill p-ok">行程期間都有・到 2/28</span><span class="pill p-wait">要專程去・地鐵約 40 分</span></div>
         <ol class="tt">
           <li><span class="t">期間</span><span class="w">2026/10/30 – 2027/2/28</span></li>
           <li class="key"><span class="t">時間</span><span class="w">每天 17:30–22:30</span></li>
@@ -657,14 +743,17 @@ details.more .note{margin-top:2px}
       </div>
       <div class="track glass">
         <h3>首爾之光 光化門 서울라이트 광화문（＋光化門市集） <small>光化門廣場</small></h3>
+        <div class="evtags"><span class="pill p-ok">行程期間都有・到 1/10</span><span class="pill p-wait">適合 1/5 晚上・和燈節同一趟</span></div>
         <ol class="tt"><li><span class="t">期間</span><span class="w">到 <b>1/10</b>；市集週日–週四 17:30–22:00、週五六到 22:30<span class="note">燈光 18:00 起（官網寫到 23:00）；1/5（二）市集 22:00 關；展期 2026/12/11 起；主題「윤슬：시간의 수면」（波光：時間的水面）；廣場上的燈光裝置「빛의 여정」（光之旅程，4 區）和民眾參與程式到 1/10 都在</span></span></li><li class="key"><span class="t">外牆秀</span><span class="w">只到 <b>1/3（日）</b>，18:00–22:30 每半小時一場<span class="note">每場約 27 分鐘；6 部作品輪播（序曲「빛의 교대」等）；廣場北端月臺前有觀眾席</span></span></li><li><span class="t">地點</span><span class="w">5 號線光化門站 7 號出口（經海駝廣場通道）、或 3 號線景福宮站 6 號出口<span class="note">和清溪川燈節起點（清溪廣場）相連，可一起逛；免費</span></span></li><li class="tbd"><span class="t">建議</span><span class="w">外牆秀只到 1/3，兩晚都在看演唱會，看不到；1/4–1/5 晚上廣場燈光、市集跟燈節都還在</span></li><li><span class="t">連結</span><span class="w"><a href="https://www.seoullightgwanghwamun.com/ko/about/overview" target="_blank" rel="noopener">官網：活動概要</a>、<a href="https://www.seoullightgwanghwamun.com/ko/facade/program" target="_blank" rel="noopener">外牆秀場次</a>、<a href="https://www.seoullightgwanghwamun.com/ko/about/directions" target="_blank" rel="noopener">交通</a></span></li></ol>
       </div>
       <div class="track glass">
         <h3>首爾廣場溜冰場 서울광장 스케이트장 <small>市廳</small></h3>
+        <div class="evtags"><span class="pill p-ok">行程期間都有・到 2/9</span><span class="pill p-wait">適合 1/6 退房後</span></div>
         <ol class="tt"><li><span class="t">期間</span><span class="w">2026/12/18 – <b>2027/2/9</b>（首爾市公告）</span></li><li class="key"><span class="t">時間</span><span class="w">週日–週四 10:00–21:30，週五六到隔天 00:30<span class="note">Naver 預約每週一 10:00 開下週場次，也可現場買</span></span></li><li><span class="t">門票</span><span class="w"><b>₩1,000</b>／1 小時（含冰鞋、安全帽、護膝）<span class="note">1・2 號線市廳站</span></span></li><li><span class="t">連結</span><span class="w"><a href="https://news.seoul.go.kr/culture/archives/531226" target="_blank" rel="noopener">首爾市公告</a></span></li></ol>
       </div>
       <div class="track glass">
         <h3>樂天城聖誕市集 롯데타운 크리스마스 마켓 <small>蠶室</small></h3>
+        <div class="evtags"><span class="pill p-todo">行程中結束・到 1/3</span><span class="pill p-todo">兩天都是演唱會，排不進</span></div>
         <ol class="tt"><li><span class="t">期間</span><span class="w">2026/11/19 – <b>2027/1/3</b>（新聞稿）<span class="note">地點是蠶室 World Park 戶外草坪（樂天世界塔旁）</span></span></li><li class="key"><span class="t">時間</span><span class="w">11:30–22:00（部落格整理，官方未見）</span></li><li><span class="t">預約</span><span class="w"><b>入場不用預約</b>；要預約的是 2 樓旋轉木馬：在市集店家合計消費滿 ₩20,000，拿收據到機台預約<span class="note">貼文說「沒預約進不去」應是指旋轉木馬或休息室</span></span></li><li class="tbd"><span class="t">建議</span><span class="w">只到 1/3，兩天都要去演唱會，時間排不進去；石村湖燈光節在同一區，到 2/28</span></li><li><span class="t">連結</span><span class="w"><a href="https://www.koreancenter.or.kr/news/articleView.html?idxno=1436227" target="_blank" rel="noopener">開幕新聞（11/19）</a></span></li></ol>
       </div>
     </div>
@@ -799,7 +888,9 @@ details.more .note{margin-top:2px}
 
 
   <section class="block" id="pay">
-    <h2>付款與回饋</h2>
+    <h2>刷卡與花費</h2>
+    <div class="subtabs" role="tablist" aria-label="花費小分頁"><button type="button" role="tab" data-sub="calc" aria-selected="true">試算・記帳</button><button type="button" role="tab" data-sub="quick" aria-selected="false">刷哪張</button><button type="button" role="tab" data-sub="budget" aria-selected="false">預算・退稅</button><button type="button" role="tab" data-sub="cost" aria-selected="false">花費分析</button></div>
+    <div class="subp" data-sub="calc">
     <h3>刷卡試算・記帳</h3>
     <div class="pc glass" id="pc">
       <p class="pcnote">輸入金額和類型，看刷哪張卡回饋最多；「記一筆」會自動扣加碼上限</p><details class="more"><summary>詳細</summary><ul class="bul"><li>規則照各卡最新條款（最後查核 12/18），12/30 再查 2027 年版</li><li>記帳只有你自己看得到</li><li>要在 claude.ai 開這頁才能存</li></ul></details>
@@ -843,6 +934,8 @@ details.more .note{margin-top:2px}
         <ul class="pcl" id="pcList"></ul>
       </div>
     </div>
+    </div>
+    <div class="subp" data-sub="quick" hidden>
     <h3>刷哪張（速查）</h3>
     <div class="tblwrap"><table class="ctable">
       <thead><tr><th>情況</th><th>刷什麼</th><th>條款（最後查核日）</th></tr></thead>
@@ -874,6 +967,23 @@ details.more .note{margin-top:2px}
         <li><b>星展 eco（Mastercard）</b>：2027 年 1 月條款未查到（11/24 查），12/30 再查。</li>
       </ul>
     </details>
+    </div>
+    <div class="subp" data-sub="budget" hidden>
+      <div class="bud glass pc">
+        <h3>現場預算</h3>
+        <p class="bstat" id="budStat">還沒設定預算</p>
+        <div class="pbar" id="budBar" role="progressbar" aria-label="預算使用"><i></i></div>
+        <div class="brow"><label>預算上限（台幣）<input id="budCap" type="number" inputmode="numeric" min="0" step="500" placeholder="例如 15000"></label><button type="button" class="copybtn bbtn" id="budSet" style="align-self:end">套用</button></div>
+        <p class="srcline">只算「記一筆」的現場花費；機票、住宿、門票是預付，不算在內。預算存在這台裝置</p>
+        <h3>匯率換算</h3>
+        <div class="brow"><label>韓元 ₩<input id="fxKrw" type="number" inputmode="numeric" min="0" step="100" placeholder="例如 45000"></label><label>約台幣 NT$<input id="fxTwd" type="number" inputmode="numeric" min="0" step="10"></label></div>
+        <label>匯率（1 韓元 ≈ NT$）<input id="fxRate" type="number" inputmode="decimal" min="0" step="0.0001" placeholder="0.0244"></label>
+        <p class="srcline">只用在這個換算；試算和記帳固定用 0.0244</p>
+        <h3>退稅追蹤</h3>
+        <p class="pcnote">記帳時勾「要到機場退稅」的紀錄會列在這裡；回國入帳後勾起來</p>
+        <ul class="tfl" id="tfList"><li>還沒有要退稅的紀錄</li></ul>
+      </div>
+    </div>
   </section>
   <section class="block" id="cost">
     <h2>花費分析</h2>
@@ -1001,7 +1111,7 @@ details.more .note{margin-top:2px}
   }
   // 整列可點
   [tOpen,tDone].forEach(function(ul){ if(ul) ul.addEventListener('click',function(e){
-    if(e.target.closest('a,button,input,label,.undo')) return; var li=e.target.closest('li'); if(!li) return;
+    if(e.target.closest('a,button,input,label,.undo,details')) return; var li=e.target.closest('li'); if(!li) return;
     var i=li.querySelector('input'); i.checked=!i.checked; i.dispatchEvent(new Event('change'));
   });});
   // 首屏「下一步」：最近到期的未完成待辦
@@ -1029,14 +1139,101 @@ details.more .note{margin-top:2px}
 </script>
 
 <script>
+/* v90：複製、放大卡、硬時間、進度、花費小分頁、預算 */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function copyText(t,btn){
+    var o=btn.textContent;
+    var done=function(){btn.textContent='已複製';setTimeout(function(){btn.textContent=o},1600)};
+    var fb=function(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();if(ok)done();else{btn.textContent='請長按文字複製';setTimeout(function(){btn.textContent=o},2500)}};
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb);return}}catch(e){}
+    fb();
+  }
+  function big(spec){
+    var parts=spec.split('|'),d=document.createElement('div');d.className='bigshow';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('data-noswipe','');
+    [['bsmsg',parts[0]],['bsbig',parts[1]],['bsaddr',parts[2]]].forEach(function(x){if(!x[1])return;var p=document.createElement('p');p.className=x[0];p.textContent=x[1];d.appendChild(p)});
+    var x=document.createElement('button');x.type='button';x.className='bsx';x.textContent='關閉';d.appendChild(x);
+    var prev=document.activeElement;
+    function close(){d.remove();document.removeEventListener('keydown',k);if(prev&&prev.focus)prev.focus()}
+    function k(e){if(e.key==='Escape')close()}
+    d.addEventListener('click',close);document.addEventListener('keydown',k);document.body.appendChild(d);x.focus();
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-copy],[data-copytext],[data-big]');if(!b)return;
+    e.preventDefault();e.stopPropagation();
+    if(b.dataset.big){big(b.dataset.big);return}
+    var t=b.dataset.copytext||(($(b.dataset.copy)||{}).textContent||'');copyText(t,b);
+  },true);
+
+  /* 硬時間：韓國時間 */
+  var HARD=[['2027-01-02T15:45','d1','<b>15:45</b> 離開 ONU 去 INSPIRE'],['2027-01-02T18:30','d1','<b>18:30</b> INSPIRE 取票截止'],['2027-01-02T21:30','d1','<b>~21:30</b> 搭上接駁到 T2（最晚估計）'],
+    ['2027-01-03T14:25','d2','<b>14:25</b> 不排周邊：離開 ONU'],['2027-01-03T17:30','d2','<b>17:30</b> INSPIRE 取票截止'],['2027-01-03T20:30','d2','<b>~20:30</b> 搭上接駁到 T2（最晚估計）'],
+    ['2027-01-06T11:00','d5','<b>11:00</b> 退房，行李寄放'],['2027-01-06T17:32','d5','<b>17:32</b> 取行李出發去金浦'],['2027-01-06T20:15','d5','<b>20:15</b> BR155 金浦起飛']];
+  var start=Date.parse('2027-01-02T00:00:00+09:00');
+  function hard(){
+    var box=$('hardCard'),cd=$('cd');if(!box)return;var now=Date.now();
+    var nx=null;for(var i=0;i<HARD.length;i++){var t=Date.parse(HARD[i][0]+':00+09:00');if(t>now){nx=[t].concat(HARD[i]);break}}
+    if(now<start||!nx){box.hidden=true;if(now>=start&&cd)cd.hidden=true;return}
+    if(cd)cd.hidden=true;box.hidden=false;box.setAttribute('href','#'+nx[2]);
+    var dd=new Date(nx[0]+9*36e5),day=(dd.getUTCMonth()+1)+'/'+dd.getUTCDate();
+    $('hardTxt').innerHTML=day+' '+nx[3];
+    var m=Math.round((nx[0]-now)/6e4),h=Math.floor(m/60);$('hardLeft').textContent='還有 '+(h?h+' 小時 ':'')+(m%60)+' 分';
+  }
+  hard();setInterval(hard,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)hard()});
+
+  /* 進度 */
+  function prog(id,sel){
+    var box=$(id);if(!box)return;var all=document.querySelectorAll(sel),n=0;[].forEach.call(all,function(i){if(i.checked)n++});
+    var pc=all.length?Math.round(n/all.length*100):0;box.querySelector('.ptxt').textContent=(id==='progPack'?'已打包 ':'已完成 ')+n+' / '+all.length;
+    box.querySelector('i').style.width=pc+'%';var pb=box.querySelector('.pbar');pb.setAttribute('aria-valuenow',pc);pb.setAttribute('aria-valuemin',0);pb.setAttribute('aria-valuemax',100);
+  }
+  function progs(){prog('progTodo','#todo .checks input');prog('progPack','#pack .checks input')}
+  progs();document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('#todo,#pack'))setTimeout(progs,0)});
+
+  /* 花費小分頁 */
+  var tabs=[].slice.call(document.querySelectorAll('.subtabs [data-sub]')),panes=[].slice.call(document.querySelectorAll('#pay .subp')),cost=$('cost');
+  var sub='calc';try{var v=localStorage.getItem('seoul-costsub');if(v&&tabs.some(function(b){return b.dataset.sub===v}))sub=v}catch(e){}
+  function setSub(k,save){sub=k;tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.sub===k?'true':'false')});panes.forEach(function(p){p.hidden=p.dataset.sub!==k});if(cost&&!$('pay').hidden)cost.hidden=k!=='cost';if(save)try{localStorage.setItem('seoul-costsub',k)}catch(e){}}
+  tabs.forEach(function(b){b.addEventListener('click',function(){setSub(b.dataset.sub,true)})});
+  addEventListener('seoul-tab',function(e){if(e.detail==='cost')setSub(sub)});
+  document.addEventListener('click',function(e){if(e.target.closest('a.paybtn'))setSub('calc',true)},true);
+  setSub(sub);
+
+  /* 預算、匯率、退稅 */
+  var live=[],cap=0,paid={};try{cap=+localStorage.getItem('seoul-budget')||0;paid=JSON.parse(localStorage.getItem('seoul-tfpaid')||'{}')||{}}catch(e){}
+  var nt=function(n){return 'NT$'+Math.round(n).toLocaleString('en-US')};
+  function bud(){
+    var spent=0;live.forEach(function(x){spent+=x.twd||Math.round((x.krw||0)*0.0244)});
+    var st=$('budStat'),bar=$('budBar');if(!st)return;
+    if(cap>0){var left=cap-spent;st.innerHTML='';var b=document.createElement('b');b.textContent=left>=0?'剩 '+nt(left):'超出 '+nt(-left);st.appendChild(b);st.appendChild(document.createTextNode('　已記帳 '+nt(spent)+'／預算 '+nt(cap)));
+      bar.querySelector('i').style.width=Math.min(100,Math.round(spent/cap*100))+'%';bar.classList.toggle('over',left<0);$('budCap').value=cap}
+    else{st.textContent='已記帳 '+nt(spent)+'；還沒設定預算';bar.querySelector('i').style.width='0'}
+    var ul=$('tfList');ul.textContent='';var tf=live.filter(function(x){return x.tf});
+    if(!tf.length){var li=document.createElement('li');li.textContent='還沒有要退稅的紀錄';ul.appendChild(li);return}
+    tf.forEach(function(x){var li=document.createElement('li'),c=document.createElement('input');c.type='checkbox';c.checked=!!paid[x._id];c.setAttribute('aria-label','已入帳');
+      c.addEventListener('change',function(){paid[x._id]=c.checked;try{localStorage.setItem('seoul-tfpaid',JSON.stringify(paid))}catch(e){}});
+      var t=document.createElement('span');t.textContent=(x.d||'')+' '+(x.what||'');var a=document.createElement('span');a.className='mono';a.textContent='₩'+(x.krw||0).toLocaleString('en-US');
+      li.appendChild(c);li.appendChild(t);li.appendChild(a);ul.appendChild(li)});
+  }
+  addEventListener('seoul-ledger',function(e){live=e.detail||[];bud()});
+  if($('budSet'))$('budSet').addEventListener('click',function(){cap=Math.max(0,+$('budCap').value||0);try{localStorage.setItem('seoul-budget',String(cap))}catch(e){}bud()});
+  var rate=0.0244;try{rate=+localStorage.getItem('seoul-fx')||0.0244}catch(e){}
+  if($('fxRate')){$('fxRate').value=rate;
+    $('fxKrw').addEventListener('input',function(){var k=+this.value;$('fxTwd').value=k?Math.round(k*rate):''});
+    $('fxTwd').addEventListener('input',function(){var t=+this.value;$('fxKrw').value=t?Math.round(t/rate):''});
+    $('fxRate').addEventListener('input',function(){var r=+this.value;if(r>0){rate=r;try{localStorage.setItem('seoul-fx',String(r))}catch(e){};$('fxKrw').dispatchEvent(new Event('input'))}});}
+  bud();
+})();
+</script>
+<script>
 /* 分頁：底部標籤一次只顯示一區，行程一次一天，可左右滑 */
 (function(){
 const nav=document.querySelector('nav.days'),bar=document.querySelector('nav.tabbar');if(!nav||!bar)return;
 const planLink=bar.querySelector('a[href="#plan"]'),plan=document.getElementById('plan');
 const dayLinks=[...nav.querySelectorAll('a[href^="#d"]')],tabLinks=[...bar.querySelectorAll('a[href^="#"]')].filter(a=>a!==planLink);
 const DAYS=dayLinks.map(a=>a.getAttribute('href').slice(1));
-const GROUP={todo:['todo','flight','pack','shop','weather'],concert:['concert','tickets'],map:['map','events'],hotel:['hotel'],cost:['pay','cost']};
-const ALIAS={flight:'todo',pack:'todo',shop:'todo',weather:'todo',tickets:'concert',events:'map',pay:'cost'};
+const GROUP={todo:['todo','flight','pack','shop','weather'],concert:['concert','tickets'],map:['map','taxi','events'],hotel:['hotel'],cost:['pay','cost']};
+const ALIAS={flight:'todo',pack:'todo',shop:'todo',weather:'todo',tickets:'concert',events:'map',taxi:'map',pay:'cost'};
 const TABS=Object.keys(GROUP),ORDER=DAYS.concat(TABS);
 const isDay=id=>DAYS.includes(id);
 const panels=TABS.flatMap(t=>GROUP[t]).map(id=>document.getElementById(id)).filter(Boolean);
@@ -1463,6 +1660,7 @@ body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
     rows.forEach(function(r){tr('',[r[1],r[2],r[3]?'₩'+f(r[3]):'—',f(r[4])])});
     tr('sum',['合計','',tk?'₩'+f(tk):'—',f(tt)]);
     if(window.labelTables)window.labelTables();
+    try{dispatchEvent(new CustomEvent('seoul-ledger',{detail:live}))}catch(e){}
   }
   function renderLedger(){
     var live=entries.filter(function(x){return !x.rfd}), u=used();
