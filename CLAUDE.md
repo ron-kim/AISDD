@@ -22,3 +22,15 @@
   - On `rate_limited`, wait a few minutes and run once more.
 - Never like, comment, follow or save.
 - The same steps were added to the synced threads-ig-extract skill. That copy may be overwritten by a plugin sync; this section and `tools/ig_carousel.cjs` are the durable copy.
+
+## Instagram Reels: read the video with yt-dlp
+- A Reel's caption is often one line; the real content (times, prices, places) is in the on-screen text. Run:
+  `bash tools/ig_reel_frames.sh "<reel url>" <outDir> [secondsPerFrame=2]`
+  - It downloads the public reel logged out with `yt-dlp` (no cookies) and prints uploader, date and caption.
+  - It tiles one frame every N seconds into `gridNN.jpg` (4×2) with ffmpeg.
+  - It ends with `STOP=end`, `STOP=rate_limited`, `STOP=login_wall` or `STOP=error`.
+- HTTP 429 is common on the first try: the script waits 3 minutes and retries once. If it still says `rate_limited`, wait a few more minutes and run once more; don't loop.
+- Look at every grid in order. Copy each frame's on-screen text word for word with its timestamp, then translate to Traditional Chinese.
+- Speech is not transcribed (no speech-to-text installed); say so if narration seems to matter.
+- Never pass cookies, log in, like, comment, follow or save.
+- The same steps were added to the synced threads-ig-extract skill (scripts/ig_reel_frames.sh). That copy may be overwritten by a plugin sync; this section and `tools/ig_reel_frames.sh` are the durable copy.
