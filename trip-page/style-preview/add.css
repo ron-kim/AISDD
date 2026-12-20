@@ -1,0 +1,40 @@
+<style>
+/* 簡約風：暖白底、白卡、細線、柔和陰影 */
+:root{
+  --paper:#f6f4ef; --card:#ffffff; --pencil:#25282d; --muted:#6a665f; --rule:#e4dfd6; --line:#e2ddd3;
+  --blue:#2f5fae; --blue-soft:#edf2fa; --red:#d0453c; --marker:#ff8a7a; --red-soft:#fdeeec;
+  --green:#2e7d55; --green-soft:#e9f5ee; --postit:#fff4d1; --tape:rgba(255,226,150,.6);
+  --soft:0 1px 2px rgba(40,34,24,.05),0 4px 14px rgba(40,34,24,.06);
+  --shadow:var(--soft); --wob:18px; --wob2:14px;
+  --f-display:"Nunito","Noto Sans TC","PingFang TC",sans-serif;
+  --f-body:"Nunito","Noto Sans TC","PingFang TC",system-ui,sans-serif;
+  --f-num:"Nunito","Noto Sans TC",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111827; --card:#1a2336; --pencil:#ece8df; --muted:#a9b0bd; --rule:#2a3449; --line:#2a3449;
+  --blue:#8fb4f0; --blue-soft:#1f2c45; --red:#ff8a80; --marker:#ff6b6b; --red-soft:#3a2630;
+  --green:#7fd3a1; --green-soft:#1b3330; --postit:#3a3522;
+  --soft:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}}
+:root[data-theme="dark"]{
+  --paper:#111827; --card:#1a2336; --pencil:#ece8df; --muted:#a9b0bd; --rule:#2a3449; --line:#2a3449;
+  --blue:#8fb4f0; --blue-soft:#1f2c45; --red:#ff8a80; --marker:#ff6b6b; --red-soft:#3a2630;
+  --green:#7fd3a1; --green-soft:#1b3330; --postit:#3a3522;
+  --soft:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}
+h1,h2,h3{font-weight:800;letter-spacing:.01em}
+h2{font-size:23px}
+.mono,.tt .t,.lt,.price,td.n,.due,.cdline b,.cdb b,.wxc .big,.seal b,.dayhead .date,.pcopts .val,.anstat b,.maplist .dt,.ttx td.mono{font-variant-numeric:tabular-nums;font-weight:800}
+.block>h2::after,main>h2::after{height:8px;opacity:.28;border-radius:4px}
+/* 小分頁：膠囊切換 */
+.subtabs button{background:transparent;border:0;box-shadow:none;color:var(--muted);border-radius:999px;min-height:38px;padding:2px 12px}
+.subtabs.subbar button{padding:2px 12px}
+.subtabs button[aria-selected="true"]{background:var(--pencil);color:var(--paper);font-weight:700}
+/* Day 選擇 */
+nav.days{background:var(--card)}
+nav.days a{border-color:transparent;background:transparent;border-radius:12px}
+nav.days a.concert{border:1.5px dashed var(--red)}
+/* 底部頁簽 */
+.tabbar{background:color-mix(in srgb,var(--card) 92%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+.tabbar a[aria-current],.tabbar a.on,.tabbar a.active{background:var(--postit);border-color:transparent;box-shadow:none}
+/* 封面 */
+html:not(.hdr-slim) header.top{border:0;border-radius:22px;box-shadow:0 10px 30px rgba(14,26,46,.25)}
+.themebtn,.paybtn{border-radius:999px}
+</style>
