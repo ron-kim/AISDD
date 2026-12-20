@@ -55,7 +55,12 @@ h1::after{content:"";position:absolute;left:-4px;right:-8px;bottom:4px;height:14
 .cdb:nth-child(2){transform:rotate(1.5deg)}.cdb:first-child{transform:rotate(-1.5deg)}
 .cdb b{font-family:var(--f-num);font-size:26px;color:var(--red);line-height:1.1}
 .cdb small{font-size:13px;color:var(--muted)}
-.status{display:flex;flex-wrap:wrap;gap:8px}
+.status{display:flex;flex-wrap:wrap;gap:6px 8px}
+.sdot{display:inline-flex;align-items:center;gap:6px;font-size:15px;padding:2px 10px 2px 8px;border:2px solid var(--pencil);border-radius:999px;background:var(--card);white-space:nowrap}
+.sdot::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);flex:0 0 auto}
+.sdot.wait::before{background:#d9a400}
+.cdline{font-size:17px}
+.cdline b{font-family:var(--f-num);font-size:24px;color:var(--red);padding:0 1px}
 .pill{display:inline-flex;align-items:center;font-size:15px;border-radius:var(--wob2);padding:1px 12px;border:2px solid currentColor;white-space:nowrap;background:var(--card)}
 .pill.p-ok{color:var(--green)}
 .pill.p-todo{color:var(--red);border-style:dashed}
@@ -446,9 +451,9 @@ details.more .note{margin-top:2px}
       <span>重點 <b>한로로 5th 단독콘서트〔물음표〕</b>・NAVER Arena at INSPIRE</span>
     </div>
     <div class="status" aria-label="目前進度">
-      <span class="pill p-ok">機票：已訂（長榮 BR156／BR155）</span>
-      <span class="pill p-ok">住宿：已訂 ONU STAY 益善</span>
-      <span class="pill p-ok">演唱會：1/2、1/3 兩場都買了</span>
+      <span class="sdot ok">機票已訂</span>
+      <span class="sdot ok">ONU 已訂</span>
+      <span class="sdot ok">演唱會兩場已買</span>
     </div>
     <div class="cd" id="cd" aria-live="polite"></div>
     <a class="hardcard" id="hardCard" href="#d1" hidden><span class="hl">下一個硬時間</span><span class="ht" id="hardTxt"></span><span class="hc mono" id="hardLeft"></span></a>
@@ -1063,7 +1068,7 @@ details.more .note{margin-top:2px}
     var ms = dep - Date.now();
     if (ms <= 0){ cd.textContent = '出發日到了，一路順風'; return; }
     var d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5);
-    cd.innerHTML = '<span class="cdb glass"><b>'+d+'</b><small>天</small></span><span class="cdb glass"><b>'+h+'</b><small>小時</small></span><span class="sub">距離出發（長榮 BR156 1/2 09:20）</span>';
+    cd.innerHTML = '<span class="cdline">還有 <b>'+d+'</b> 天 <b>'+h+'</b> 小時出發</span><span class="sub">BR156 1/2 09:20 松山</span>';
   }
   tick(); setInterval(tick, 60000);
 
