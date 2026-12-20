@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Noto+Serif+TC:wght@600;900&display=swap">
+<style>
+/* 旅遊雜誌封面 */
+:root{--f-serif:"Playfair Display","Noto Serif TC",serif;--f-serif-tc:"Noto Serif TC","Playfair Display",serif}
+html:not(.hdr-slim) header.top{padding:18px 20px 64px}
+html:not(.hdr-slim) header.top .eyebrow{font-family:"Inter",sans-serif;font-weight:600;font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.75);text-transform:uppercase}
+.mast{display:none}
+html:not(.hdr-slim) header.top .mast{display:block;margin:6px 0 -4px;font-family:var(--f-serif);font-weight:900;font-size:clamp(64px,19vw,92px);line-height:.9;letter-spacing:.02em;color:transparent;background:linear-gradient(180deg,#fff 30%,#c9d3ff 100%);-webkit-background-clip:text;background-clip:text;text-shadow:none}
+html:not(.hdr-slim) header.top .mast i{font-weight:600;font-size:.32em;letter-spacing:.04em;vertical-align:.95em;margin-left:6px;color:#f2c46d;-webkit-text-fill-color:#f2c46d}
+html:not(.hdr-slim) header.top h1{font-family:var(--f-serif-tc);font-weight:900;font-size:clamp(28px,8vw,36px);letter-spacing:.06em;padding-bottom:10px;margin-bottom:2px;border-bottom:1px solid rgba(255,255,255,.28);align-self:stretch}
+html:not(.hdr-slim) header.top .meta{font-size:14.5px}
+html:not(.hdr-slim) header.top .meta b{font-weight:600}
+html:not(.hdr-slim) header.top .kick{display:inline-block;font-family:"Inter",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.18em;color:#f2c46d;margin-right:8px;vertical-align:1px}
+.kick{display:none}
+html:not(.hdr-slim) header.top .kick{display:inline-block}
+html:not(.hdr-slim) header.top .cdline b{font-family:var(--f-serif);font-weight:900;font-size:30px}
+/* 章節標題：雜誌襯線 */
+.block>h2,main>h2{font-family:var(--f-serif-tc);font-weight:900;letter-spacing:.04em;font-size:24px}
+.day .dayhead h2,.day h2{font-family:var(--f-serif-tc);font-weight:900;letter-spacing:.02em}
+.hdr-slim header.top h1{font-family:var(--f-serif-tc);font-weight:900;letter-spacing:.04em}
+</style>
