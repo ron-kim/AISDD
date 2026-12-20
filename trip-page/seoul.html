@@ -1088,10 +1088,11 @@ details.more .note{margin-top:2px}
   function tick(){
     var ms = dep - Date.now();
     if (ms <= 0){ cd.textContent = '出發日到了，一路順風'; return; }
-    var d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5);
-    cd.innerHTML = '<span class="cdline">還有 <b>'+d+'</b> 天 <b>'+h+'</b> 小時出發</span><span class="sub">BR156 1/2 09:20 松山</span>';
+    var d = Math.floor(ms/864e5), h = Math.floor(ms%864e5/36e5), m = Math.floor(ms%36e5/6e4), s = Math.floor(ms%6e4/1e3);
+    var p2 = function(n){ return (n<10?'0':'')+n; };
+    cd.innerHTML = '<span class="cdlab">距 BR156 出發（1/2 09:20 松山）</span><span class="cdline"><b>'+d+'</b>天<b>'+h+'</b>時<b>'+p2(m)+'</b>分<b>'+p2(s)+'</b>秒</span>';
   }
-  tick(); setInterval(tick, 60000);
+  tick(); setInterval(tick, 1000);
 
   // 待辦勾選：只存在這台裝置
   var KEY = 'seoul-todo-v1', state = {};
@@ -1870,4 +1871,44 @@ header.top h1::before,header.top h1::after{display:none!important}
 html:not(.hdr-slim) header.top .toprow{flex-wrap:wrap;row-gap:10px}
 html:not(.hdr-slim) header.top .topbtns{margin-left:auto}
 html:not(.hdr-slim) header.top .eyebrow{order:2;flex:1 1 100%;letter-spacing:.2em;font-size:12px}
+/* muse 細節第二輪 */
+html:not(.hdr-slim) header.top{margin:-26px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;border-radius:0 0 28px 28px!important;padding:calc(env(safe-area-inset-top,0px) + 16px) 20px 64px}
+html:not(.hdr-slim) header.top .meta{font-size:15px;gap:2px}
+html:not(.hdr-slim) header.top .cd{display:block;margin-top:10px;padding:14px 18px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);width:max-content;max-width:100%}
+html:not(.hdr-slim) header.top .cd .cdlab{display:block;font-size:12.5px;letter-spacing:.12em;color:#c9d8ea;font-weight:700}
+html:not(.hdr-slim) header.top .cd .cdline{display:block;font-size:15px;color:#fdf8ee;line-height:1.1;margin-top:6px;white-space:nowrap}
+html:not(.hdr-slim) header.top .cd .cdline b{font-family:var(--f-display);font-weight:900;font-size:38px;letter-spacing:-.01em;margin:0 2px 0 4px}
+html:not(.hdr-slim) header.top .cd .cdline b:first-child{margin-left:0}
+.cd .cdlab{display:none}
+.hdr-slim .cd .cdline b{font-size:inherit}
+.tt li{padding:10px 0}
+.tt .t{align-self:start;justify-self:end;font-size:13px;font-weight:700;line-height:1.2;background:var(--blue-soft);color:var(--pencil);border-radius:999px;padding:4px 9px;white-space:nowrap;text-align:center}
+.tt li::before{top:14px}
+.tt .w{font-weight:700;color:var(--pencil);font-size:16.5px;line-height:1.5}
+.tt .w a{color:inherit;text-decoration:none;border-bottom:1.5px solid color-mix(in srgb,var(--blue) 45%,transparent)}
+.tt .note{font-weight:400;font-size:14.5px;line-height:1.65;color:var(--muted);margin-top:2px}
+.tt .w b.est{color:var(--red)}
+.tt li.key .w .kt{text-decoration:none}
+.tt li.mv .w,.tt li.mv .t{color:var(--pencil)}
+.tt li.mv .w{font-size:15.5px}
+.tt li.red .t{background:var(--red-soft);color:var(--red)}
+details:is(.ttx,.more,.tdone,.cdet,.pcadv)>summary{font-size:14px;font-weight:500;color:var(--pencil)!important;background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:var(--soft);min-height:34px;padding:3px 14px}
+details:is(.ttx,.more,.tdone,.cdet,.pcadv)>summary:not(#_)::after{border-left-color:var(--muted)}
+.alertbox{position:relative;border:0!important;border-radius:14px;background:var(--red-soft);padding:9px 12px 9px 40px;font-weight:500;margin:8px 0}
+.alertbox::before{content:"!";position:absolute;left:11px;top:10px;width:20px;height:20px;border-radius:50%;background:var(--card);color:var(--red);font-weight:900;font-size:13px;line-height:20px;text-align:center}
+.warnchip{border:0!important;background:var(--red-soft);color:var(--red);font-weight:700;padding:1px 10px;border-radius:999px}
+.dur{border:0!important;background:var(--blue-soft);color:var(--muted);font-weight:500}
+.wx{border:0!important;background:var(--blue-soft);border-radius:16px;padding:12px 14px}
+.day.glass{border:1px solid var(--line)!important;border-radius:24px}
+.dayhead{border-bottom:0;padding:20px 20px 6px}
+.dayhead .date{font-family:var(--f-body);font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--acc)}
+.dayhead h2{font-size:26px;line-height:1.3}
+.dayhead h2::after{content:"";display:block;width:30px;height:3px;border-radius:2px;background:var(--acc);margin-top:10px}
+.stay{font-size:14.5px;background:var(--blue-soft);border-radius:14px;padding:10px 14px}
+.tt li{grid-template-columns:66px 1fr;column-gap:26px}
+.tt li::before{left:74px}
+.tt li::after{left:79.5px}
+.tt li.mv::before{left:75px}
+.tt .t{white-space:normal;max-width:66px;border-radius:12px;padding:4px 7px;font-size:12.5px}
+.tt li .t,.tt li.mv .t{font-size:12.5px}
 </style>
