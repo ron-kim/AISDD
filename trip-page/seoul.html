@@ -498,7 +498,10 @@ details.more .note{margin-top:2px}
       <p class="sub" style="color:var(--ink)">只列未完成，完成的收在最下面。</p>
       <ul class="checks" id="todoOpen">
         <li><input type="checkbox" id="c-hotelwatch-done" checked><label for="c-hotelwatch-done"><span class="tcat">住宿</span>住宿比價已完成：保留 ONU，每晚約 2,463，其他飯店都比較貴</label></li>
-        <li><input type="checkbox" id="c-card27"><label for="c-card27"><span class="tcat">付款</span><b>12 月底再確認登錄</b>：查 2027 年 1 月的信用卡海外條款，需要的先登錄（富邦 J 加碼每季限量）<span class="due">12 月底</span></label></li>
+        <li><input type="checkbox" id="c-cube-l2"><label for="c-cube-l2"><span class="tcat">付款</span><b>國泰 CUBE 升到 Level 2</b>：用 CUBE App 繳一次卡費，或設定國泰帳戶自動扣繳；隔月才生效，所以 12 月要做完，1 月才有 3%（沒做是 2%）<span class="due">12/31（四）前</span></label></li>
+        <li><input type="checkbox" id="c-cube-plan"><label for="c-cube-plan"><span class="tcat">付款</span><b>CUBE App 切換到「趣旅行」</b>：沒切只有 0.3%；旅途中不要換到別的方案<span class="due">1/2（六）出門前</span></label></li>
+        <li><input type="checkbox" id="c-kuma-reg"><label for="c-kuma-reg"><span class="tcat">付款</span><b>登錄玉山熊本熊兩項活動</b>：<a href="https://esun.co/voFp5" target="_blank" rel="noopener">韓國實體 2.5%</a>、<a href="https://esun.co/7SJqP" target="_blank" rel="noopener">指定商店 6%</a>，要分開登錄<span class="due">1/2（六）出門前</span></label></li>
+        <li><input type="checkbox" id="c-card27"><label for="c-card27"><span class="tcat">付款</span><b>再看一次富邦 J、星展 eco 的 2027 條款</b>：12/30 查還沒公布；公布後再決定要不要改刷<span class="due">1/1（五）</span></label></li>
         <li><input type="checkbox" id="c-ticket" checked><label for="c-ticket"><span class="tcat">演唱會</span>在<b>國際版</b>購票（<a href="https://world.nol.com/en/ticket/products/26015537" target="_blank" rel="noopener">NOL World</a>／<a href="https://tkglobal.melon.com/performance/index.htm?langCd=EN&amp;prodId=214165" target="_blank" rel="noopener">Melon Global</a>）：<b>已買 1/2、1/3 兩場</b>，都是 2 樓對號座（W1 GATE 204 區）<span class="due">免費取消到 1/1（五）、1/2（六）10:59，之後收 0–30%</span></label></li>
         <li><input type="checkbox" id="c-itx"><label for="c-itx"><span class="tcat">交通</span>訂 1/4 ITX-青春 回程座位：加平 16:22 → 清涼里（Korail／Let's Korail App）<span class="due">1/4（一）前</span></label></li>
         <li><input type="checkbox" id="c-btour" checked><label for="c-btour"><span class="tcat">行程</span>1/4 一日團已訂：Klook 發旺山＋三養牧場 NT$2,469</label></li>
@@ -936,7 +939,7 @@ details.more .note{margin-top:2px}
     <div class="subp" data-sub="calc">
     <h3>刷卡試算・記帳</h3>
     <div class="pc glass" id="pc">
-      <p class="pcnote">輸入金額和類型，看刷哪張卡回饋最多；「記一筆」會自動扣加碼上限</p><details class="more"><summary>詳細</summary><ul class="bul"><li>規則照各卡最新條款（最後查核 12/18），12/30 再查 2027 年版</li><li>記帳只有你自己看得到</li><li>要在 claude.ai 開這頁才能存</li></ul></details>
+      <p class="pcnote">輸入金額和類型，看刷哪張卡回饋最多；「記一筆」會自動扣加碼上限</p><details class="more"><summary>詳細</summary><ul class="bul"><li>規則照各卡最新條款（最後查核 12/30）</li><li>富邦 J、星展 eco 的 2027 條款還沒公布，預設當 0%；「我的卡片設定」可改用 2026 條款試算</li><li>記帳只有你自己看得到</li><li>要在 claude.ai 開這頁才能存</li></ul></details>
       <div class="pcform">
         <label>金額（韓元）<input id="pcKrw" type="number" inputmode="numeric" min="0" step="100" placeholder="例如 45000"></label>
         <label>類型<select id="pcCat"><option value="shop">店面購物</option><option value="food">餐廳</option><option value="small">便利商店／咖啡</option><option value="move">計程車／交通</option><option value="ticket">門票</option><option value="online">網購／線上預訂</option></select></label>
@@ -952,6 +955,7 @@ details.more .note{margin-top:2px}
       </div></details>
       <details class="cdet"><summary>我的卡片設定</summary>
         <div class="pcset">
+          <label><input type="checkbox" id="sOld26"> 富邦 J、星展 eco 用 2026 條款試算（2027 還沒公布，沒勾就當 0%）</label>
           <label><input type="checkbox" id="sFbAuto" checked> 富邦 J 已設富邦帳戶自動扣繳或電子帳單（沒設只有 0.5%）</label>
           <label><input type="checkbox" id="sFbReg"> 富邦 J 已登錄當季日韓泰加碼</label>
           <label><input type="checkbox" id="sEcoDine"> 星展 eco 已登錄當月海外餐飲加碼</label>
@@ -983,22 +987,33 @@ details.more .note{margin-top:2px}
     <div class="tblwrap"><table class="ctable">
       <thead><tr><th>情況</th><th>刷什麼</th><th>條款（最後查核日）</th></tr></thead>
       <tbody>
-        <tr><td>熊本熊指定商店：Olive Young、T-money、現代百貨、樂天百貨、樂天超市、新世界免稅店、NOL World</td><td><b>玉山熊本熊（JCB 一般卡）</b></td><td>最高 8.5%（實拿 7%）<br>韓國實體 2.5%＋指定商店 6%（2027/1/1–3/31）<br>加碼上限 NT$400／期，約刷 ₩273,000 就滿<span class="srcline">扣 1.5% 手續費；官網 12/18 查</span></td></tr>
-        <tr><td>店面單筆 ≥ NT$1,000（約 ₩41,000），例如餐廳大筆；熊本熊加碼用完後的 Olive Young</td><td><b>富邦 J（JCB）</b></td><td>3%＋登錄加碼 3%；加碼每季上限 NT$1,000、限量 60,000 名。現行活動到 2026/12/31，2027 年版未公布（12/18 查）</td></tr>
-        <tr><td>店面小額、計程車、門票</td><td>富邦 J 基本 3%；JCB 刷不過改星展 eco（Mastercard）</td><td>富邦同上；eco 2027 年條款未查到（11/24 查，12/30 再查）</td></tr>
-        <tr><td>便利商店、咖啡小額（掃 QR）</td><td>全支付／LINE Pay 遊韓活動</td><td>全支付「2026 日本韓國旅遊支付」最高 15%（名額有限）；2027 年是否延續未公布（12/18 查）</td></tr>
+        <tr><td>熊本熊指定商店：Olive Young、T-money、現代百貨、樂天百貨、樂天超市、新世界免稅店、NOL World</td><td><b>玉山熊本熊（JCB 一般卡）</b></td><td>最高 8.5%（實拿 7%）<br>韓國實體 2.5%＋指定商店 6%（2027/1/1–3/31）<br>加碼上限 NT$400／期，約刷 ₩273,000 就滿<span class="srcline">扣 1.5% 手續費；要先登錄；官網 12/30 查</span></td></tr>
+        <tr><td>其他實體店：餐廳、計程車、門票、小店；熊本熊加碼用完後的 Olive Young</td><td><b>國泰 CUBE（Visa），切「趣旅行」</b></td><td>Level 2 是 3%（實拿 1.5%），Level 1 是 2%<br>海外實體消費，2027/1/1–6/30<span class="srcline">12/30 查</span></td></tr>
+        <tr><td>單筆 ≥ NT$1,000（約 ₩41,000）</td><td>先刷 CUBE；<b>富邦 J（JCB）</b>等 2027 條款公布再換</td><td>富邦 J 現行 3%＋3% 只到 2026/12/31，2027 年還沒公布<span class="srcline">官網 12/30 查</span></td></tr>
+        <tr><td>Visa、JCB 都刷不過</td><td>星展 eco（Mastercard）</td><td>現行 5% 只到 2026/12/31，2027 年還沒公布<span class="srcline">12/30 查</span></td></tr>
+        <tr><td>便利商店、咖啡小額（掃 QR）</td><td>全支付（1/2、1/3），之後刷 CUBE</td><td>連結國泰或將來銀行帳戶加碼 5%，到 1/3，單筆和每週都最多 100 點，贈完為止<br>LINE Pay 遊韓只到 2026/12/31<span class="srcline">12/30 查</span></td></tr>
         <tr><td>WOWPASS 合作店</td><td>WOWPASS</td><td>看當月 App 活動</td></tr>
-        <tr><td>JCB、Mastercard 都刷不過</td><td>國泰 CUBE（Visa）</td><td>—</td></tr>
         <tr><td>要現金</td><td>台灣換美元 → 明洞換錢所或 WOWPASS 機台換韓元</td><td>—</td></tr>
       </tbody>
     </table></div>
-    <div class="callout glass"><b>先看這裡：</b>刷卡選<b>「韓元」</b>付款，不要選台幣<ul class="bul"><li>回饋以旅遊期間 2027/1/2–1/6 的條款為準</li><li>富邦 J、全支付 2027 版還沒公布，<b>12 月底再確認登錄</b></li></ul><details class="more"><summary>詳細</summary><ul class="bul"><li>選台幣是 DCC，會多收手續費</li><li>每張卡後面標了最後查核日（最新一次 12/18）</li><li>富邦 J、全支付現行活動到 2026/12/31</li><li>12 月底確認已列在待辦</li></ul></details></div>
+    <div class="callout glass"><b>先看這裡：</b>刷卡選<b>「韓元」</b>付款，不要選台幣<ul class="bul"><li>回饋以旅遊期間 2027/1/2–1/6 的條款為準</li><li>順序：<b>熊本熊（指定商店）→ CUBE（其他）→ 星展 eco（備用）</b></li><li>富邦 J、星展 eco 的 2027 條款還沒公布，1/1 再看一次</li></ul><details class="more"><summary>詳細</summary><ul class="bul"><li>選台幣是 DCC，會多收手續費</li><li>每張卡後面標了最後查核日（最新一次 12/30）</li><li>要登錄和切換的項目已列在待辦</li></ul></details></div>
     <details class="cdet"><summary>各卡細則與來源</summary>
       <ul class="plist">
-        <li><b>富邦 J 卡（JCB）</b>：旅遊期間（2027/1）適用的條款尚未公布（12/18 查）；以下是目前查到、到 2026/12/31 的活動內容，1 月版公布後再更新：符合帳單設定，日韓泰一般消費最高 3% 無上限；當地實體店單筆滿 NT$1,000 並登錄，再加碼 3%（每季每戶上限 NT$1,000、每季限量 60,000 名）。12/18 查：活動期間 2026/4/1–12/31，2027 年未公布。<a href="https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000307" target="_blank" rel="noopener">富邦活動頁</a></li>
-        <li><b>國泰 CUBE（Visa）</b>：海外權益以日本為主（切換方案）；韓國加碼要另外登錄，條件以官網為準。<a href="https://www.cathay-cube.com.tw/cathaybk/personal/event/overview" target="_blank" rel="noopener">CUBE 活動專區</a></li>
-        <li><b>全支付</b>：旅遊期間（2027/1）適用的活動尚未公布（12/18 查）；目前活動頁是「2026 日本韓國旅遊支付」最高 15% 回饋。<a href="https://marketing.pxpayplus.com/pxplus_marketing_page/KoreaEvent" target="_blank" rel="noopener">活動頁</a></li>
-        <li><b>玉山熊本熊卡（JCB）</b>，2027/1/1–3/31（官網 12/18 查）：
+        <li><b>國泰 CUBE（Visa）</b>，2027/1/1–6/30（12/30 查）：
+          <ul>
+            <li>切到「趣旅行」，海外實體消費 Level 1 是 2%、Level 2 是 3%、Level 3 是 3.3%。</li>
+            <li>Level 2：用 CUBE App 繳本人卡費，或設定本人國泰帳戶自動扣繳，隔月升級。</li>
+            <li>沒切方案只有 0.3%。國外交易扣 1.5% 手續費。</li>
+            <li><a href="https://www.bnext.com.tw/article/93530/cathay-cube-card-2027-h1-benefits" target="_blank" rel="noopener">數位時代整理</a>、<a href="https://pokem.tw/cathaybk-cubecard-intro/" target="_blank" rel="noopener">寶可孟整理</a>（國泰官網擋自動讀取，沒看到原文）</li>
+          </ul></li>
+        <li><b>富邦 J 卡（JCB）</b>：2027 年條款還沒公布（12/30 查）。現行到 2026/12/31：
+          <ul>
+            <li>日韓泰一般消費 3%；當地實體店單筆滿 NT$1,000 並登錄再加 3%，每季上限 NT$1,000。</li>
+            <li>現行規則登錄一次就適用整季，往年 1 月 20 日 16:00 開放。若沿用，1/2–1/6 的消費回國後再登錄也可能算，但還沒確認。</li>
+            <li><a href="https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000307" target="_blank" rel="noopener">富邦活動頁</a></li>
+          </ul></li>
+        <li><b>全支付</b>（12/30 查）：連結國泰或將來銀行帳戶加碼 5% 到 2027/1/3，單筆和每週都最多 100 點。韓國筆筆 3.5%、滿萬 850 點，活動頁沒寫到哪一天，付款前看 App。<a href="https://marketing.pxpayplus.com/pxplus_marketing_page/KoreaEvent" target="_blank" rel="noopener">活動頁</a></li>
+        <li><b>玉山熊本熊卡（JCB）</b>，2027/1/1–3/31（官網 12/30 查）：
           <ul>
             <li>韓國實體店以韓元結帳，活動期間累積滿 NT$6,666 才有 2.5%（無上限，2027 年 5 月起陸續回饋）。</li>
             <li>指定商店再加碼 6%，每期帳單上限 NT$400，和日本、台灣街口支付的加碼共用。</li>
@@ -1007,7 +1022,7 @@ details.more .note{margin-top:2px}
             <li>國外交易都扣 1.5% 手續費。雙幣卡在韓國會用日圓結算，官網建議改用一般卡。</li>
             <li><a href="https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card" target="_blank" rel="noopener">玉山熊本熊卡官網</a></li>
           </ul></li>
-        <li><b>星展 eco（Mastercard）</b>：2027 年 1 月條款未查到（11/24 查），12/30 再查。</li>
+        <li><b>星展 eco（Mastercard）</b>：2027 年條款還沒公布（12/30 查）；現行韓國實體店 5% 只到 2026/12/31。</li>
       </ul>
     </details>
     </div>
@@ -1535,10 +1550,10 @@ body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
   });
 })();
 
-/* 刷卡試算＋記帳。規則：各卡最新查到條款（12/18 查），12/30 再確認 */
+/* 刷卡試算＋記帳。規則：各卡最新查到條款（12/30 查）；富邦 J、星展 eco 2027 未公布 */
 (function(){
   var RULES={
-    updated:'各卡最新查到條款（12/18 查，12/30 再確認）',
+    updated:'各卡最新查到條款（12/30 查；富邦 J、星展 eco 2027 還沒公布）',
     fx:0.0244,          // 1 韓元 ≈ 新台幣
     fee:0.015,          // 海外手續費
     fubon:{name:'富邦 J 卡（JCB）',base:0.03,baseNoAuto:0.005,bonus:0.03,bonusMinTwd:1000,bonusCap:1000,jcb:true},
@@ -1552,7 +1567,7 @@ body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
   var el=function(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
   var nt=function(v){return 'NT$'+Math.round(v).toLocaleString('en-US')};
   var SK='seoul-pc-v1';
-  var ids=['sFbAuto','sFbReg','sEcoDine','sCube','pcJcb','sKuma','sKumaReg'];
+  var ids=['sOld26','sFbAuto','sFbReg','sEcoDine','sCube','pcJcb','sKuma','sKumaReg'];
   try{var sv=JSON.parse(localStorage.getItem(SK)||'{}');ids.forEach(function(k){if(!(k in sv))return;var e=$(k);if(e.type==='checkbox')e.checked=!!sv[k];else e.value=sv[k];});}catch(e){}
   function saveSet(){try{var o={};ids.forEach(function(k){var e=$(k);o[k]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(SK,JSON.stringify(o));}catch(e){}}
 
@@ -1569,9 +1584,10 @@ body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
   }
   function calc(krw,cat,day,jcb){
     var twd=krw*RULES.fx, fee=twd*RULES.fee, u=used(), out=[];
-    var phys=!!PHYS[cat];
+    var phys=!!PHYS[cat], old26=$('sOld26').checked, NOPUB='2027 條款還沒公布，先當 0%';
     // 富邦 J
-    if(jcb){
+    if(jcb&&!old26) out.push({card:'fubon',name:RULES.fubon.name,rb:0,fb:0,eb:0,ed:0,det:NOPUB});
+    else if(jcb){
       var r=RULES.fubon, auto=$('sFbAuto').checked, base=twd*(auto?r.base:r.baseNoAuto), fb=0, det=[(auto?'一般 3%':'沒設帳單只有 0.5%')];
       if(phys&&$('sFbReg').checked&&twd>=r.bonusMinTwd){fb=Math.min(twd*r.bonus,Math.max(0,r.bonusCap-u.fb));det.push(fb>0?'加碼 3%'+(fb<twd*r.bonus?'（剩 '+nt(r.bonusCap-u.fb)+' 額度）':''):'本季加碼已滿');}
       else if(phys&&twd<r.bonusMinTwd) det.push('未滿 NT$1,000 沒加碼');
@@ -1596,7 +1612,8 @@ body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
       if(krw<=(u.dineMax[day]||0)) d2.push('今天已有更大筆餐飲，加碼不算這筆');
       else{var dayLeft=Math.max(0,e.dineDay-(u.edDay[day]||0)),monLeft=Math.max(0,e.dineMonth-u.edMonth);ed=Math.min(twd*e.dine,dayLeft,monLeft);d2.push(ed>0?'餐飲加碼 5%':'餐飲加碼已滿');}
     }
-    out.push({card:'eco',name:e.name,rb:twd*e.base+eb+ed,fb:0,eb:eb,ed:ed,det:d2.join('，')});
+    if(old26) out.push({card:'eco',name:e.name,rb:twd*e.base+eb+ed,fb:0,eb:eb,ed:ed,det:d2.join('，')});
+    else out.push({card:'eco',name:e.name,rb:0,fb:0,eb:0,ed:0,det:NOPUB});
     // CUBE
     var cr=parseFloat($('sCube').value)||0;
     out.push({card:'cube',name:RULES.cube.name,rb:twd*cr,fb:0,eb:0,ed:0,det:cr?('趣旅行 '+(cr*100).toFixed(1).replace('.0','')+'%'):'沒切趣旅行，不算回饋'});
@@ -1628,7 +1645,7 @@ body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
     if(picked&&[].some.call(sel.options,function(o){return o.value===prev})) sel.value=prev;
     else if(opts.length) sel.value=opts[0].card;
   }
-  ['pcKrw','pcCat','pcDay','pcJcb','pcKShop','sFbAuto','sFbReg','sEcoDine','sCube','sKuma','sKumaReg'].forEach(function(k){$(k).addEventListener('input',render);$(k).addEventListener('change',render)});
+  ['pcKrw','pcCat','pcDay','pcJcb','pcKShop','sOld26','sFbAuto','sFbReg','sEcoDine','sCube','sKuma','sKumaReg'].forEach(function(k){$(k).addEventListener('input',render);$(k).addEventListener('change',render)});
   var picked=false; $('pcCard').addEventListener('change',function(){picked=true});
   var KSHOP=/olive\s*young|올리브영|t-?money|티머니|현대백화점|現代百貨|hyundai\s*dep|롯데백화점|樂天百貨|lotte\s*dep|롯데마트|롯데슈퍼|樂天超市|lotte\s*(mart|super)|신세계면세|新世界免稅|shinsegae\s*duty|nol\s*world|interpark/i;
   /* 店家下拉：熊本熊指定商店或其他，選了自動帶類型 */
